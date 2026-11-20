@@ -1,0 +1,26 @@
+globalThis.window=globalThis;
+for(const file of ['levels','world4','world5','world6','world7','world8','world9','world10','world11','world12','world13'])await import(`../dist/data/${file}.js`);
+import {readFileSync} from 'node:fs';
+const levels=globalThis.MAGIC_FOREST_LEVELS,level=levels[60];
+const runtime=readFileSync(new URL('../dist/world13.js',import.meta.url),'utf8');
+const styles=readFileSync(new URL('../dist/world13.css',import.meta.url),'utf8');
+const app=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+const index=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+const sw=readFileSync(new URL('../dist/sw.js',import.meta.url),'utf8');
+const errors=[],check=(ok,message)=>{if(!ok)errors.push(message)};
+check(levels.length===61,'ต้องมีด่านเล่นได้รวม 61 ด่าน');
+check(level?.id===61&&level.world===13&&level.title==='ป่าแห่งความเก่าแก่'&&level.type==='ancient-root-rescue','ข้อมูลด่าน 61 ไม่ถูกต้อง');
+check(level.start===710&&level.parts.join(',')==='300,70,6'&&level.answer===334,'โจทย์ 710 − 376 = 334 ไม่ถูกต้อง');
+check(level.hotspots.length>=5&&level.required===4&&level.dialogue.length>=4,'exploration/เรื่องราวด่าน 61 ไม่ครบ');
+check(runtime.includes('values.at(-1)-level.parts[index]')&&runtime.includes("values.join(' → ')")&&runtime.includes('id="ancientRootHistory" aria-live="polite"'),'ลำดับ 710 → 410 → 340 → 334 หรือ aria-live ไม่ครบ');
+check(runtime.includes('resetAncientRoots')&&runtime.includes('openAncientPath')&&runtime.includes('finish(level,1)'),'reset/จบด่าน 61 ไม่ครบ');
+check(runtime.includes("save.stars[60]&&save.unlocked<61")&&runtime.includes("PLAYTEST_TARGET==='world13'")&&runtime.includes('Math.max(save.unlocked,61)'),'save migration/playtest unlock ด่าน 61 ไม่ครบ');
+check(runtime.includes("worldMap(13,'World 13")&&runtime.includes("collectionWorld(13,'World 13"),'แผนที่และคลัง World 13 ไม่ครบ');
+check(globalThis.WORLD_THIRTEEN_INTRO?.some(line=>line.text.includes('710')),'บทเปิด World 13 ต้องเชื่อมโจทย์ 710 ต้น');
+check(level.success.includes('ทะเลสาบ'),'ตอนจบด่าน 61 ต้องเชื่อมด่าน 62');
+check(styles.includes('@media(max-width:560px)')&&styles.includes('@media(prefers-reduced-motion:reduce)')&&styles.includes('min-height:70px'),'responsive/touch/reduced motion ไม่ครบ');
+check(app.includes("'world13'"),'app ต้องรองรับ playtest=world13');
+check(index.includes('world13.css?v=128')&&index.includes('data/world13.js?v=128')&&index.includes('world13.js?v=128'),'index ต้องโหลด World 13 รุ่น 128');
+check(sw.includes('magic-forest-v128')&&sw.includes('./world13.css?v=128')&&sw.includes('./world13.js?v=128')&&sw.includes('./data/world13.js?v=128'),'service worker ต้อง precache World 13');
+if(errors.length){console.error(errors.map(error=>`✗ ${error}`).join('\n'));process.exit(1)}
+console.log('✓ World 13 ด่าน 61 ผ่าน: 334 · exploration · native controls · reset · save · map · reward · responsive');

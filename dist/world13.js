@@ -1,0 +1,29 @@
+const world13PlayBase=play;
+play=id=>{
+  world13PlayBase(id);
+  const level=LEVELS[id-1];
+  if(level?.type!=='ancient-root-rescue')return;
+  let step=0;
+  const p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback'),values=[level.start];
+  p.innerHTML=`<div class="ancient-root-rescue" id="ancientRootRescue"><div class="ancient-root-stage" aria-hidden="true"><span id="ancientTrees">🌳🌳🌳</span><i id="rootLight"></i><b id="ancientSeedling">🌱</b></div><div class="ancient-root-total" aria-live="polite"><small>ต้นไม้ที่ยังยืนอยู่</small><strong id="ancientRootTotal">710</strong><b id="ancientRootEquation">710 − 376 = ?</b></div><div class="ancient-root-parts" role="group" aria-label="ปลดรอยเงาทีละส่วน">${level.parts.map((part,index)=>`<button data-root-part="${index}" ${index?'disabled':''}><span>${index===0?'รอยเงาหลักร้อย':index===1?'รอยเงาหลักสิบ':'รอยเงาหลักหน่วย'}</span><b>−${part}</b><small>${index===0?'3 ร้อย':index===1?'7 สิบ':'6 หน่วย'}</small></button>`).join('')}</div><div class="ancient-root-history" id="ancientRootHistory" aria-live="polite">710 · รอปลดรอยเงา 376 ต้น</div></div><div class="garden-actions"><button class="secondary" id="resetAncientRoots">พันรากกลับและเริ่มใหม่ ↻</button><button class="primary" id="openAncientPath" disabled>เปิดทางด้วยต้นไม้ 334 ต้น</button></div>`;
+  const buttons=[...p.querySelectorAll('[data-root-part]')],total=p.querySelector('#ancientRootTotal'),equation=p.querySelector('#ancientRootEquation'),history=p.querySelector('#ancientRootHistory'),stage=p.querySelector('#ancientRootRescue'),trees=p.querySelector('#ancientTrees'),light=p.querySelector('#rootLight'),seedling=p.querySelector('#ancientSeedling'),open=p.querySelector('#openAncientPath');
+  const render=()=>{const current=values.at(-1),removed=level.parts.slice(0,step).reduce((sum,value)=>sum+value,0);total.textContent=current;equation.textContent=step?`${level.start} − ${removed} = ${current}`:'710 − 376 = ?';buttons.forEach((button,index)=>{button.disabled=index!==step;button.classList.toggle('released',index<step)});history.textContent=values.join(' → ')+(step===level.parts.length?' · ต้นไม้เก่าแก่เหลือ 334 ต้น!':'');stage.style.setProperty('--roots-released',String(step/level.parts.length));trees.textContent='🪵'.repeat(3-step)+'🌳'.repeat(step);light.style.width=`${step/level.parts.length*100}%`;seedling.style.transform=`scale(${.65+step*.18})`;open.disabled=step!==level.parts.length};
+  const reset=()=>{step=0;values.splice(1);render();fb.innerHTML=`<div class="star-chance">โอกาสรอบนี้ ${starRating(3)}</div>`};
+  buttons.forEach((button,index)=>button.onclick=()=>{if(index!==step)return;values.push(values.at(-1)-level.parts[index]);step++;render();tone(560-step*50,.22);fb.innerHTML=`<div class="star-chance">${values.at(-2)} − ${level.parts[index]} = ${values.at(-1)}${step===level.parts.length?' — รากไม้เปิดทางแล้ว!':''}</div>`});
+  p.querySelector('#resetAncientRoots').onclick=()=>{reset();tone(330)};
+  open.onclick=()=>finish(level,1);
+  render();
+};
+
+const world13BeginBase=beginLevel;
+beginLevel=id=>id===61&&!save.stars[61]?story([...window.WORLD_THIRTEEN_INTRO,...LEVELS[60].dialogue],()=>explore(61)):world13BeginBase(id);
+
+const world13MapBase=map;
+map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[61]){const nextLock=wrap.querySelector('.next-world-lock'),nextMarkup='<span>🌊</span><div><small>ด่านแรกของ World 13 สำเร็จแล้ว</small><strong>ตอนที่ 62 · ทะเลสาบแห่งเสียงกระซิบ</strong><p>คลื่นเสียงเวทมนตร์กำลังรอแบมแบม ชิป และฟลัฟฟี่</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`)}};
+
+const world13InventoryBase=showInventory;
+showInventory=()=>{world13InventoryBase();const panel=document.querySelector('.collection-panel');if(panel&&!panel.querySelector('.collection-world-13'))panel.insertAdjacentHTML('beforeend',collectionWorld(13,'World 13 · ป่าเก่าแก่'))};
+
+if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,61);for(let id=1;id<=60;id++)save.stars[id]??=3}
+else if(save.stars[60]&&save.unlocked<61){save.unlocked=61;persist()}
+if(save.player)home();
