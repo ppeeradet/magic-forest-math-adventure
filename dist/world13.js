@@ -2,6 +2,19 @@ const world13PlayBase=play;
 play=id=>{
   world13PlayBase(id);
   const level=LEVELS[id-1];
+  if(level?.type==='swift-creature-gather'){
+  let step=0;
+  const p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback'),values=[level.start];
+  p.innerHTML=`<div class="swift-creature-gather" id="swiftCreatureGather"><div class="swift-creature-stage" aria-hidden="true"><span id="swiftGroups">🦌 · · ·</span><i id="speedBarrier"></i><b id="fluffyFlag">🚩</b></div><div class="swift-creature-total" aria-live="polite"><small>สัตว์ในขบวน</small><strong id="swiftTotal">257</strong><b id="swiftEquation">257 + 389 = ?</b></div><div class="swift-creature-parts" role="group" aria-label="รับกระต่ายเข้าขบวนทีละกลุ่ม">${level.parts.map((part,index)=>`<button data-swift-part="${index}" ${index?'disabled':''}><span>${index===0?'กลุ่มใหญ่':index===1?'กลุ่มกลาง':'กลุ่มสุดท้าย'}</span><b>+${part}</b><small>${index===0?'3 ร้อย':index===1?'8 สิบ':'9 หน่วย'}</small></button>`).join('')}</div><div class="swift-creature-history" id="swiftCreatureHistory" aria-live="polite">257 · รอรับกระต่าย 389 ตัว</div></div><div class="garden-actions"><button class="secondary" id="resetSwiftCreatures">ส่งกระต่ายกลับจุดรอ ↻</button><button class="primary" id="stopSpeedBarrier" disabled>หยุดกำแพงด้วย 646 ตัว</button></div>`;
+  const buttons=[...p.querySelectorAll('[data-swift-part]')],total=p.querySelector('#swiftTotal'),equation=p.querySelector('#swiftEquation'),history=p.querySelector('#swiftCreatureHistory'),stage=p.querySelector('#swiftCreatureGather'),groups=p.querySelector('#swiftGroups'),barrier=p.querySelector('#speedBarrier'),flag=p.querySelector('#fluffyFlag'),stop=p.querySelector('#stopSpeedBarrier');
+  const render=()=>{const current=values.at(-1),joined=level.parts.slice(0,step).reduce((sum,value)=>sum+value,0);total.textContent=current;equation.textContent=step?`${level.start} + ${joined} = ${current}`:'257 + 389 = ?';buttons.forEach((button,index)=>{button.disabled=index!==step;button.classList.toggle('gathered',index<step)});history.textContent=values.join(' → ')+(step===level.parts.length?' · สัตว์วิเศษรวมครบ 646 ตัว!':'');stage.style.setProperty('--groups-gathered',String(step/level.parts.length));groups.textContent='🦌 '+'🐇'.repeat(step)+' ·'.repeat(3-step);barrier.style.opacity=String(1-step*.25);barrier.style.animationDuration=`${.45+step*.4}s`;flag.style.left=`${8+step*24}%`;stop.disabled=step!==level.parts.length};
+  const reset=()=>{step=0;values.splice(1);render();fb.innerHTML=`<div class="star-chance">โอกาสรอบนี้ ${starRating(3)}</div>`};
+  buttons.forEach((button,index)=>button.onclick=()=>{if(index!==step)return;values.push(values.at(-1)+level.parts[index]);step++;render();tone(420+step*75,.22);fb.innerHTML=`<div class="star-chance">${values.at(-2)} + ${level.parts[index]} = ${values.at(-1)}${step===level.parts.length?' — กำแพงช้าจนหยุดแล้ว!':''}</div>`});
+  p.querySelector('#resetSwiftCreatures').onclick=()=>{reset();tone(330)};
+  stop.onclick=()=>finish(level,1);
+  render();
+  return;
+  }
   if(level?.type==='whisper-wave-tuner'){
   let waves=0;
   const sequence=[],p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback');
@@ -32,12 +45,13 @@ const world13BeginBase=beginLevel;
 beginLevel=id=>id===61&&!save.stars[61]?story([...window.WORLD_THIRTEEN_INTRO,...LEVELS[60].dialogue],()=>explore(61)):world13BeginBase(id);
 
 const world13MapBase=map;
-map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[62]){const nextLock=wrap.querySelector('.next-world-lock'),nextMarkup='<span>🌬️</span><div><small>ผ่านทะเลสาบเสียงกระซิบแล้ว</small><strong>ตอนที่ 63 · ทุ่งหญ้าแห่งความเร็ว</strong><p>สัตว์วิเศษกำลังวิ่งรอแบมแบม ชิป และฟลัฟฟี่</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`)}};
+map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[63]){const nextLock=wrap.querySelector('.next-world-lock'),nextMarkup='<span>🕯️</span><div><small>ผ่านทุ่งหญ้าแห่งความเร็วแล้ว</small><strong>ตอนที่ 64 · อุโมงค์แห่งภาพลวงตา</strong><p>ม่านภาพลวงตากำลังรอตะเกียงของทีม</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`)}};
 
 const world13InventoryBase=showInventory;
 showInventory=()=>{world13InventoryBase();const panel=document.querySelector('.collection-panel');if(panel&&!panel.querySelector('.collection-world-13'))panel.insertAdjacentHTML('beforeend',collectionWorld(13,'World 13 · ป่าเก่าแก่'))};
 
-if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,62);for(let id=1;id<=60;id++)save.stars[id]??=3}
+if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,63);for(let id=1;id<=60;id++)save.stars[id]??=3}
 else if(save.stars[60]&&save.unlocked<61){save.unlocked=61;persist()}
 if(!PLAYTEST_MODE&&save.stars[61]&&save.unlocked<62){save.unlocked=62;persist()}
+if(!PLAYTEST_MODE&&save.stars[62]&&save.unlocked<63){save.unlocked=63;persist()}
 if(save.player)home();
