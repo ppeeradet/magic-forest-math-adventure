@@ -2,6 +2,19 @@ const world13PlayBase=play;
 play=id=>{
   world13PlayBase(id);
   const level=LEVELS[id-1];
+  if(level?.type==='illusion-lantern-filter'){
+  let step=0;
+  const p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback'),values=[level.start];
+  p.innerHTML=`<div class="illusion-lantern-filter" id="illusionLanternFilter"><div class="illusion-lantern-stage" aria-hidden="true"><span id="illusionLayers">👤👤👤</span><i id="truthBeam"></i><b id="trueFootprints">👣</b></div><div class="illusion-lantern-total" aria-live="polite"><small>ภาพจริงที่เหลือ</small><strong id="illusionTotal">900</strong><b id="illusionEquation">900 − 457 = ?</b></div><div class="illusion-lantern-parts" role="group" aria-label="กรองภาพลวงทีละชั้น">${level.parts.map((part,index)=>`<button data-illusion-part="${index}" ${index?'disabled':''}><span>${index===0?'ม่านลวงชั้นใหญ่':index===1?'ม่านลวงชั้นกลาง':'เงาลวงสุดท้าย'}</span><b>−${part}</b><small>${index===0?'4 ร้อย':index===1?'5 สิบ':'7 หน่วย'}</small></button>`).join('')}</div><div class="illusion-lantern-history" id="illusionLanternHistory" aria-live="polite">900 · รอกรองภาพลวง 457 ภาพ</div></div><div class="garden-actions"><button class="secondary" id="resetIllusionLantern">คืนม่านลวงตา ↻</button><button class="primary" id="followTruePath" disabled>ตามภาพจริง 443 ภาพ</button></div>`;
+  const buttons=[...p.querySelectorAll('[data-illusion-part]')],total=p.querySelector('#illusionTotal'),equation=p.querySelector('#illusionEquation'),history=p.querySelector('#illusionLanternHistory'),stage=p.querySelector('#illusionLanternFilter'),layers=p.querySelector('#illusionLayers'),beam=p.querySelector('#truthBeam'),footprints=p.querySelector('#trueFootprints'),follow=p.querySelector('#followTruePath');
+  const render=()=>{const current=values.at(-1),removed=level.parts.slice(0,step).reduce((sum,value)=>sum+value,0);total.textContent=current;equation.textContent=step?`${level.start} − ${removed} = ${current}`:'900 − 457 = ?';buttons.forEach((button,index)=>{button.disabled=index!==step;button.classList.toggle('filtered',index<step)});history.textContent=values.join(' → ')+(step===level.parts.length?' · ภาพจริงเหลือ 443 ภาพ!':'');stage.style.setProperty('--illusions-filtered',String(step/level.parts.length));layers.textContent='👤'.repeat(3-step)+'✨'.repeat(step);beam.style.width=`${step/level.parts.length*100}%`;footprints.style.opacity=String(.2+step*.27);follow.disabled=step!==level.parts.length};
+  const reset=()=>{step=0;values.splice(1);render();fb.innerHTML=`<div class="star-chance">โอกาสรอบนี้ ${starRating(3)}</div>`};
+  buttons.forEach((button,index)=>button.onclick=()=>{if(index!==step)return;values.push(values.at(-1)-level.parts[index]);step++;render();tone(590-step*55,.22);fb.innerHTML=`<div class="star-chance">${values.at(-2)} − ${level.parts[index]} = ${values.at(-1)}${step===level.parts.length?' — รอยเท้าจริงนำไปถึงทางออกแล้ว!':''}</div>`});
+  p.querySelector('#resetIllusionLantern').onclick=()=>{reset();tone(330)};
+  follow.onclick=()=>finish(level,1);
+  render();
+  return;
+  }
   if(level?.type==='swift-creature-gather'){
   let step=0;
   const p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback'),values=[level.start];
@@ -45,13 +58,14 @@ const world13BeginBase=beginLevel;
 beginLevel=id=>id===61&&!save.stars[61]?story([...window.WORLD_THIRTEEN_INTRO,...LEVELS[60].dialogue],()=>explore(61)):world13BeginBase(id);
 
 const world13MapBase=map;
-map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[63]){const nextLock=wrap.querySelector('.next-world-lock'),nextMarkup='<span>🕯️</span><div><small>ผ่านทุ่งหญ้าแห่งความเร็วแล้ว</small><strong>ตอนที่ 64 · อุโมงค์แห่งภาพลวงตา</strong><p>ม่านภาพลวงตากำลังรอตะเกียงของทีม</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`)}};
+map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[64]){const nextLock=wrap.querySelector('.next-world-lock'),nextMarkup='<span>🌫️</span><div><small>ผ่านอุโมงค์ภาพลวงตาแล้ว</small><strong>ตอนที่ 65 · ป่าแห่งความโศกเศร้า</strong><p>หมอกเศร้ากำลังรอแสงกำลังใจจากทีม</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`)}};
 
 const world13InventoryBase=showInventory;
 showInventory=()=>{world13InventoryBase();const panel=document.querySelector('.collection-panel');if(panel&&!panel.querySelector('.collection-world-13'))panel.insertAdjacentHTML('beforeend',collectionWorld(13,'World 13 · ป่าเก่าแก่'))};
 
-if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,63);for(let id=1;id<=60;id++)save.stars[id]??=3}
+if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,64);for(let id=1;id<=60;id++)save.stars[id]??=3}
 else if(save.stars[60]&&save.unlocked<61){save.unlocked=61;persist()}
 if(!PLAYTEST_MODE&&save.stars[61]&&save.unlocked<62){save.unlocked=62;persist()}
 if(!PLAYTEST_MODE&&save.stars[62]&&save.unlocked<63){save.unlocked=63;persist()}
+if(!PLAYTEST_MODE&&save.stars[63]&&save.unlocked<64){save.unlocked=64;persist()}
 if(save.player)home();
