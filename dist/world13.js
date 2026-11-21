@@ -2,6 +2,19 @@ const world13PlayBase=play;
 play=id=>{
   world13PlayBase(id);
   const level=LEVELS[id-1];
+  if(level?.type==='sorrow-mist-lanterns'){
+  let lanterns=0;
+  const sequence=[],p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback');
+  p.innerHTML=`<div class="sorrow-mist-lanterns" id="sorrowMistLanterns"><div class="sorrow-mist-stage" aria-hidden="true"><span id="sorrowLanterns">· · · · ·</span><i id="hopeLight"></i><b id="revivingFlowers">🥀🥀🥀🥀🥀</b></div><div class="sorrow-mist-total" aria-live="polite"><small>แสงกำลังใจรวม</small><strong id="sorrowTotal">0</strong><b id="sorrowEquation">0 × 9 = 0</b></div><div class="sorrow-mist-buttons" role="group" aria-label="โคมกำลังใจ 5 ดวง">${Array.from({length:level.groups},(_,index)=>`<button data-sorrow-lantern="${index}" ${index?'disabled':''} aria-pressed="false"><span>🏮</span><b>โคมที่ ${index+1}</b><small>+${level.each} หน่วย</small></button>`).join('')}</div><div class="sorrow-mist-history" id="sorrowMistHistory" aria-live="polite">รอจุดโคมแรก · เป้าหมาย 45 หน่วย</div></div><div class="garden-actions"><button class="secondary" id="resetSorrowLanterns">ดับโคมและเริ่มใหม่ ↻</button><button class="primary" id="openHopePath" disabled>เปิดทางด้วยแสง 45 หน่วย</button></div>`;
+  const buttons=[...p.querySelectorAll('[data-sorrow-lantern]')],total=p.querySelector('#sorrowTotal'),equation=p.querySelector('#sorrowEquation'),history=p.querySelector('#sorrowMistHistory'),stage=p.querySelector('#sorrowMistLanterns'),lanternLine=p.querySelector('#sorrowLanterns'),light=p.querySelector('#hopeLight'),flowers=p.querySelector('#revivingFlowers'),open=p.querySelector('#openHopePath');
+  const render=()=>{const power=lanterns*level.each;total.textContent=power;equation.textContent=`${lanterns} × ${level.each} = ${power}`;buttons.forEach((button,index)=>{button.disabled=index!==lanterns;button.classList.toggle('lit',index<lanterns);button.setAttribute('aria-pressed',String(index<lanterns))});history.textContent=sequence.length?sequence.join(' → ')+(lanterns===level.groups?' · แสงกำลังใจครบ 45 หน่วย!':''):'รอจุดโคมแรก · เป้าหมาย 45 หน่วย';stage.style.setProperty('--lanterns-lit',String(lanterns/level.groups));lanternLine.textContent=Array.from({length:level.groups},(_,index)=>index<lanterns?'🏮':'·').join(' ');light.style.width=`${lanterns/level.groups*100}%`;flowers.textContent=Array.from({length:level.groups},(_,index)=>index<lanterns?'🌷':'🥀').join('');open.disabled=lanterns!==level.groups};
+  const reset=()=>{lanterns=0;sequence.splice(0);render();fb.innerHTML=`<div class="star-chance">โอกาสรอบนี้ ${starRating(3)}</div>`};
+  buttons.forEach((button,index)=>button.onclick=()=>{if(index!==lanterns)return;lanterns++;sequence.push(lanterns*level.each);render();tone(410+lanterns*58,.2);fb.innerHTML=`<div class="star-chance">โคม ${lanterns} × ${level.each} หน่วย = ${lanterns*level.each}${lanterns===level.groups?' — ป่ากลับมามีแสงแล้ว!':''}</div>`});
+  p.querySelector('#resetSorrowLanterns').onclick=()=>{reset();tone(330)};
+  open.onclick=()=>{finish(level,1);const nextButton=document.querySelector('#next');if(nextButton){nextButton.textContent='ดูฉากจบ World 13 ✦';nextButton.onclick=()=>story(window.WORLD_THIRTEEN_ENDING,map)}};
+  render();
+  return;
+  }
   if(level?.type==='illusion-lantern-filter'){
   let step=0;
   const p=document.querySelector('#puzzle'),fb=document.querySelector('#feedback'),values=[level.start];
@@ -58,14 +71,15 @@ const world13BeginBase=beginLevel;
 beginLevel=id=>id===61&&!save.stars[61]?story([...window.WORLD_THIRTEEN_INTRO,...LEVELS[60].dialogue],()=>explore(61)):world13BeginBase(id);
 
 const world13MapBase=map;
-map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[64]){const nextLock=wrap.querySelector('.next-world-lock'),nextMarkup='<span>🌫️</span><div><small>ผ่านอุโมงค์ภาพลวงตาแล้ว</small><strong>ตอนที่ 65 · ป่าแห่งความโศกเศร้า</strong><p>หมอกเศร้ากำลังรอแสงกำลังใจจากทีม</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`)}};
+map=()=>{world13MapBase();const wrap=document.querySelector('.map-wrap');if(!wrap||wrap.querySelector('.world-map-13'))return;const next=nextAdventure();wrap.insertAdjacentHTML('beforeend',worldMap(13,'World 13 · ป่าเก่าแก่และเสียงกระซิบ','เส้นทางรอบนอกบทใหม่ · ฟื้นฟูต้นไม้พันปี',next?.id));wrap.querySelectorAll('.world-map-13 [data-level]').forEach(button=>button.onclick=()=>beginLevel(+button.dataset.level));if(save.stars[65]){const nextLock=wrap.querySelector('.next-world-lock'),journeyTitle=wrap.querySelector('.journey-complete h2'),journeyCopy=wrap.querySelector('.journey-complete p'),nextMarkup='<span>🤫</span><div><small>World 13 สำเร็จแล้ว</small><strong>ตอนที่ 66 · ทะเลสาบแห่งความเงียบ</strong><p>สัญญาณแสงและเสียงชี้ทางสู่การผจญภัยครั้งถัดไป</p></div>';if(nextLock)nextLock.innerHTML=nextMarkup;else wrap.insertAdjacentHTML('beforeend',`<section class="next-world-lock world13-next" aria-label="ปลายทางถัดไป">${nextMarkup}</section>`);if(journeyTitle)journeyTitle.textContent='พิชิตครบ 65 ตอน!';if(journeyCopy){const totalStars=LEVELS.reduce((sum,l)=>sum+(save.stars[l.id]||0),0);journeyCopy.textContent=`ของวิเศษ ${save.items.length}/65 · ผลึกหัวใจ 10/10 · ดาว ${totalStars}/195`}}};
 
 const world13InventoryBase=showInventory;
 showInventory=()=>{world13InventoryBase();const panel=document.querySelector('.collection-panel');if(panel&&!panel.querySelector('.collection-world-13'))panel.insertAdjacentHTML('beforeend',collectionWorld(13,'World 13 · ป่าเก่าแก่'))};
 
-if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,64);for(let id=1;id<=60;id++)save.stars[id]??=3}
+if(PLAYTEST_TARGET==='world13'){save.unlocked=Math.max(save.unlocked,65);for(let id=1;id<=60;id++)save.stars[id]??=3}
 else if(save.stars[60]&&save.unlocked<61){save.unlocked=61;persist()}
 if(!PLAYTEST_MODE&&save.stars[61]&&save.unlocked<62){save.unlocked=62;persist()}
 if(!PLAYTEST_MODE&&save.stars[62]&&save.unlocked<63){save.unlocked=63;persist()}
 if(!PLAYTEST_MODE&&save.stars[63]&&save.unlocked<64){save.unlocked=64;persist()}
+if(!PLAYTEST_MODE&&save.stars[64]&&save.unlocked<65){save.unlocked=65;persist()}
 if(save.player)home();
