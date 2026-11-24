@@ -1,0 +1,1176 @@
+{
+  "version": 1,
+  "updated": "2026-11-24",
+  "items": [
+    {
+      "id": "item-001",
+      "nameTh": "เมล็ดแสง",
+      "nameEn": null,
+      "emoji": "🌱",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 1,
+        "world": 1,
+        "title": "ประตูเถาวัลย์"
+      },
+      "condition": "ผ่านตอนที่ 1 · ประตูเถาวัลย์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เก็บพลังจากประตูเถาวัลย์ ใช้ปลุกสิ่งที่หลับใหล",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-002",
+      "nameTh": "เศษผลึกฟ้า",
+      "nameEn": null,
+      "emoji": "💎",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 2,
+        "world": 1,
+        "title": "สะพานที่ถูกทำลาย"
+      },
+      "condition": "ผ่านตอนที่ 2 · สะพานที่ถูกทำลาย",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เศษหัวใจของป่า ส่งเสียงใสเมื่ออยู่ใกล้เวทมนตร์",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-003",
+      "nameTh": "ใบปัญญา",
+      "nameEn": null,
+      "emoji": "🍃",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 3,
+        "world": 1,
+        "title": "เสียงร้องในทุ่งเห็ด"
+      },
+      "condition": "ผ่านตอนที่ 3 · เสียงร้องในทุ่งเห็ด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ใบไม้ที่ชี้ทางให้ผู้กล้าซึ่งคิดอย่างรอบคอบ",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-004",
+      "nameTh": "หยดน้ำค้างแท้",
+      "nameEn": null,
+      "emoji": "💧",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 4,
+        "world": 1,
+        "title": "ถ้ำเสียงโกหก"
+      },
+      "condition": "ผ่านตอนที่ 4 · ถ้ำเสียงโกหก",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "น้ำค้างจากถ้ำเสียงโกหก ส่องแสงเมื่อได้ยินความจริง",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-005",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 1",
+      "nameEn": null,
+      "emoji": "🔑",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 5,
+        "world": 1,
+        "title": "ต้นไม้แห่งแสง"
+      },
+      "condition": "ผ่านตอนที่ 5 · ต้นไม้แห่งแสง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กุญแจชิ้นแรกสู่หัวใจแห่งป่า และเส้นทางสู่อาณาจักรถัดไป",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-006",
+      "nameTh": "ศิลาจันทร์คู่",
+      "nameEn": null,
+      "emoji": "🌙",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 6,
+        "world": 2,
+        "title": "ทะเลสาบแห่งดวงจันทร์"
+      },
+      "condition": "ผ่านตอนที่ 6 · ทะเลสาบแห่งดวงจันทร์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "หินสองสีที่รวมแสงเป็นสะพานข้ามทะเลสาบแห่งดวงจันทร์",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-007",
+      "nameTh": "แกนคริสตัลสมบูรณ์",
+      "nameEn": null,
+      "emoji": "💠",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 7,
+        "world": 2,
+        "title": "ถ้ำคริสตัล"
+      },
+      "condition": "ผ่านตอนที่ 7 · ถ้ำคริสตัล",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "แกนกลางจากคริสตัล 457 ชิ้นที่รอดจากเวทมนตร์ทำลาย",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-008",
+      "nameTh": "เกล็ดรุ้งแปดสี",
+      "nameEn": null,
+      "emoji": "🌈",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 8,
+        "world": 2,
+        "title": "น้ำตกสายรุ้ง"
+      },
+      "condition": "ผ่านตอนที่ 8 · น้ำตกสายรุ้ง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ประกายจากเกล็ด 56 ชิ้นของปลาสายรุ้งทั้งแปดตัว",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-009",
+      "nameTh": "ตราประตูใบไม้",
+      "nameEn": null,
+      "emoji": "🍂",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 9,
+        "world": 2,
+        "title": "อุโมงค์ใบไม้"
+      },
+      "condition": "ผ่านตอนที่ 9 · อุโมงค์ใบไม้",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่เกิดจากใบไม้ทองและเงินรวมกันครบ 445 ใบ",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-010",
+      "nameTh": "เม็ดทรายแห่งโอเอซิส",
+      "nameEn": null,
+      "emoji": "⌛",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 10,
+        "world": 2,
+        "title": "ทะเลทรายแห่งทรายเวทมนตร์"
+      },
+      "condition": "ผ่านตอนที่ 10 · ทะเลทรายแห่งทรายเวทมนตร์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ทราย 455 กิโลกรัมที่เหลือและช่วยปลุกโอเอซิสกลับคืนมา",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-011",
+      "nameTh": "โคมเห็ดรุ่งอรุณ",
+      "nameEn": null,
+      "emoji": "🏮",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 11,
+        "world": 3,
+        "title": "ดินแดนแห่งเห็ดเรืองแสง"
+      },
+      "condition": "ผ่านตอนที่ 11 · ดินแดนแห่งเห็ดเรืองแสง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "แสงจากโคมเห็ด 42 ดวงที่ปลุกนครทั้งเมืองให้ตื่น",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-012",
+      "nameTh": "ตะเกียงหมอกใส",
+      "nameEn": null,
+      "emoji": "🕯️",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 12,
+        "world": 3,
+        "title": "ป่าหมอกลึกลับ"
+      },
+      "condition": "ผ่านตอนที่ 12 · ป่าหมอกลึกลับ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "พลังแสง 643 หน่วยที่ทำให้เสียงลวงในหมอกเงียบลง",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-013",
+      "nameTh": "โน้ตกลีบดอกทอง",
+      "nameEn": null,
+      "emoji": "🎵",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 13,
+        "world": 3,
+        "title": "หุบเขาดอกไม้พูดได้"
+      },
+      "condition": "ผ่านตอนที่ 13 · หุบเขาดอกไม้พูดได้",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "บทเพลงจริงจากดอกไม้ 644 ดอก ชี้ทางสู่ผลึกหัวใจ",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-014",
+      "nameTh": "หยดน้ำตาเอลฟ์",
+      "nameEn": null,
+      "emoji": "🫧",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 14,
+        "world": 3,
+        "title": "ทะเลสาบน้ำตาเอลฟ์"
+      },
+      "condition": "ผ่านตอนที่ 14 · ทะเลสาบน้ำตาเอลฟ์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "หยดแสง 24 หยดที่พาเรือใบบัวข้ามความทรงจำอันเศร้า",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-015",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 3",
+      "nameEn": null,
+      "emoji": "💚",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 15,
+        "world": 3,
+        "title": "ป่าต้นไม้นับพัน"
+      },
+      "condition": "ผ่านตอนที่ 15 · ป่าต้นไม้นับพัน",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่ต้นไม้ 852 ต้นร่วมกันชิงคืนจากบัลลังก์เงา",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/levels.js"
+    },
+    {
+      "id": "item-016",
+      "nameTh": "เศษระฆังศิลา",
+      "nameEn": null,
+      "emoji": "🔔",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 16,
+        "world": 4,
+        "title": "กำแพงศิลาแห่งความเงียบ"
+      },
+      "condition": "ผ่านตอนที่ 16 · กำแพงศิลาแห่งความเงียบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เศษระฆังที่ตื่นขึ้นเมื่อเหลือศิลา 227 ก้อนบนกำแพงนครลอยฟ้า",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world4.js"
+    },
+    {
+      "id": "item-017",
+      "nameTh": "ตราผู้พิทักษ์เมฆ",
+      "nameEn": null,
+      "emoji": "🛡️",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 17,
+        "world": 4,
+        "title": "ลานประลองแห่งเวทมนตร์"
+      },
+      "condition": "ผ่านตอนที่ 17 · ลานประลองแห่งเวทมนตร์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราจากโล่ที่รับคาถา 5 ระลอกและสะสมพลังครบ 45 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world4.js"
+    },
+    {
+      "id": "item-018",
+      "nameTh": "คีย์โน้ตแห่งความสุข",
+      "nameEn": null,
+      "emoji": "🎹",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 18,
+        "world": 4,
+        "title": "แม่น้ำแห่งเสียงเพลง"
+      },
+      "condition": "ผ่านตอนที่ 18 · แม่น้ำแห่งเสียงเพลง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "คีย์ดนตรีจากสะพานเสียง 861 โน้ตที่เชื่อมสองฝั่งแม่น้ำ",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world4.js"
+    },
+    {
+      "id": "item-019",
+      "nameTh": "เข็มทิศกระจกจริง",
+      "nameEn": null,
+      "emoji": "🧭",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 19,
+        "world": 4,
+        "title": "เขาวงกตแห่งกระจก"
+      },
+      "condition": "ผ่านตอนที่ 19 · เขาวงกตแห่งกระจก",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เข็มทิศที่ชี้ทางจริงหลังภาพลวง 456 ชิ้นสลายไป",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world4.js"
+    },
+    {
+      "id": "item-020",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 4",
+      "nameEn": null,
+      "emoji": "💙",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 20,
+        "world": 4,
+        "title": "ทะเลสาบพิษ"
+      },
+      "condition": "ผ่านตอนที่ 20 · ทะเลสาบพิษ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกจากเกราะแสง 24 หยดที่ช่วยสัตว์ทั้งแปดและชำระทะเลสาบ",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/world4.js"
+    },
+    {
+      "id": "item-021",
+      "nameTh": "เมล็ดความทรงจำอบอุ่น",
+      "nameEn": null,
+      "emoji": "🌰",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 21,
+        "world": 5,
+        "title": "ป่าแห่งความทรงจำ"
+      },
+      "condition": "ผ่านตอนที่ 21 · ป่าแห่งความทรงจำ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เมล็ดจากภาพความทรงจำ 822 ชิ้นที่เรียงตัวเป็นแผนที่ช่วยสัตว์วิเศษ",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world5.js"
+    },
+    {
+      "id": "item-022",
+      "nameTh": "เศษนาฬิกาแห่งความหวัง",
+      "nameEn": null,
+      "emoji": "🕰️",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 22,
+        "world": 5,
+        "title": "หุบเขาแห่งการรอคอย"
+      },
+      "condition": "ผ่านตอนที่ 22 · หุบเขาแห่งการรอคอย",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เศษวงล้อเวลาที่เหลือ 513 วัน เตือนว่าความหวังเติบโตได้ระหว่างการรอคอย",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world5.js"
+    },
+    {
+      "id": "item-023",
+      "nameTh": "กลีบราตรีเจ็ดดาว",
+      "nameEn": null,
+      "emoji": "🌸",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 23,
+        "world": 5,
+        "title": "ทุ่งดอกไม้ราตรี"
+      },
+      "condition": "ผ่านตอนที่ 23 · ทุ่งดอกไม้ราตรี",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กลีบเรืองแสง 56 กลีบจากดอกไม้เจ็ดดอก ซึ่งบรรเลงทางลับสู่ปราสาท",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world5.js"
+    },
+    {
+      "id": "item-024",
+      "nameTh": "ตรากุญแจสองเผ่าพันธุ์",
+      "nameEn": null,
+      "emoji": "🗝️",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 24,
+        "world": 5,
+        "title": "ปราสาทแห่งเงามืด"
+      },
+      "condition": "ผ่านตอนที่ 24 · ปราสาทแห่งเงามืด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราจากเครือข่าย 463 สัญญาณ ซึ่งเปิดทางหนีให้นกฟีนิกซ์และมังกรน้อย",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world5.js"
+    },
+    {
+      "id": "item-025",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 5",
+      "nameEn": null,
+      "emoji": "💜",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 25,
+        "world": 5,
+        "title": "ห้องโถงแห่งความมืด"
+      },
+      "condition": "ผ่านตอนที่ 25 · ห้องโถงแห่งความมืด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่คืนรูปจากพลัง 461 หน่วย เป็นเครื่องหมายว่าการเดินทางผ่านมาครึ่งทาง",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world5.js"
+    },
+    {
+      "id": "item-026",
+      "nameTh": "ตราหกคาถา",
+      "nameEn": null,
+      "emoji": "🪄",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 26,
+        "world": 6,
+        "title": "ห้องแห่งการคูณ"
+      },
+      "condition": "ผ่านตอนที่ 26 · ห้องแห่งการคูณ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราจากวงแหวนคาถา 6 ชั้นและพลังรวม 54 หน่วย เปิดทางขึ้นสู่ฝูงนกฮูก",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world6.js"
+    },
+    {
+      "id": "item-027",
+      "nameTh": "ขนนกฮูกนำทาง",
+      "nameEn": null,
+      "emoji": "🪶",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 27,
+        "world": 6,
+        "title": "บันไดสู่จุดสูงสุด"
+      },
+      "condition": "ผ่านตอนที่ 27 · บันไดสู่จุดสูงสุด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ขนนกสีเงินจากฝูงนกฮูก 561 ตัว ส่องทางขึ้นบันไดท่ามกลางพลังเงา",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world6.js"
+    },
+    {
+      "id": "item-028",
+      "nameTh": "ศิลาพลังคงเหลือ",
+      "nameEn": null,
+      "emoji": "⚙️",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 28,
+        "world": 6,
+        "title": "บันไดสู่จุดสูงสุด"
+      },
+      "condition": "ผ่านตอนที่ 28 · บันไดสู่จุดสูงสุด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ศิลาที่เก็บพลังดี 355 หน่วยหลังถอนเวทมนตร์เงาออกจากบันไดลอยฟ้า",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world6.js"
+    },
+    {
+      "id": "item-029",
+      "nameTh": "น้ำยาเจ็ดประกาย",
+      "nameEn": null,
+      "emoji": "🧪",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 29,
+        "world": 6,
+        "title": "บันไดสู่จุดสูงสุด"
+      },
+      "condition": "ผ่านตอนที่ 29 · บันไดสู่จุดสูงสุด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "น้ำยา 7 ขวด ขวดละ 8 พลัง รวมแรงลอย 56 เท่าที่พาบันไดขึ้นเหนือเมฆ",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world6.js"
+    },
+    {
+      "id": "item-030",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 6",
+      "nameEn": null,
+      "emoji": "❤️",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 30,
+        "world": 6,
+        "title": "ห้องสมุดโบราณแห่งความรู้"
+      },
+      "condition": "ผ่านตอนที่ 30 · ห้องสมุดโบราณแห่งความรู้",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกแห่งความรู้จากหนังสือ 733 เล่ม เปิดรอยทางไปยังสวนพฤกษาแห่งชีวิต",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/world6.js"
+    },
+    {
+      "id": "item-031",
+      "nameTh": "เมล็ดชีวิตเรืองแสง",
+      "nameEn": null,
+      "emoji": "🌻",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 31,
+        "world": 7,
+        "title": "สวนพฤกษาแห่งชีวิต"
+      },
+      "condition": "ผ่านตอนที่ 31 · สวนพฤกษาแห่งชีวิต",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เมล็ดจากดอกไม้สด 436 ดอก ใช้ปลุกเส้นทางสู่ป่าแห่งเสียงกระซิบ",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world7.js"
+    },
+    {
+      "id": "item-032",
+      "nameTh": "ขนนกฮัมมิ่งเบิร์ด",
+      "nameEn": null,
+      "emoji": "🪽",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 32,
+        "world": 7,
+        "title": "ป่าแห่งเสียงกระซิบ"
+      },
+      "condition": "ผ่านตอนที่ 32 · ป่าแห่งเสียงกระซิบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ขนนกจากวงเพลง 8 ตัว ตัวละ 5 จังหวะ รวม 40 จังหวะ ชี้ทางสู่ถ้ำน้ำแข็ง",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world7.js"
+    },
+    {
+      "id": "item-033",
+      "nameTh": "แกนน้ำแข็งสองสี",
+      "nameEn": null,
+      "emoji": "🧿",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 33,
+        "world": 7,
+        "title": "ถ้ำน้ำแข็งเรืองแสง"
+      },
+      "condition": "ผ่านตอนที่ 33 · ถ้ำน้ำแข็งเรืองแสง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "แกนกลางจากสะพานน้ำแข็งฟ้าและม่วงรวม 633 ก้อน เก็บความเย็นโดยไม่ทำให้หัวใจแข็งชา",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world7.js"
+    },
+    {
+      "id": "item-034",
+      "nameTh": "ทรายเวลาใส",
+      "nameEn": null,
+      "emoji": "⏱️",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 34,
+        "world": 7,
+        "title": "บ่อน้ำพุแห่งกาลเวลา"
+      },
+      "condition": "ผ่านตอนที่ 34 · บ่อน้ำพุแห่งกาลเวลา",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ทรายจากวงล้อเวลาที่เหลือชิ้นสมบูรณ์ 563 ชิ้น ช่วยให้สายน้ำและเวลาคืนจังหวะ",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world7.js"
+    },
+    {
+      "id": "item-035",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 7",
+      "nameEn": null,
+      "emoji": "💖",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 35,
+        "world": 7,
+        "title": "ป่าต้องห้ามแห่งเงา"
+      },
+      "condition": "ผ่านตอนที่ 35 · ป่าต้องห้ามแห่งเงา",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่เป็นอิสระเมื่อหิ่งห้อย 9 ตัวรวมแสง 63 ครั้ง เปิดรอยทางสู่ทะเลสาบล่องหน",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/world7.js"
+    },
+    {
+      "id": "item-036",
+      "nameTh": "เกล็ดปลาสองแสง",
+      "nameEn": null,
+      "emoji": "🐚",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 36,
+        "world": 8,
+        "title": "ทะเลสาบล่องหน"
+      },
+      "condition": "ผ่านตอนที่ 36 · ทะเลสาบล่องหน",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เกล็ดจากปลาล่องหน 825 ตัว ส่องสีทองและเงินเพื่อชี้ทางผ่านสิ่งที่มองไม่เห็น",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world8.js"
+    },
+    {
+      "id": "item-037",
+      "nameTh": "เส้นไหมจันทร์",
+      "nameEn": null,
+      "emoji": "🧵",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 37,
+        "world": 8,
+        "title": "ถ้ำแมงมุมยักษ์"
+      },
+      "condition": "ผ่านตอนที่ 37 · ถ้ำแมงมุมยักษ์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เส้นไหมจากใยบริสุทธิ์ 524 เมตร อ่อนโยนแต่แข็งแรงพอจะนำทางผ่านถ้ำมืด",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world8.js"
+    },
+    {
+      "id": "item-038",
+      "nameTh": "ผลคริสตัลรุ่งอรุณ",
+      "nameEn": null,
+      "emoji": "🔷",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 38,
+        "world": 8,
+        "title": "ทุ่งหญ้าคริสตัล"
+      },
+      "condition": "ผ่านตอนที่ 38 · ทุ่งหญ้าคริสตัล",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลจากต้นคริสตัล 8 ต้น ต้นละ 6 ผล รวม 48 ผล เก็บแสงแรกของทุ่งไว้ภายใน",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world8.js"
+    },
+    {
+      "id": "item-039",
+      "nameTh": "ด้ายฝันสองสี",
+      "nameEn": null,
+      "emoji": "🧶",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 39,
+        "world": 8,
+        "title": "ป่าแห่งความฝัน"
+      },
+      "condition": "ผ่านตอนที่ 39 · ป่าแห่งความฝัน",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ด้ายจากความฝันสวยงามและกล้าหาญรวม 745 เรื่อง ทอเป็นแผนที่ที่ไม่หลงทาง",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world8.js"
+    },
+    {
+      "id": "item-040",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 8",
+      "nameEn": null,
+      "emoji": "💗",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 40,
+        "world": 8,
+        "title": "หุบเขาแห่งเสียงสะท้อน"
+      },
+      "condition": "ผ่านตอนที่ 40 · หุบเขาแห่งเสียงสะท้อน",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่คืนมาพร้อมเสียงจริง 444 ครั้ง เปิดเส้นทางตามกระแสน้ำสู่ลำธารแห่งความเร็ว",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/world8.js"
+    },
+    {
+      "id": "item-041",
+      "nameTh": "ครีบกระแสน้ำ",
+      "nameEn": null,
+      "emoji": "🐬",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 41,
+        "world": 9,
+        "title": "ลำธารแห่งความเร็ว"
+      },
+      "condition": "ผ่านตอนที่ 41 · ลำธารแห่งความเร็ว",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ครีบจากขบวนปลา 6 ตัวที่ว่ายต่อกัน 54 กิโลเมตร ช่วยทรงตัวในกระแสน้ำแรง",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world9.js"
+    },
+    {
+      "id": "item-042",
+      "nameTh": "ปริซึมสุริยะ",
+      "nameEn": null,
+      "emoji": "🔺",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 42,
+        "world": 9,
+        "title": "ถ้ำแห่งแสงอาทิตย์ลับ"
+      },
+      "condition": "ผ่านตอนที่ 42 · ถ้ำแห่งแสงอาทิตย์ลับ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ปริซึมที่รวมผลึกแสงเหลืองและส้ม 463 ชิ้น ส่องทางในสถานที่ที่ดวงอาทิตย์เข้าไม่ถึง",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world9.js"
+    },
+    {
+      "id": "item-043",
+      "nameTh": "น้ำตาหินบริสุทธิ์",
+      "nameEn": null,
+      "emoji": "🪨",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 43,
+        "world": 9,
+        "title": "ป่าหินร้องไห้"
+      },
+      "condition": "ผ่านตอนที่ 43 · ป่าหินร้องไห้",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "หยดน้ำบริสุทธิ์ 355 หยดที่คืนรอยยิ้มแก่ผู้พิทักษ์และเผยเงาดาวบนผิวน้ำ",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world9.js"
+    },
+    {
+      "id": "item-044",
+      "nameTh": "เข็มทิศดาวเจ็ดดวง",
+      "nameEn": null,
+      "emoji": "🌟",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 44,
+        "world": 9,
+        "title": "ทะเลสาบแห่งดวงดาว"
+      },
+      "condition": "ผ่านตอนที่ 44 · ทะเลสาบแห่งดวงดาว",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เข็มทิศจากดาว 7 ดวงรวมแสง 35 แฉก ชี้ทางผ่านความมืดไปยังสวนผลึก",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world9.js"
+    },
+    {
+      "id": "item-045",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 9",
+      "nameEn": null,
+      "emoji": "💕",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 45,
+        "world": 9,
+        "title": "ป่าแห่งความงดงาม"
+      },
+      "condition": "ผ่านตอนที่ 45 · ป่าแห่งความงดงาม",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่กลับมาเมื่อกุหลาบและลิลลี่รวม 832 ดอก เหลือผลึกหัวใจอีกเพียงชิ้นเดียว",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/world9.js"
+    },
+    {
+      "id": "item-046",
+      "nameTh": "ด้ายเขาวงกตจริง",
+      "nameEn": null,
+      "emoji": "🧩",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 46,
+        "world": 10,
+        "title": "ทางเดินแห่งเขาวงกต"
+      },
+      "condition": "ผ่านตอนที่ 46 · ทางเดินแห่งเขาวงกต",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ด้ายที่ทำเครื่องหมายทางจริง 411 เส้น ช่วยให้ทีมไม่ย้อนเข้าทางลวงของพ่อมดเงา",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world10.js"
+    },
+    {
+      "id": "item-047",
+      "nameTh": "ปีกกระซิบเก้าคู่",
+      "nameEn": null,
+      "emoji": "🦋",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 47,
+        "world": 10,
+        "title": "หุบเขาแห่งความเงียบสงัด"
+      },
+      "condition": "ผ่านตอนที่ 47 · หุบเขาแห่งความเงียบสงัด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ปีกแสงจากแมลงปอ 9 ตัวรวม 36 คู่ ใช้ส่งสัญญาณโดยไม่รบกวนความสงบ",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world10.js"
+    },
+    {
+      "id": "item-048",
+      "nameTh": "กุญแจมิตรภาพใต้ดิน",
+      "nameEn": null,
+      "emoji": "🤝",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 48,
+        "world": 10,
+        "title": "คุกใต้ดินแห่งความมืด"
+      },
+      "condition": "ผ่านตอนที่ 48 · คุกใต้ดินแห่งความมืด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กุญแจที่เกิดจากผู้ช่วย 533 ตัวร่วมแรงกันปลดโซ่เงาโดยไม่ทิ้งใครไว้ข้างหลัง",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world10.js"
+    },
+    {
+      "id": "item-049",
+      "nameTh": "ทำนองแห่งความสุข",
+      "nameEn": null,
+      "emoji": "🎼",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 49,
+        "world": 10,
+        "title": "ป่าแห่งเสียงดนตรี"
+      },
+      "condition": "ผ่านตอนที่ 49 · ป่าแห่งเสียงดนตรี",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ทำนอง 447 โน้ตที่ปลุกต้นไม้เครื่องดนตรีและนำทางไปยังทะเลสาบกระจก",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world10.js"
+    },
+    {
+      "id": "item-050",
+      "nameTh": "ผลึกหัวใจชิ้นที่ 10",
+      "nameEn": null,
+      "emoji": "💝",
+      "category": "ผลึกหัวใจ",
+      "rarity": "legendary",
+      "obtainedAt": {
+        "level": 50,
+        "world": 10,
+        "title": "ทะเลสาบแห่งการสะท้อน"
+      },
+      "condition": "ผ่านตอนที่ 50 · ทะเลสาบแห่งการสะท้อน",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกชิ้นสุดท้ายที่แสงสะท้อน 48 หน่วยประกอบเข้ากับอีกเก้าชิ้นจนหัวใจป่าครบ 10/10",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world10.js"
+    },
+    {
+      "id": "item-051",
+      "nameTh": "เข็มกลัดเมฆสองสี",
+      "nameEn": null,
+      "emoji": "🌤️",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 51,
+        "world": 11,
+        "title": "ดินแดนแห่งเมฆหมอก"
+      },
+      "condition": "ผ่านตอนที่ 51 · ดินแดนแห่งเมฆหมอก",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เข็มกลัดจากเมฆขาวและเมฆชมพู 643 ก้อน เตือนว่าความต่างสามารถเชื่อมเป็นสะพานเดียวกันได้",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world11.js"
+    },
+    {
+      "id": "item-052",
+      "nameTh": "ขนนกลมสงบ",
+      "nameEn": null,
+      "emoji": "🌬️",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 52,
+        "world": 11,
+        "title": "อุโมงค์แห่งลมกรด"
+      },
+      "condition": "ผ่านตอนที่ 52 · อุโมงค์แห่งลมกรด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ขนนกที่คงพลังลมดีไว้ 416 หน่วย ใช้นำทางผ่านอุโมงค์โดยไม่เร่งรีบจนหลงทาง",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world11.js"
+    },
+    {
+      "id": "item-053",
+      "nameTh": "เมล็ดดอกไม้ไฟเจ็ดดอก",
+      "nameEn": null,
+      "emoji": "🌠",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 53,
+        "world": 11,
+        "title": "ทุ่งหญ้าดอกไม้ไฟ"
+      },
+      "condition": "ผ่านตอนที่ 53 · ทุ่งหญ้าดอกไม้ไฟ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เมล็ดจากดอกไม้ไฟ 7 กลุ่ม กลุ่มละ 9 ดวง รวมประกาย 63 ดวงสำหรับจุดทางในคืนมืด",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world11.js"
+    },
+    {
+      "id": "item-054",
+      "nameTh": "กล่องความลับที่เปิดใจ",
+      "nameEn": null,
+      "emoji": "🔐",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 54,
+        "world": 11,
+        "title": "ป่าแห่งความลับ"
+      },
+      "condition": "ผ่านตอนที่ 54 · ป่าแห่งความลับ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กล่องที่เปิดเมื่อความลับและเบาะแสรวมเป็นความจริง 555 ชิ้น สอนให้กล้าพูดและรับฟังอย่างอ่อนโยน",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world11.js"
+    },
+    {
+      "id": "item-055",
+      "nameTh": "หินสะท้อนกระซิบ",
+      "nameEn": null,
+      "emoji": "🔊",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 55,
+        "world": 11,
+        "title": "ถ้ำแห่งเสียงกระซิบ"
+      },
+      "condition": "ผ่านตอนที่ 55 · ถ้ำแห่งเสียงกระซิบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "หินที่เก็บเสียงจริง 444 เสียงและสะท้อนเฉพาะถ้อยคำที่ช่วยให้เพื่อนเข้าใจกัน",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world11.js"
+    },
+    {
+      "id": "item-056",
+      "nameTh": "เข็มกลัดผีเสื้อจันทรา",
+      "nameEn": null,
+      "emoji": "🎑",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 56,
+        "world": 12,
+        "title": "ทะเลสาบแห่งแสงจันทร์"
+      },
+      "condition": "ผ่านตอนที่ 56 · ทะเลสาบแห่งแสงจันทร์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เข็มกลัดจากผีเสื้อ 7 ตัว ตัวละ 2 เส้น รวมแสงจันทร์ 14 เส้นสำหรับเปิดสะพานกลางคืน",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world12.js"
+    },
+    {
+      "id": "item-057",
+      "nameTh": "ใบไม้แห่งใจสงบ",
+      "nameEn": null,
+      "emoji": "🕊️",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 57,
+        "world": 12,
+        "title": "ป่าแห่งความสงบ"
+      },
+      "condition": "ผ่านตอนที่ 57 · ป่าแห่งความสงบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ใบไม้ที่รวมพลังสงบ 468 หน่วยกับความสุข 275 หน่วยเป็นพลังใจ 743 หน่วย",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world12.js"
+    },
+    {
+      "id": "item-058",
+      "nameTh": "เหรียญกล้าหาญ",
+      "nameEn": null,
+      "emoji": "🏅",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 58,
+        "world": 12,
+        "title": "หุบเขาแห่งความกล้าหาญ"
+      },
+      "condition": "ผ่านตอนที่ 58 · หุบเขาแห่งความกล้าหาญ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เหรียญจากความกล้าจริง 513 หน่วย ย้ำว่าความกล้าคือการลงมือช่วยกันแม้ยังรู้สึกกลัว",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world12.js"
+    },
+    {
+      "id": "item-059",
+      "nameTh": "ขวดหยดน้ำบริสุทธิ์",
+      "nameEn": null,
+      "emoji": "🧴",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 59,
+        "world": 12,
+        "title": "ลำธารแห่งความบริสุทธิ์"
+      },
+      "condition": "ผ่านตอนที่ 59 · ลำธารแห่งความบริสุทธิ์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ขวดบรรจุหยดน้ำ 9 หยด หยดละ 3 หน่วย รวมพลังรักษา 27 หน่วยโดยไม่สูญเปล่า",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world12.js"
+    },
+    {
+      "id": "item-060",
+      "nameTh": "โคมอัญมณีสองสี",
+      "nameEn": null,
+      "emoji": "🪔",
+      "category": "แสงและการนำทาง",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 60,
+        "world": 12,
+        "title": "ถ้ำแห่งอัญมณี"
+      },
+      "condition": "ผ่านตอนที่ 60 · ถ้ำแห่งอัญมณี",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "โคมจากเพชร 149 ก้อนและทับทิม 285 ก้อน รวมอัญมณี 434 ก้อนเพื่อส่องทางสู่ป่าเก่าแก่",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world12.js"
+    },
+    {
+      "id": "item-061",
+      "nameTh": "เมล็ดพันธุ์ต้นไม้พันปี",
+      "nameEn": null,
+      "emoji": "🫘",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 61,
+        "world": 13,
+        "title": "ป่าแห่งความเก่าแก่"
+      },
+      "condition": "ผ่านตอนที่ 61 · ป่าแห่งความเก่าแก่",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เมล็ดจากต้นไม้เก่าแก่ 334 ต้นที่รอดพ้นรอยเงา ใช้ปลูกความหวังให้ผืนป่ารุ่นต่อไป",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world13.js"
+    },
+    {
+      "id": "item-062",
+      "nameTh": "เปลือกหอยเก็บเสียง",
+      "nameEn": null,
+      "emoji": "🎙️",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 62,
+        "world": 13,
+        "title": "ทะเลสาบแห่งเสียงกระซิบ"
+      },
+      "condition": "ผ่านตอนที่ 62 · ทะเลสาบแห่งเสียงกระซิบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เปลือกหอยที่เก็บคลื่นเสียง 8 คลื่น คลื่นละ 6 หน่วย รวม 48 หน่วยโดยไม่ทำให้เสียงเพี้ยน",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world13.js"
+    },
+    {
+      "id": "item-063",
+      "nameTh": "เข็มกลัดสายลมคู่",
+      "nameEn": null,
+      "emoji": "🎐",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 63,
+        "world": 13,
+        "title": "ทุ่งหญ้าแห่งความเร็ว"
+      },
+      "condition": "ผ่านตอนที่ 63 · ทุ่งหญ้าแห่งความเร็ว",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เข็มกลัดจากขบวนสัตว์วิเศษ 646 ตัว ช่วยให้ทุกคนรักษาจังหวะและหยุดพร้อมกันอย่างปลอดภัย",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world13.js"
+    },
+    {
+      "id": "item-064",
+      "nameTh": "ตะเกียงมองความจริง",
+      "nameEn": null,
+      "emoji": "🪬",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 64,
+        "world": 13,
+        "title": "อุโมงค์แห่งภาพลวงตา"
+      },
+      "condition": "ผ่านตอนที่ 64 · อุโมงค์แห่งภาพลวงตา",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตะเกียงที่แยกภาพลวง 457 ภาพออกจนเหลือภาพจริง 443 ภาพ ใช้มองทางที่ซ่อนอยู่",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world13.js"
+    },
+    {
+      "id": "item-065",
+      "nameTh": "ดอกไม้แห่งกำลังใจ",
+      "nameEn": null,
+      "emoji": "💐",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 65,
+        "world": 13,
+        "title": "ป่าแห่งความโศกเศร้า"
+      },
+      "condition": "ผ่านตอนที่ 65 · ป่าแห่งความโศกเศร้า",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world13.js"
+    }
+  ]
+}
