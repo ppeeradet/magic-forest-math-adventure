@@ -1,0 +1,531 @@
+{
+  "date": "2026-11-24",
+  "browser": "Chrome headless CDP",
+  "report": [
+    {
+      "viewport": "mobile 390x844",
+      "stages": [
+        {
+          "stage": "home",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "map",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-explore",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-reward",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-62-explore",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-62-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-62-reward",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-explore",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-reward",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-explore",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-reward",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-explore",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-reward",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        }
+      ],
+      "levels": [
+        {
+          "id": 61,
+          "answer": "334",
+          "reward": {
+            "title": "ต้นไม้เก่าแก่ 334 ต้นได้รับการช่วยเหลือ!",
+            "note": "เมล็ดจากต้นไม้เก่าแก่ 334 ต้นที่รอดพ้นรอยเงา ใช้ปลูกความหวังให้ผืนป่ารุ่นต่อไป",
+            "stars": 3
+          }
+        },
+        {
+          "id": 62,
+          "answer": "48",
+          "reward": {
+            "title": "สะพานเสียงชัดครบ 48 หน่วย!",
+            "note": "เปลือกหอยที่เก็บคลื่นเสียง 8 คลื่น คลื่นละ 6 หน่วย รวม 48 หน่วยโดยไม่ทำให้เสียงเพี้ยน",
+            "stars": 3
+          }
+        },
+        {
+          "id": 63,
+          "answer": "646",
+          "reward": {
+            "title": "สัตว์วิเศษ 646 ตัวหยุดกำแพงได้แล้ว!",
+            "note": "เข็มกลัดจากขบวนสัตว์วิเศษ 646 ตัว ช่วยให้ทุกคนรักษาจังหวะและหยุดพร้อมกันอย่างปลอดภัย",
+            "stars": 3
+          }
+        },
+        {
+          "id": 64,
+          "answer": "443",
+          "reward": {
+            "title": "ภาพจริง 443 ภาพเผยทางออกแล้ว!",
+            "note": "ตะเกียงที่แยกภาพลวง 457 ภาพออกจนเหลือภาพจริง 443 ภาพ ใช้มองทางที่ซ่อนอยู่",
+            "stars": 3
+          }
+        },
+        {
+          "id": 65,
+          "answer": "45",
+          "reward": {
+            "title": "แสงกำลังใจสว่างครบ 45 หน่วย!",
+            "note": "ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง",
+            "stars": 3
+          }
+        }
+      ],
+      "ending": {
+        "completed": "พิชิตครบ 65 ตอน!",
+        "next": "ตอนที่ 66 · ทะเลสาบแห่งความเงียบ"
+      }
+    },
+    {
+      "viewport": "ipad 820x1180",
+      "stages": [
+        {
+          "stage": "home",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "map",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-explore",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-reward",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-62-explore",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44.000003814697266
+        },
+        {
+          "stage": "level-62-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-62-reward",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-explore",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-reward",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-explore",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-reward",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-explore",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-reward",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        }
+      ],
+      "levels": [
+        {
+          "id": 61,
+          "answer": "334",
+          "reward": {
+            "title": "ต้นไม้เก่าแก่ 334 ต้นได้รับการช่วยเหลือ!",
+            "note": "เมล็ดจากต้นไม้เก่าแก่ 334 ต้นที่รอดพ้นรอยเงา ใช้ปลูกความหวังให้ผืนป่ารุ่นต่อไป",
+            "stars": 3
+          }
+        },
+        {
+          "id": 62,
+          "answer": "48",
+          "reward": {
+            "title": "สะพานเสียงชัดครบ 48 หน่วย!",
+            "note": "เปลือกหอยที่เก็บคลื่นเสียง 8 คลื่น คลื่นละ 6 หน่วย รวม 48 หน่วยโดยไม่ทำให้เสียงเพี้ยน",
+            "stars": 3
+          }
+        },
+        {
+          "id": 63,
+          "answer": "646",
+          "reward": {
+            "title": "สัตว์วิเศษ 646 ตัวหยุดกำแพงได้แล้ว!",
+            "note": "เข็มกลัดจากขบวนสัตว์วิเศษ 646 ตัว ช่วยให้ทุกคนรักษาจังหวะและหยุดพร้อมกันอย่างปลอดภัย",
+            "stars": 3
+          }
+        },
+        {
+          "id": 64,
+          "answer": "443",
+          "reward": {
+            "title": "ภาพจริง 443 ภาพเผยทางออกแล้ว!",
+            "note": "ตะเกียงที่แยกภาพลวง 457 ภาพออกจนเหลือภาพจริง 443 ภาพ ใช้มองทางที่ซ่อนอยู่",
+            "stars": 3
+          }
+        },
+        {
+          "id": 65,
+          "answer": "45",
+          "reward": {
+            "title": "แสงกำลังใจสว่างครบ 45 หน่วย!",
+            "note": "ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง",
+            "stars": 3
+          }
+        }
+      ],
+      "ending": {
+        "completed": "พิชิตครบ 65 ตอน!",
+        "next": "ตอนที่ 66 · ทะเลสาบแห่งความเงียบ"
+      }
+    },
+    {
+      "viewport": "desktop 1366x768",
+      "stages": [
+        {
+          "stage": "home",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "map",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-explore",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-61-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-61-reward",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-62-explore",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-62-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-62-reward",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-63-explore",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-63-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-63-reward",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-64-explore",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-64-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-64-reward",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-65-explore",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level-65-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        },
+        {
+          "stage": "level-65-reward",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 56
+        }
+      ],
+      "levels": [
+        {
+          "id": 61,
+          "answer": "334",
+          "reward": {
+            "title": "ต้นไม้เก่าแก่ 334 ต้นได้รับการช่วยเหลือ!",
+            "note": "เมล็ดจากต้นไม้เก่าแก่ 334 ต้นที่รอดพ้นรอยเงา ใช้ปลูกความหวังให้ผืนป่ารุ่นต่อไป",
+            "stars": 3
+          }
+        },
+        {
+          "id": 62,
+          "answer": "48",
+          "reward": {
+            "title": "สะพานเสียงชัดครบ 48 หน่วย!",
+            "note": "เปลือกหอยที่เก็บคลื่นเสียง 8 คลื่น คลื่นละ 6 หน่วย รวม 48 หน่วยโดยไม่ทำให้เสียงเพี้ยน",
+            "stars": 3
+          }
+        },
+        {
+          "id": 63,
+          "answer": "646",
+          "reward": {
+            "title": "สัตว์วิเศษ 646 ตัวหยุดกำแพงได้แล้ว!",
+            "note": "เข็มกลัดจากขบวนสัตว์วิเศษ 646 ตัว ช่วยให้ทุกคนรักษาจังหวะและหยุดพร้อมกันอย่างปลอดภัย",
+            "stars": 3
+          }
+        },
+        {
+          "id": 64,
+          "answer": "443",
+          "reward": {
+            "title": "ภาพจริง 443 ภาพเผยทางออกแล้ว!",
+            "note": "ตะเกียงที่แยกภาพลวง 457 ภาพออกจนเหลือภาพจริง 443 ภาพ ใช้มองทางที่ซ่อนอยู่",
+            "stars": 3
+          }
+        },
+        {
+          "id": 65,
+          "answer": "45",
+          "reward": {
+            "title": "แสงกำลังใจสว่างครบ 45 หน่วย!",
+            "note": "ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง",
+            "stars": 3
+          }
+        }
+      ],
+      "ending": {
+        "completed": "พิชิตครบ 65 ตอน!",
+        "next": "ตอนที่ 66 · ทะเลสาบแห่งความเงียบ"
+      }
+    }
+  ]
+}

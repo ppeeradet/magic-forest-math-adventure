@@ -1,0 +1,122 @@
+import {spawn} from 'node:child_process';
+import {mkdirSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+
+const root=resolve(import.meta.dirname,'..');
+const chrome='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const baseUrl='http://127.0.0.1:4318';
+const debugPort=9333;
+const profile=join(tmpdir(),`mfma-world13-cdp-${process.pid}`);
+const screenshotDir=join(root,'planning','screenshots');
+mkdirSync(screenshotDir,{recursive:true});
+
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function retry(fn,label,attempts=80){
+  let last;
+  for(let i=0;i<attempts;i++)try{return await fn()}catch(error){last=error;await sleep(100)}
+  throw new Error(`${label}: ${last?.message||last}`);
+}
+
+const server=spawn(process.execPath,['tools/preview-server.mjs'],{cwd:root,stdio:'ignore',windowsHide:true});
+const browser=spawn(chrome,[
+  '--headless=new',`--remote-debugging-port=${debugPort}`,'--remote-debugging-address=127.0.0.1',
+  `--user-data-dir=${profile}`,'--no-first-run','--disable-default-apps','--disable-gpu','--hide-scrollbars','about:blank'
+],{stdio:'ignore',windowsHide:true});
+
+let socket;
+try{
+  await retry(async()=>{const response=await fetch(baseUrl);if(!response.ok)throw new Error(String(response.status))},'preview server');
+  const target=await retry(async()=>{
+    const response=await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+    const pages=await response.json();
+    const page=pages.find(item=>item.type==='page');
+    if(!page?.webSocketDebuggerUrl)throw new Error('ยังไม่พบ page target');
+    return page;
+  },'Chrome DevTools');
+
+  socket=new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true})});
+  let messageId=0;
+  const pending=new Map(),browserErrors=[];
+  socket.addEventListener('message',event=>{
+    const message=JSON.parse(event.data);
+    if(message.id){const waiter=pending.get(message.id);if(!waiter)return;pending.delete(message.id);message.error?waiter.reject(new Error(message.error.message)):waiter.resolve(message.result);return}
+    if(message.method==='Runtime.exceptionThrown')browserErrors.push(message.params.exceptionDetails?.text||'Runtime exception');
+    if(message.method==='Log.entryAdded'&&['error','warning'].includes(message.params.entry.level))browserErrors.push(`${message.params.entry.level}: ${message.params.entry.text}`);
+  });
+  const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++messageId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}))});
+  await Promise.all([cdp('Page.enable'),cdp('Runtime.enable'),cdp('Log.enable')]);
+
+  async function evaluate(expression){
+    const result=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+    if(result.exceptionDetails)throw new Error(result.exceptionDetails.text||'evaluate failed');
+    return result.result.value;
+  }
+  async function waitFor(selector,timeout=5000){
+    const started=Date.now();
+    while(Date.now()-started<timeout){if(await evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}))`))return;await sleep(40)}
+    throw new Error(`ไม่พบ ${selector}`);
+  }
+  const click=async selector=>{await waitFor(selector);const ok=await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el||el.disabled)return false;el.click();return true})()`);if(!ok)throw new Error(`คลิกไม่ได้: ${selector}`)};
+  async function metrics(stage,viewport){
+    const value=await evaluate(`(()=>{const buttons=[...document.querySelectorAll('button')].map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight);return {stage:${JSON.stringify(stage)},innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth+1,minButtonHeight:buttons.length?Math.min(...buttons.map(r=>r.height)):0}})()`);
+    if(value.overflow)throw new Error(`${viewport} ${stage} มี horizontal overflow ${value.scrollWidth}>${value.innerWidth}`);
+    if(value.minButtonHeight&&value.minButtonHeight<44)throw new Error(`${viewport} ${stage} touch target ต่ำกว่า 44px: ${value.minButtonHeight}`);
+    return value;
+  }
+
+  const configs={
+    61:{reset:'#resetAncientRoots',steps:['[data-root-part="0"]','[data-root-part="1"]','[data-root-part="2"]'],total:'#ancientRootTotal',answer:'334',finish:'#openAncientPath'},
+    62:{reset:'#resetWhisperWaves',steps:Array.from({length:8},(_,i)=>`[data-whisper-wave="${i}"]`),total:'#whisperTotal',answer:'48',finish:'#crossWhisperBridge'},
+    63:{reset:'#resetSwiftCreatures',steps:['[data-swift-part="0"]','[data-swift-part="1"]','[data-swift-part="2"]'],total:'#swiftTotal',answer:'646',finish:'#stopSpeedBarrier'},
+    64:{reset:'#resetIllusionLantern',steps:['[data-illusion-part="0"]','[data-illusion-part="1"]','[data-illusion-part="2"]'],total:'#illusionTotal',answer:'443',finish:'#followTruePath'},
+    65:{reset:'#resetSorrowLanterns',steps:Array.from({length:5},(_,i)=>`[data-sorrow-lantern="${i}"]`),total:'#sorrowTotal',answer:'45',finish:'#openHopePath'}
+  };
+  const viewports=[['mobile',390,844],['ipad',820,1180],['desktop',1366,768]],report=[];
+  for(const [name,width,height] of viewports){
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:name==='mobile'});
+    await cdp('Page.navigate',{url:`${baseUrl}/?playtest=world13&browserqa=${Date.now()}`});
+    await waitFor('#mapBtn',8000);
+    const run={viewport:`${name} ${width}x${height}`,stages:[],levels:[]};
+    run.stages.push(await metrics('home',name));
+    await click('#mapBtn');await waitFor('.world-map-13');
+    run.stages.push(await metrics('map',name));
+    for(const id of [61,62,63,64,65]){
+      const config=configs[id];
+      await click(`.world-map-13 [data-level="${id}"]`);
+      await click('#skip');await waitFor('[data-spot="0"]');
+      for(let spot=0;spot<4;spot++)await click(`[data-spot="${spot}"]`);
+      const clueCount=await evaluate(`document.querySelector('#clueCount').textContent`);
+      if(clueCount!=='4')throw new Error(`ตอน ${id} สำรวจได้ ${clueCount}/4`);
+      run.stages.push(await metrics(`level-${id}-explore`,name));
+      await click('#solve');await waitFor(config.reset);
+      run.stages.push(await metrics(`level-${id}-puzzle`,name));
+      await click(config.reset);
+      for(const selector of config.steps)await click(selector);
+      const answer=await evaluate(`document.querySelector(${JSON.stringify(config.total)}).textContent`);
+      if(answer!==config.answer)throw new Error(`ตอน ${id} ได้ ${answer} แทน ${config.answer}`);
+      await click(config.finish);await waitFor('.reward');
+      const reward=await evaluate(`(()=>({title:document.querySelector('.reward h2')?.textContent,note:document.querySelector('.loot small')?.textContent,stars:document.querySelectorAll('.reward .rating-stars .earned').length}))()`);
+      if(!reward.note||reward.note==='ของวิเศษจากการผจญภัย'||reward.stars!==3)throw new Error(`รางวัลตอน ${id} ไม่สมบูรณ์`);
+      run.stages.push(await metrics(`level-${id}-reward`,name));
+      run.levels.push({id,answer,reward});
+      if(id===65){
+        const shot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+        writeFileSync(join(screenshotDir,`world13-full-${name}-${width}x${height}.png`),Buffer.from(shot.data,'base64'));
+        await click('#next');await click('#skip');await waitFor('.world-map-13');
+      }else{await click('#next');await waitFor('.world-map-13')}
+    }
+    const ending=await evaluate(`(()=>({completed:document.querySelector('.journey-complete h2')?.textContent,next:document.querySelector('.next-world-lock strong')?.textContent}))()`);
+    if(!ending.completed?.includes('65')||!ending.next?.includes('66'))throw new Error(`${name} ฉากจบ/ตอนถัดไปไม่ครบ`);
+    run.ending=ending;report.push(run);
+  }
+  if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
+  writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
+  console.log('✓ World 13 browser full interaction ผ่าน 61–65 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+}finally{
+  try{socket?.close()}catch{}
+  browser.kill();server.kill();
+  await sleep(200);
+  rmSync(profile,{recursive:true,force:true});
+}

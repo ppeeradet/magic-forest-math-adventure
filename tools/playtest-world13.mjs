@@ -46,6 +46,6 @@ check(runtime.includes("nextButton.textContent='ดูฉากจบ World 13 �
 check(styles.includes('@media(max-width:560px)')&&styles.includes('@media(prefers-reduced-motion:reduce)')&&styles.includes('min-height:70px'),'responsive/touch/reduced motion ไม่ครบ');
 check(app.includes("'world13'"),'app ต้องรองรับ playtest=world13');
 check(index.includes('world13.css?v=132')&&index.includes('data/world13.js?v=132')&&index.includes('world13.js?v=132'),'index ต้องโหลด World 13 รุ่น 132');
-check(sw.includes('magic-forest-v133')&&sw.includes('./app.js?v=133')&&sw.includes('./world13.css?v=132')&&sw.includes('./world13.js?v=132')&&sw.includes('./data/world13.js?v=132'),'service worker ต้อง precache World 13 และ app รุ่นปัจจุบัน');
+check(sw.includes('magic-forest-v134')&&sw.includes('./app.js?v=133')&&sw.includes('./world13.css?v=132')&&sw.includes('./world13.js?v=132')&&sw.includes('./data/world13.js?v=132'),'service worker ต้อง precache World 13 และ app รุ่นปัจจุบัน');
 if(errors.length){console.error(errors.map(error=>`✗ ${error}`).join('\n'));process.exit(1)}
 console.log('✓ World 13 ด่าน 61–65 ผ่าน: 334 · 48 · 646 · 443 · 45 · exploration · native controls · reset · save · map · ending · responsive');

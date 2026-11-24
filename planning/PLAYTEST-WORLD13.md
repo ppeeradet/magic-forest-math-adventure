@@ -1,6 +1,6 @@
-# Regression Playtest · World 13
+# Full Interaction Playtest · World 13
 
-วันที่ทดสอบ: 23 พฤศจิกายน 2026  
+วันที่ทดสอบ: 24 พฤศจิกายน 2026  
 URL QA: `?playtest=world13` (สถานะชั่วคราว ไม่บันทึกทับเซฟจริง)
 
 ## ขอบเขตที่ผ่านแล้ว
@@ -20,6 +20,7 @@ URL QA: `?playtest=world13` (สถานะชั่วคราว ไม่�
 | `node tools/validate-content.mjs` | ผ่าน |
 | `node tools/validate-world13-spec.mjs` | ผ่าน |
 | `node tools/playtest-world13.mjs` | ผ่าน |
+| `node tools/browser-playtest-world13.mjs` | ผ่านครบ 5 ด่าน × 3 viewport · console warning/error = 0 |
 
 ## Responsive visual smoke test
 
@@ -33,13 +34,20 @@ URL QA: `?playtest=world13` (สถานะชั่วคราว ไม่�
 
 ภาพหลักฐานอยู่ใน `planning/screenshots/world13-mobile-390x844.png`, `world13-ipad-820x1180.png` และ `world13-desktop-1366x768.png`
 
-## สิ่งที่ยังต้องทดสอบด้วย UI
+## Full interaction ใน Chrome
 
-- เล่นต่อเนื่องด่าน 61–65 โดยกด hotspot, reset และรับรางวัลจริงครบทุกด่าน
-- ตรวจ keyboard focus และข้อความ `aria-live` ในเบราว์เซอร์จริง
-- เล่นด่านจริงที่ 390×844 และ 820×1180 เพื่อตรวจ horizontal overflow/touch target ระหว่างกลไก ไม่ใช่เฉพาะหน้าเริ่มต้น
-- ตรวจ console warning/error = 0 ตลอดเส้นทาง
+- เล่นต่อเนื่องด่าน 61–65 ครบทั้ง mobile 390×844, iPad 820×1180 และ desktop 1366×768
+- ทุกด่านกดสำรวจ 4 จุด, reset กลไก, ทำลำดับจนได้ 334 / 48 / 646 / 443 / 45 และรับรางวัล 3 ดาว
+- ตรวจทุกหน้าหลักระหว่าง home, map, exploration, puzzle และ reward: ไม่มี horizontal overflow และ touch target ที่มองเห็นไม่ต่ำกว่า 44 px
+- ฉากจบแสดง “พิชิตครบ 65 ตอน!” และทางเชื่อมตอนที่ 66 “ทะเลสาบแห่งความเงียบ”
+- console warning/error = 0 หลังเพิ่ม `mobile-web-app-capable`
+- ผลละเอียดแบบ machine-readable อยู่ใน `planning/world13-browser-playtest.json`
+- ภาพรางวัลด่าน 65 อยู่ใน `planning/screenshots/world13-full-mobile-390x844.png`, `world13-full-ipad-820x1180.png` และ `world13-full-desktop-1366x768.png`
+
+## งานตรวจเสริมภายหลัง
+
+- manual keyboard/screen-reader pass บนอุปกรณ์จริงยังทำเพิ่มได้ แต่ native button และ `aria-live` ผ่าน automated contract แล้ว
 
 ## สรุป
 
-World 13 ผ่าน automated regression และ responsive visual smoke test ครบ 3 viewport แต่ยังไม่ถือว่า “full interaction playtest” จนกว่าจะเล่นกลไกจริงครบรายการ UI ด้านบน
+World 13 ผ่าน full interaction และ responsive playtest ครบทั้ง 5 ด่านบน 3 viewport พร้อมหลักฐาน JSON/PNG และพร้อมเดินหน้าสู่ specification ของ World 14
