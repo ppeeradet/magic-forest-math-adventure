@@ -1,4 +1,4 @@
-import { mountLakeEnergy } from './data/lake-energy-view.mjs';
+import { mountLakeEnergy } from './data/lake-energy-view.js';
 
 const lakeLevel = LEVELS.find(level => level.id === 66);
 const previousPlay = play;

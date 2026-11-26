@@ -1,4 +1,4 @@
-import { lakeEnergy, lakeEnergyAt } from './lake-energy.mjs';
+import { lakeEnergy, lakeEnergyAt } from './lake-energy.js';
 
 // Mount inside the game's puzzle panel. The caller owns rewards and saving.
 export function mountLakeEnergy(panel, onComplete) {

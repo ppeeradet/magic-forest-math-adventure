@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lakeEnergyAt } from '../dist/data/lake-energy.mjs';
+import { lakeEnergyAt } from '../dist/data/lake-energy.js';
 
 const bank = JSON.parse(readFileSync(new URL('../dist/data/question-bank.json', import.meta.url), 'utf8'));
 const level = bank.find(entry => entry.id === 66);

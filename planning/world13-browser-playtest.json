@@ -173,8 +173,8 @@
         }
       ],
       "ending": {
-        "completed": "พิชิตครบ 65 ตอน!",
-        "next": "ตอนที่ 66 · ทะเลสาบแห่งความเงียบ"
+        "completed": "5/5",
+        "next": "ไปต่อที่นี่ ✦ตอนที่ 66 ทะเลสาบแห่งความเงียบย้ายพลัง 1 หน่วยให้รวมได้ง่ายขึ้น"
       }
     },
     {
@@ -297,7 +297,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         }
       ],
       "levels": [
@@ -348,8 +348,8 @@
         }
       ],
       "ending": {
-        "completed": "พิชิตครบ 65 ตอน!",
-        "next": "ตอนที่ 66 · ทะเลสาบแห่งความเงียบ"
+        "completed": "5/5",
+        "next": "ไปต่อที่นี่ ✦ตอนที่ 66 ทะเลสาบแห่งความเงียบย้ายพลัง 1 หน่วยให้รวมได้ง่ายขึ้น"
       }
     },
     {
@@ -374,7 +374,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-61-puzzle",
@@ -416,7 +416,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-puzzle",
@@ -523,8 +523,8 @@
         }
       ],
       "ending": {
-        "completed": "พิชิตครบ 65 ตอน!",
-        "next": "ตอนที่ 66 · ทะเลสาบแห่งความเงียบ"
+        "completed": "5/5",
+        "next": "ไปต่อที่นี่ ✦ตอนที่ 66 ทะเลสาบแห่งความเงียบย้ายพลัง 1 หน่วยให้รวมได้ง่ายขึ้น"
       }
     }
   ]

@@ -107,8 +107,17 @@ try{
         await click('#next');await click('#skip');await waitFor('.world-map-13');
       }else{await click('#next');await waitFor('.world-map-13')}
     }
-    const ending=await evaluate(`(()=>({completed:document.querySelector('.journey-complete h2')?.textContent,next:document.querySelector('.next-world-lock strong')?.textContent}))()`);
-    if(!ending.completed?.includes('65')||!ending.next?.includes('66'))throw new Error(`${name} ฉากจบ/ตอนถัดไปไม่ครบ`);
+    await waitFor('.world-map-14 [data-level="66"]:not(:disabled)').catch(async error => {
+      throw new Error(error.message + JSON.stringify({browserErrors, state:await evaluate('({levels:LEVELS.length,unlocked:save.unlocked,cards:document.querySelectorAll(".world-map-14").length})')}));
+    });
+    const ending=await evaluate(`(()=>({completed:document.querySelector('.world-map-13 .world-progress strong')?.textContent,next:document.querySelector('.world-map-14 [data-level="66"]:not(:disabled)')?.textContent}))()`);
+    if(ending.completed!=='5/5'||!ending.next?.includes('66'))throw new Error(`${name} ฉากจบ/ตอนถัดไปไม่ครบ: ${JSON.stringify(ending)}`);
+    await click('.world-map-14 [data-level="66"]');await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    for(let i=0;i<3;i++)await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('จี้แสงทะเลสาบ') && document.documentElement.scrollWidth <= innerWidth"))throw new Error(`${name} ด่าน 66 หรือรางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
