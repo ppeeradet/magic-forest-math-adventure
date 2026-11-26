@@ -72,7 +72,8 @@ const ITEM_BOOK={
  'เปลือกหอยเก็บเสียง':{art:'echo-crystal.png',note:'เปลือกหอยที่เก็บคลื่นเสียง 8 คลื่น คลื่นละ 6 หน่วย รวม 48 หน่วยโดยไม่ทำให้เสียงเพี้ยน'},
  'เข็มกลัดสายลมคู่':{art:'explorer-compass.png',note:'เข็มกลัดจากขบวนสัตว์วิเศษ 646 ตัว ช่วยให้ทุกคนรักษาจังหวะและหยุดพร้อมกันอย่างปลอดภัย'},
  'ตะเกียงมองความจริง':{art:'moon.png',note:'ตะเกียงที่แยกภาพลวง 457 ภาพออกจนเหลือภาพจริง 443 ภาพ ใช้มองทางที่ซ่อนอยู่'},
- 'ดอกไม้แห่งกำลังใจ':{art:'golden-star.png',note:'ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง'}
+ 'ดอกไม้แห่งกำลังใจ':{art:'golden-star.png',note:'ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง'},
+ 'จี้แสงทะเลสาบ':{art:'moon.png',note:'จี้ที่ระลึกจากการรวมพลัง 686 หน่วยเพื่อเปิดทางข้ามทะเลสาบแห่งความเงียบ'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

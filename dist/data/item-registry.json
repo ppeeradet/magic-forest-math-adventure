@@ -1171,6 +1171,24 @@
       "description": "ดอกไม้ที่เกิดจากโคม 5 ดวง ดวงละ 9 หน่วย รวมแสงกำลังใจ 45 หน่วยเพื่อเปลี่ยนหมอกเศร้าเป็นความหวัง",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world13.js"
+    },
+    {
+      "id": "item-066",
+      "nameTh": "จี้แสงทะเลสาบ",
+      "nameEn": null,
+      "emoji": "🌙",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 66,
+        "world": 14,
+        "title": "ทะเลสาบแห่งความเงียบ"
+      },
+      "condition": "ผ่านตอนที่ 66 · ทะเลสาบแห่งความเงียบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการรวมพลัง 686 หน่วยเพื่อเปิดทางข้ามทะเลสาบแห่งความเงียบ",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world14.js"
     }
   ]
 }
