@@ -134,6 +134,22 @@ try{
     await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('เข็มกลัดผู้สำรวจถ้ำ')"))throw new Error(`${name} ด่าน 67 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-14 [data-level="68"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level68-hope-flowers',name));
+    await click('[data-flower="0"]');
+    await click('[data-flower="0"]');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 7 ')"))throw new Error(`${name} ด่าน 68 นับดอกซ้ำ`);
+    await click('[data-reset-flowers]');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 0 ') && document.querySelector('[data-finish-flowers]').disabled"))throw new Error(`${name} ด่าน 68 เริ่มใหม่ไม่ผ่าน`);
+    for(let i=0;i<9;i++)await click('[data-flower="'+i+'"]');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 63 ')"))throw new Error(`${name} ด่าน 68 นับกลีบไม่ผ่าน`);
+    await click('[data-finish-flowers]');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('กลีบแสงแห่งความหวัง')"))throw new Error(`${name} ด่าน 68 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);

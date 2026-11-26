@@ -1207,6 +1207,24 @@
       "description": "เข็มกลัดที่ระลึกจากการลบพลังทีละหลักจนพบว่าพลังในถ้ำเหลือ 342 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world14.js"
+    },
+    {
+      "id": "item-068",
+      "nameTh": "กลีบแสงแห่งความหวัง",
+      "nameEn": null,
+      "emoji": "🌷",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 68,
+        "world": 14,
+        "title": "ป่าแห่งความหวัง"
+      },
+      "condition": "ผ่านตอนที่ 68 · ป่าแห่งความหวัง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กลีบแสงที่ระลึกจากการปลุกดอกไม้ 9 ดอก ดอกละ 7 กลีบ รวม 63 กลีบ",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world14.js"
     }
   ]
 }

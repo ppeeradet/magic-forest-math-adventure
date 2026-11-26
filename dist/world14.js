@@ -2,6 +2,40 @@ import { mountLakeEnergy } from './data/lake-energy-view.js';
 
 const lakeLevel = LEVELS.find(level => level.id === 66);
 const caveLevel = LEVELS.find(level => level.id === 67);
+const hopeLevel = LEVELS.find(level => level.id === 68);
+
+function mountHopeFlowers(panel, level) {
+  panel.innerHTML = `<p role="status" aria-atomic="true"></p>
+    <div role="group" aria-label="แปลงดอกไม้" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
+      ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="ดอกที่ ${index + 1}" aria-pressed="false" style="min-height:44px">🌱 ${index + 1}</button>`).join('')}
+    </div><div class="garden-actions"><button type="button" class="secondary" data-reset-flowers>เริ่มใหม่ ↻</button><button type="button" class="primary" data-finish-flowers disabled>เก็บแสงจากดอกไม้</button></div>`;
+  const status = panel.querySelector('[role="status"]');
+  const flowers = [...panel.querySelectorAll('[data-flower]')];
+  const reset = panel.querySelector('[data-reset-flowers]');
+  const done = panel.querySelector('[data-finish-flowers]');
+  const bloomed = new Set();
+  function render() {
+    status.textContent = `${bloomed.size} × ${level.each} = ${bloomed.size * level.each} กลีบ`;
+    done.disabled = bloomed.size !== level.groups;
+    flowers.forEach((button, index) => {
+      const open = bloomed.has(index);
+      button.setAttribute('aria-pressed', String(open));
+      button.textContent = `${open ? '🌷' : '🌱'} ${index + 1}`;
+    });
+  }
+  flowers.forEach((button, index) => {
+    button.onclick = () => { bloomed.add(index); render(); };
+  });
+  reset.onclick = () => { bloomed.clear(); render(); flowers[0].focus(); };
+  done.onclick = () => {
+    if (done.disabled || bloomed.size * level.each !== level.answer) return;
+    done.disabled = true;
+    reset.disabled = true;
+    flowers.forEach(button => { button.disabled = true; });
+    finish(level, 1);
+  };
+  render();
+}
 
 function mountCaveEnergy(panel, level) {
   let step = 0;
@@ -36,6 +70,7 @@ function mountCaveEnergy(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
   if (id === caveLevel.id) mountCaveEnergy(document.querySelector('#puzzle'), caveLevel);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
@@ -52,7 +87,7 @@ map = () => {
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-14"><h2>World 14 · ทะเลสาบแห่งความเงียบ</h2><div class="stage-grid"></div></section>');
   const grid = wrap.querySelector('.world-map-14 .stage-grid');
   const recommended = nextAdventure()?.id;
-  grid.innerHTML = [lakeLevel, caveLevel].map(level => stageCard(level, recommended)).join('');
+  grid.innerHTML = [lakeLevel, caveLevel, hopeLevel].map(level => stageCard(level, recommended)).join('');
   grid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -64,5 +99,9 @@ if (save.stars[65] && save.unlocked < lakeLevel.id) {
 }
 if (save.stars[66] && save.unlocked < caveLevel.id) {
   save.unlocked = caveLevel.id;
+  persist();
+}
+if (save.stars[67] && save.unlocked < hopeLevel.id) {
+  save.unlocked = hopeLevel.id;
   persist();
 }
