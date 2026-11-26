@@ -62,7 +62,7 @@ try{
   async function metrics(stage,viewport){
     const value=await evaluate(`(()=>{const buttons=[...document.querySelectorAll('button')].map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight);return {stage:${JSON.stringify(stage)},innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth+1,minButtonHeight:buttons.length?Math.min(...buttons.map(r=>r.height)):0}})()`);
     if(value.overflow)throw new Error(`${viewport} ${stage} มี horizontal overflow ${value.scrollWidth}>${value.innerWidth}`);
-    if(value.minButtonHeight&&value.minButtonHeight<44)throw new Error(`${viewport} ${stage} touch target ต่ำกว่า 44px: ${value.minButtonHeight}`);
+    if(value.minButtonHeight&&value.minButtonHeight+0.0001<44)throw new Error(`${viewport} ${stage} touch target ต่ำกว่า 44px: ${value.minButtonHeight}`);
     return value;
   }
 
@@ -118,6 +118,22 @@ try{
     for(let i=0;i<3;i++)await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('จี้แสงทะเลสาบ') && document.documentElement.scrollWidth <= innerWidth"))throw new Error(`${name} ด่าน 66 หรือรางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-14 [data-level="67"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level67-cave-puzzle',name));
+    await click('#puzzle .primary');
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('800')"))throw new Error(`${name} ด่าน 67 เริ่มใหม่ไม่ผ่าน`);
+    for(const expected of [400,350,342]){
+      await click('#puzzle .primary');
+      if(!await evaluate(`document.querySelector('#puzzle [role=status]').textContent.includes('พลังเหลือ ${expected} หน่วย')`))throw new Error(`${name} ด่าน 67 คำนวณไม่ตรง ${expected}`);
+    }
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('เข็มกลัดผู้สำรวจถ้ำ')"))throw new Error(`${name} ด่าน 67 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);

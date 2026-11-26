@@ -1189,6 +1189,24 @@
       "description": "จี้ที่ระลึกจากการรวมพลัง 686 หน่วยเพื่อเปิดทางข้ามทะเลสาบแห่งความเงียบ",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world14.js"
+    },
+    {
+      "id": "item-067",
+      "nameTh": "เข็มกลัดผู้สำรวจถ้ำ",
+      "nameEn": null,
+      "emoji": "🕯️",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 67,
+        "world": 14,
+        "title": "ถ้ำแห่งความมืดมิด"
+      },
+      "condition": "ผ่านตอนที่ 67 · ถ้ำแห่งความมืดมิด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เข็มกลัดที่ระลึกจากการลบพลังทีละหลักจนพบว่าพลังในถ้ำเหลือ 342 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world14.js"
     }
   ]
 }
