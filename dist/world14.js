@@ -4,6 +4,7 @@ const lakeLevel = LEVELS.find(level => level.id === 66);
 const caveLevel = LEVELS.find(level => level.id === 67);
 const hopeLevel = LEVELS.find(level => level.id === 68);
 const meadowLevel = LEVELS.find(level => level.id === 69);
+const riverLevel = LEVELS.find(level => level.id === 70);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -68,15 +69,16 @@ function mountHopeFlowers(panel, level) {
   render();
 }
 
-function mountCaveEnergy(panel, level) {
+function mountSubtraction(panel, level) {
+  const unit = level.unit ?? 'หน่วย';
   let step = 0;
   let remaining = level.start;
   panel.innerHTML = '<p role="status" aria-atomic="true"></p><div class="garden-actions"><button type="button" class="primary" style="min-height:44px"></button><button type="button" class="secondary" style="min-height:44px">เริ่มใหม่ ↻</button></div>';
   const status = panel.querySelector('[role="status"]');
   const [advance, reset] = panel.querySelectorAll('button');
   function render(equation = '') {
-    status.textContent = `${equation ? equation + ' · ' : ''}พลังเหลือ ${remaining} หน่วย`;
-    advance.textContent = step === level.parts.length ? 'เปิดทางออกจากถ้ำ' : `ลบ ${level.parts[step]} หน่วย`;
+    status.textContent = `${equation ? equation + ' · ' : ''}${level.unit ? 'ความทรงจำเหลือ' : 'พลังเหลือ'} ${remaining} ${unit}`;
+    advance.textContent = step === level.parts.length ? (level.finishLabel ?? 'เปิดทางออกจากถ้ำ') : `ลบ ${level.parts[step]} ${unit}`;
   }
   advance.onclick = () => {
     if (step === level.parts.length) {
@@ -103,7 +105,7 @@ play = id => {
   previousPlay(id);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if (id === caveLevel.id) mountCaveEnergy(document.querySelector('#puzzle'), caveLevel);
+  if (id === caveLevel.id || id === riverLevel.id) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -119,7 +121,7 @@ map = () => {
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-14"><h2>World 14 · ทะเลสาบแห่งความเงียบ</h2><div class="stage-grid"></div></section>');
   const grid = wrap.querySelector('.world-map-14 .stage-grid');
   const recommended = nextAdventure()?.id;
-  grid.innerHTML = [lakeLevel, caveLevel, hopeLevel, meadowLevel].map(level => stageCard(level, recommended)).join('');
+  grid.innerHTML = [lakeLevel, caveLevel, hopeLevel, meadowLevel, riverLevel].map(level => stageCard(level, recommended)).join('');
   grid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -139,5 +141,9 @@ if (save.stars[67] && save.unlocked < hopeLevel.id) {
 }
 if (save.stars[68] && save.unlocked < meadowLevel.id) {
   save.unlocked = meadowLevel.id;
+  persist();
+}
+if (save.stars[69] && save.unlocked < riverLevel.id) {
+  save.unlocked = riverLevel.id;
   persist();
 }

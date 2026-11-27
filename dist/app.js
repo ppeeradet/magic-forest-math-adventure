@@ -76,7 +76,8 @@ const ITEM_BOOK={
  'จี้แสงทะเลสาบ':{art:'moon.png',note:'จี้ที่ระลึกจากการรวมพลัง 686 หน่วยเพื่อเปิดทางข้ามทะเลสาบแห่งความเงียบ'},
  'เข็มกลัดผู้สำรวจถ้ำ':{art:'golden-star.png',note:'เข็มกลัดที่ระลึกจากการลบพลังทีละหลักจนพบว่าพลังในถ้ำเหลือ 342 หน่วย'},
  'กลีบแสงแห่งความหวัง':{art:'golden-star.png',note:'กลีบแสงที่ระลึกจากการปลุกดอกไม้ 9 ดอก ดอกละ 7 กลีบ รวม 63 กลีบ'},
- 'กระดิ่งเสียงหัวเราะ':{art:'golden-star.png',note:'กระดิ่งที่ระลึกจากการรวมเสียงหัวเราะ 512 กับ 299 จนครบ 811 เสียง'}
+ 'กระดิ่งเสียงหัวเราะ':{art:'golden-star.png',note:'กระดิ่งที่ระลึกจากการรวมเสียงหัวเราะ 512 กับ 299 จนครบ 811 เสียง'},
+ 'หยดน้ำแห่งความทรงจำ':{art:'moon.png',note:'หยดน้ำที่ระลึกจากการคืนความทรงจำ 424 เรื่องให้กลับสู่แม่น้ำ'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

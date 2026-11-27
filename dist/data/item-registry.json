@@ -1243,6 +1243,24 @@
       "description": "กระดิ่งที่ระลึกจากการรวมเสียงหัวเราะ 512 กับ 299 จนครบ 811 เสียง",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world14.js"
+    },
+    {
+      "id": "item-070",
+      "nameTh": "หยดน้ำแห่งความทรงจำ",
+      "nameEn": null,
+      "emoji": "💧",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 70,
+        "world": 14,
+        "title": "แม่น้ำแห่งความทรงจำ"
+      },
+      "condition": "ผ่านตอนที่ 70 · แม่น้ำแห่งความทรงจำ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "หยดน้ำที่ระลึกจากการคืนความทรงจำ 424 เรื่องให้กลับสู่แม่น้ำ",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world14.js"
     }
   ]
 }
