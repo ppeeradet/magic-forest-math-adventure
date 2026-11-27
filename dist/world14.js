@@ -3,6 +3,37 @@ import { mountLakeEnergy } from './data/lake-energy-view.js';
 const lakeLevel = LEVELS.find(level => level.id === 66);
 const caveLevel = LEVELS.find(level => level.id === 67);
 const hopeLevel = LEVELS.find(level => level.id === 68);
+const meadowLevel = LEVELS.find(level => level.id === 69);
+
+function mountLaughingMeadow(panel, level) {
+  let step = 0;
+  let total = level.start;
+  panel.innerHTML = '<p role="status" aria-atomic="true"></p><div class="garden-actions"><button type="button" class="primary" style="min-height:44px"></button><button type="button" class="secondary" style="min-height:44px">เริ่มใหม่ ↻</button></div>';
+  const status = panel.querySelector('[role="status"]');
+  const [advance, reset] = panel.querySelectorAll('button');
+  function render() {
+    status.textContent = ['😊', '😊 + 🎵', '😊 + 🎵 − ♪'][step] + ` · ${total} เสียง`;
+    advance.textContent = ['เติม 300 เสียง', 'คืน 1 เสียง', 'ยืนยันเสียงหัวเราะ'][step];
+  }
+  advance.onclick = () => {
+    if (step === level.parts.length) {
+      if (advance.disabled || total !== level.answer) return;
+      advance.disabled = reset.disabled = true;
+      finish(level, 1);
+      return;
+    }
+    total += level.parts[step++];
+    render();
+    tone(step === 1 ? 660 : 520);
+  };
+  reset.onclick = () => {
+    step = 0;
+    total = level.start;
+    render();
+    advance.focus();
+  };
+  render();
+}
 
 function mountHopeFlowers(panel, level) {
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
@@ -70,6 +101,7 @@ function mountCaveEnergy(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
   if (id === caveLevel.id) mountCaveEnergy(document.querySelector('#puzzle'), caveLevel);
   if (id === lakeLevel.id) {
@@ -87,7 +119,7 @@ map = () => {
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-14"><h2>World 14 · ทะเลสาบแห่งความเงียบ</h2><div class="stage-grid"></div></section>');
   const grid = wrap.querySelector('.world-map-14 .stage-grid');
   const recommended = nextAdventure()?.id;
-  grid.innerHTML = [lakeLevel, caveLevel, hopeLevel].map(level => stageCard(level, recommended)).join('');
+  grid.innerHTML = [lakeLevel, caveLevel, hopeLevel, meadowLevel].map(level => stageCard(level, recommended)).join('');
   grid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -103,5 +135,9 @@ if (save.stars[66] && save.unlocked < caveLevel.id) {
 }
 if (save.stars[67] && save.unlocked < hopeLevel.id) {
   save.unlocked = hopeLevel.id;
+  persist();
+}
+if (save.stars[68] && save.unlocked < meadowLevel.id) {
+  save.unlocked = meadowLevel.id;
   persist();
 }

@@ -150,11 +150,25 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('กลีบแสงแห่งความหวัง')"))throw new Error(`${name} ด่าน 68 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-14 [data-level="69"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level69-laughing-meadow',name));
+    await click('#puzzle .primary');
+    await click('#puzzle .secondary');
+    for(const total of [512,812,811]){
+      if(!await evaluate(`document.querySelector('#puzzle [role=status]').textContent.includes('${total} เสียง')`))throw new Error(`${name} ด่าน 69 ยอดไม่ตรง ${total}`);
+      await click('#puzzle .primary');
+    }
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('กระดิ่งเสียงหัวเราะ')"))throw new Error(`${name} ด่าน 69 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ World 13 browser full interaction ผ่าน 61–65 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–69 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();
