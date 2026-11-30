@@ -1,4 +1,4 @@
-import { mountLakeEnergy } from './data/lake-energy-view.js';
+import { mountLakeEnergy } from './data/lake-energy-view.js?v=142';
 
 const lakeLevel = LEVELS.find(level => level.id === 66);
 const caveLevel = LEVELS.find(level => level.id === 67);
@@ -6,6 +6,7 @@ const hopeLevel = LEVELS.find(level => level.id === 68);
 const meadowLevel = LEVELS.find(level => level.id === 69);
 const riverLevel = LEVELS.find(level => level.id === 70);
 const fruitLevel = LEVELS.find(level => level.id === 71);
+const bellLevel = LEVELS.find(level => level.id === 72);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -105,6 +106,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === bellLevel.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === bellLevel.answer) finish(bellLevel, 1);
+    }, {
+      actions:['ย้ายกระดิ่งลม 12 อัน', 'รวมกระดิ่งสองกอง', 'บันทึกยอดกระดิ่ง'],
+      status:['กระดิ่งลม 345 อัน · กระดิ่งเงิน 288 อัน', 'กระดิ่งลม 333 อัน · กระดิ่งเงิน 300 อัน', '345 + 288 = 333 + 300 = 633 อัน'],
+      total: (345 - 12) + (288 + 12),
+    });
+  }
   if (id === fruitLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), fruitLevel);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
@@ -130,8 +140,10 @@ map = () => {
   });
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-15"><h2>World 15 · ป่าแห่งความสุข</h2><div class="stage-grid"></div></section>');
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
-  fruitGrid.innerHTML = stageCard(fruitLevel, recommended);
-  fruitGrid.querySelector('button').onclick = () => beginLevel(fruitLevel.id);
+  fruitGrid.innerHTML = [fruitLevel, bellLevel].map(level => stageCard(level, recommended)).join('');
+  fruitGrid.querySelectorAll('button').forEach(button => {
+    button.onclick = () => beginLevel(Number(button.dataset.level));
+  });
 };
 
 if (save.stars[65] && save.unlocked < lakeLevel.id) {
@@ -156,5 +168,9 @@ if (save.stars[69] && save.unlocked < riverLevel.id) {
 }
 if (save.stars[70] && save.unlocked < fruitLevel.id) {
   save.unlocked = fruitLevel.id;
+  persist();
+}
+if (save.stars[71] && save.unlocked < bellLevel.id) {
+  save.unlocked = bellLevel.id;
   persist();
 }

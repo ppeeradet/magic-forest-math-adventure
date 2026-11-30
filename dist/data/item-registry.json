@@ -1279,6 +1279,24 @@
       "description": "เมล็ดที่ระลึกจากการเปิดผลไม้ 8 ผล ผลละ 5 เมล็ด รวม 40 เมล็ด",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world15.js"
+    },
+    {
+      "id": "item-072",
+      "nameTh": "ตรากระดิ่งคู่",
+      "nameEn": null,
+      "emoji": "🔔",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 72,
+        "world": 15,
+        "title": "หุบเขาแห่งเสียงกระดิ่ง"
+      },
+      "condition": "ผ่านตอนที่ 72 · หุบเขาแห่งเสียงกระดิ่ง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการจัดกระดิ่งสองกองให้รวมกันได้ 633 อัน",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world15.js"
     }
   ]
 }

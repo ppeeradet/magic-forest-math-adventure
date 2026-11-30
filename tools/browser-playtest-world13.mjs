@@ -194,11 +194,24 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('เมล็ดแห่งความสุข')"))throw new Error(`${name} ด่าน 71 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-15 [data-level="72"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level72-bell-valley',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('333 อัน · กระดิ่งเงิน 300 อัน')"))throw new Error(`${name} ด่าน 72 โอนไม่ผ่าน`);
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('345 อัน · กระดิ่งเงิน 288 อัน')"))throw new Error(`${name} ด่าน 72 เริ่มใหม่ไม่ผ่าน`);
+    for(let i=0;i<3;i++)await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ตรากระดิ่งคู่')"))throw new Error(`${name} ด่าน 72 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–71 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–72 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

@@ -1,10 +1,10 @@
 import { lakeEnergy, lakeEnergyAt } from './lake-energy.js';
 
 // Mount inside the game's puzzle panel. The caller owns rewards and saving.
-export function mountLakeEnergy(panel, onComplete) {
+export function mountLakeEnergy(panel, onComplete, variant) {
   let step = 0;
   let completed = false;
-  const actions = [
+  const actions = variant?.actions ?? [
     'โอนพลังความมืด 1 หน่วย',
     'รวมพลังทั้งสองกลุ่ม',
     'เปิดทางข้ามทะเลสาบ',
@@ -19,7 +19,7 @@ export function mountLakeEnergy(panel, onComplete) {
   const [advance, reset] = panel.querySelectorAll('button');
   function render() {
     const { silence, darkness, combined } = lakeEnergyAt(step);
-    status.textContent = combined === null
+    status.textContent = variant ? variant.status[step] : combined === null
       ? `พลังความเงียบ ${silence} หน่วย · พลังความมืด ${darkness} หน่วย`
       : `${lakeEnergy.silence} + ${lakeEnergy.darkness} = ${silence} + ${darkness} = ${combined} หน่วย`;
     advance.textContent = actions[step];
@@ -30,7 +30,7 @@ export function mountLakeEnergy(panel, onComplete) {
       completed = true;
       advance.disabled = true;
       reset.disabled = true;
-      onComplete(lakeEnergyAt(step).combined);
+      onComplete(variant?.total ?? lakeEnergyAt(step).combined);
       return;
     }
     step += 1;
