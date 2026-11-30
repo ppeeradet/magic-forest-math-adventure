@@ -1261,6 +1261,24 @@
       "description": "หยดน้ำที่ระลึกจากการคืนความทรงจำ 424 เรื่องให้กลับสู่แม่น้ำ",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world14.js"
+    },
+    {
+      "id": "item-071",
+      "nameTh": "เมล็ดแห่งความสุข",
+      "nameEn": null,
+      "emoji": "🌱",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 71,
+        "world": 15,
+        "title": "ป่าแห่งความสุข"
+      },
+      "condition": "ผ่านตอนที่ 71 · ป่าแห่งความสุข",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เมล็ดที่ระลึกจากการเปิดผลไม้ 8 ผล ผลละ 5 เมล็ด รวม 40 เมล็ด",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world15.js"
     }
   ]
 }

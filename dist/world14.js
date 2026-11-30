@@ -5,6 +5,7 @@ const caveLevel = LEVELS.find(level => level.id === 67);
 const hopeLevel = LEVELS.find(level => level.id === 68);
 const meadowLevel = LEVELS.find(level => level.id === 69);
 const riverLevel = LEVELS.find(level => level.id === 70);
+const fruitLevel = LEVELS.find(level => level.id === 71);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -37,22 +38,23 @@ function mountLaughingMeadow(panel, level) {
 }
 
 function mountHopeFlowers(panel, level) {
+  const fruit = level.type === 'joy-fruit';
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
-    <div role="group" aria-label="แปลงดอกไม้" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
-      ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="ดอกที่ ${index + 1}" aria-pressed="false" style="min-height:44px">🌱 ${index + 1}</button>`).join('')}
-    </div><div class="garden-actions"><button type="button" class="secondary" data-reset-flowers>เริ่มใหม่ ↻</button><button type="button" class="primary" data-finish-flowers disabled>เก็บแสงจากดอกไม้</button></div>`;
+    <div role="group" aria-label="${fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้'}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
+      ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${fruit ? 'ผล' : 'ดอก'}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
+    </div><div class="garden-actions"><button type="button" class="secondary" data-reset-flowers>เริ่มใหม่ ↻</button><button type="button" class="primary" data-finish-flowers disabled>${fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้'}</button></div>`;
   const status = panel.querySelector('[role="status"]');
   const flowers = [...panel.querySelectorAll('[data-flower]')];
   const reset = panel.querySelector('[data-reset-flowers]');
   const done = panel.querySelector('[data-finish-flowers]');
   const bloomed = new Set();
   function render() {
-    status.textContent = `${bloomed.size} × ${level.each} = ${bloomed.size * level.each} กลีบ`;
+    status.textContent = `${bloomed.size} × ${level.each} = ${bloomed.size * level.each} ${fruit ? 'เมล็ด' : 'กลีบ'}`;
     done.disabled = bloomed.size !== level.groups;
     flowers.forEach((button, index) => {
       const open = bloomed.has(index);
       button.setAttribute('aria-pressed', String(open));
-      button.textContent = `${open ? '🌷' : '🌱'} ${index + 1}`;
+      button.textContent = `${fruit ? (open ? '🌱' : '🍎') : (open ? '🌷' : '🌱')} ${index + 1}`;
     });
   }
   flowers.forEach((button, index) => {
@@ -103,6 +105,7 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === fruitLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), fruitLevel);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
   if (id === caveLevel.id || id === riverLevel.id) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
@@ -125,6 +128,10 @@ map = () => {
   grid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
+  wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-15"><h2>World 15 · ป่าแห่งความสุข</h2><div class="stage-grid"></div></section>');
+  const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
+  fruitGrid.innerHTML = stageCard(fruitLevel, recommended);
+  fruitGrid.querySelector('button').onclick = () => beginLevel(fruitLevel.id);
 };
 
 if (save.stars[65] && save.unlocked < lakeLevel.id) {
@@ -145,5 +152,9 @@ if (save.stars[68] && save.unlocked < meadowLevel.id) {
 }
 if (save.stars[69] && save.unlocked < riverLevel.id) {
   save.unlocked = riverLevel.id;
+  persist();
+}
+if (save.stars[70] && save.unlocked < fruitLevel.id) {
+  save.unlocked = fruitLevel.id;
   persist();
 }
