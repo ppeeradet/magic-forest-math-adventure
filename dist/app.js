@@ -81,7 +81,8 @@ const ITEM_BOOK={
  'เมล็ดแห่งความสุข':{art:'golden-star.png',note:'เมล็ดที่ระลึกจากการเปิดผลไม้ 8 ผล ผลละ 5 เมล็ด รวม 40 เมล็ด'},
  'ตรากระดิ่งคู่':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกระดิ่งสองกองให้รวมกันได้ 633 อัน'},
  'ศิลาประกายเงียบ':{art:'echo-crystal.png',note:'ศิลาที่ระลึกจากการคำนวณจนรู้ว่าหินแห่งความเงียบยังเหลือ 425 ก้อน'},
- 'ใบไม้บันทึกความลับ':{art:'adventure-map.png',note:'ใบไม้ที่ชิปใช้บันทึกความลับ 32 เรื่องจากต้นไม้ทั้งแปดต้น'}
+ 'ใบไม้บันทึกความลับ':{art:'adventure-map.png',note:'ใบไม้ที่ชิปใช้บันทึกความลับ 32 เรื่องจากต้นไม้ทั้งแปดต้น'},
+ 'จี้ผิวน้ำสงบ':{art:'moon.png',note:'จี้ที่ระลึกจากการรวมพลัง 925 หน่วยจนผิวน้ำทะเลสาบกลับมาสงบ'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

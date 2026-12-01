@@ -179,6 +179,13 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level75-anger-lake",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -290,7 +297,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-explore",
@@ -406,6 +413,13 @@
         },
         {
           "stage": "level74-secret-trees",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level75-anger-lake",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -637,6 +651,13 @@
         },
         {
           "stage": "level74-secret-trees",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level75-anger-lake",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

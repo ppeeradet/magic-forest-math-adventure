@@ -1333,6 +1333,24 @@
       "description": "ใบไม้ที่ชิปใช้บันทึกความลับ 32 เรื่องจากต้นไม้ทั้งแปดต้น",
       "imagePath": "assets/items/adventure-map.png",
       "source": "dist/data/world15.js"
+    },
+    {
+      "id": "item-075",
+      "nameTh": "จี้ผิวน้ำสงบ",
+      "nameEn": null,
+      "emoji": "💧",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 75,
+        "world": 15,
+        "title": "ทะเลสาบแห่งความโกรธ"
+      },
+      "condition": "ผ่านตอนที่ 75 · ทะเลสาบแห่งความโกรธ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการรวมพลัง 925 หน่วยจนผิวน้ำทะเลสาบกลับมาสงบ",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world15.js"
     }
   ]
 }

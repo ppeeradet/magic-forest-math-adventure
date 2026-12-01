@@ -9,6 +9,7 @@ const fruitLevel = LEVELS.find(level => level.id === 71);
 const bellLevel = LEVELS.find(level => level.id === 72);
 const quietCave = LEVELS.find(level => level.id === 73);
 const secretTrees = LEVELS.find(level => level.id === 74);
+const angerLake = LEVELS.find(level => level.id === 75);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -114,6 +115,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === angerLake.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === angerLake.answer) finish(angerLake, 1);
+    }, {
+      actions:['ย้ายพลัง 1 หน่วย', 'รวมพลังทั้งสองกลุ่ม', 'ทำให้ผิวน้ำสงบ'],
+      status:['พลังความโกรธ 549 หน่วย · พลังความเกลียดชัง 376 หน่วย', 'พลังความโกรธ 550 หน่วย · พลังความเกลียดชัง 375 หน่วย', '549 + 376 = 550 + 375 = 925 หน่วย'],
+      total: (549 + 1) + (376 - 1),
+    });
+  }
   if (id === bellLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === bellLevel.answer) finish(bellLevel, 1);
@@ -149,7 +159,7 @@ map = () => {
   });
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-15"><h2>World 15 · ป่าแห่งความสุข</h2><div class="stage-grid"></div></section>');
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
-  fruitGrid.innerHTML = [fruitLevel, bellLevel, quietCave, secretTrees].map(level => stageCard(level, recommended)).join('');
+  fruitGrid.innerHTML = [fruitLevel, bellLevel, quietCave, secretTrees, angerLake].map(level => stageCard(level, recommended)).join('');
   fruitGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -189,5 +199,9 @@ if (save.stars[72] && save.unlocked < quietCave.id) {
 }
 if (save.stars[73] && save.unlocked < secretTrees.id) {
   save.unlocked = secretTrees.id;
+  persist();
+}
+if (save.stars[74] && save.unlocked < angerLake.id) {
+  save.unlocked = angerLake.id;
   persist();
 }
