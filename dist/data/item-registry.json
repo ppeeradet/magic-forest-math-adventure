@@ -1315,6 +1315,24 @@
       "description": "ศิลาที่ระลึกจากการคำนวณจนรู้ว่าหินแห่งความเงียบยังเหลือ 425 ก้อน",
       "imagePath": "assets/items/echo-crystal.png",
       "source": "dist/data/world15.js"
+    },
+    {
+      "id": "item-074",
+      "nameTh": "ใบไม้บันทึกความลับ",
+      "nameEn": null,
+      "emoji": "🍃",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 74,
+        "world": 15,
+        "title": "ป่าแห่งความลับดำมืด"
+      },
+      "condition": "ผ่านตอนที่ 74 · ป่าแห่งความลับดำมืด",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ใบไม้ที่ชิปใช้บันทึกความลับ 32 เรื่องจากต้นไม้ทั้งแปดต้น",
+      "imagePath": "assets/items/adventure-map.png",
+      "source": "dist/data/world15.js"
     }
   ]
 }

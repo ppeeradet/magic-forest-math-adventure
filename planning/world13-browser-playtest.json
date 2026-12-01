@@ -59,7 +59,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-explore",
@@ -168,6 +168,13 @@
         },
         {
           "stage": "level73-quiet-stones",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level74-secret-trees",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -396,6 +403,13 @@
           "scrollWidth": 820,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level74-secret-trees",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -616,6 +630,13 @@
         },
         {
           "stage": "level73-quiet-stones",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level74-secret-trees",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
