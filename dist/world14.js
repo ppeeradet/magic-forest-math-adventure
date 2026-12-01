@@ -7,6 +7,7 @@ const meadowLevel = LEVELS.find(level => level.id === 69);
 const riverLevel = LEVELS.find(level => level.id === 70);
 const fruitLevel = LEVELS.find(level => level.id === 71);
 const bellLevel = LEVELS.find(level => level.id === 72);
+const quietCave = LEVELS.find(level => level.id === 73);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -80,7 +81,7 @@ function mountSubtraction(panel, level) {
   const status = panel.querySelector('[role="status"]');
   const [advance, reset] = panel.querySelectorAll('button');
   function render(equation = '') {
-    status.textContent = `${equation ? equation + ' · ' : ''}${level.unit ? 'ความทรงจำเหลือ' : 'พลังเหลือ'} ${remaining} ${unit}`;
+    status.textContent = `${equation ? equation + ' · ' : ''}${level.remainingLabel ?? (level.unit ? 'ความทรงจำเหลือ' : 'พลังเหลือ')} ${remaining} ${unit}`;
     advance.textContent = step === level.parts.length ? (level.finishLabel ?? 'เปิดทางออกจากถ้ำ') : `ลบ ${level.parts[step]} ${unit}`;
   }
   advance.onclick = () => {
@@ -118,7 +119,7 @@ play = id => {
   if (id === fruitLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), fruitLevel);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if (id === caveLevel.id || id === riverLevel.id) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -140,7 +141,7 @@ map = () => {
   });
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-15"><h2>World 15 · ป่าแห่งความสุข</h2><div class="stage-grid"></div></section>');
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
-  fruitGrid.innerHTML = [fruitLevel, bellLevel].map(level => stageCard(level, recommended)).join('');
+  fruitGrid.innerHTML = [fruitLevel, bellLevel, quietCave].map(level => stageCard(level, recommended)).join('');
   fruitGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -172,5 +173,9 @@ if (save.stars[70] && save.unlocked < fruitLevel.id) {
 }
 if (save.stars[71] && save.unlocked < bellLevel.id) {
   save.unlocked = bellLevel.id;
+  persist();
+}
+if (save.stars[72] && save.unlocked < quietCave.id) {
+  save.unlocked = quietCave.id;
   persist();
 }

@@ -207,11 +207,25 @@ try{
     for(let i=0;i<3;i++)await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ตรากระดิ่งคู่')"))throw new Error(`${name} ด่าน 72 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-15 [data-level="73"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level73-quiet-stones',name));
+    await click('#puzzle .primary');
+    await click('#puzzle .secondary');
+    for(const count of [600,500,430,425]){
+      if(!await evaluate(`document.querySelector('#puzzle [role=status]').textContent.includes('หินเหลือ ${count} ก้อน')`))throw new Error(`${name} ด่าน 73 ยอดไม่ตรง ${count}`);
+      await click('#puzzle .primary');
+    }
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ศิลาประกายเงียบ')"))throw new Error(`${name} ด่าน 73 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–72 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–73 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

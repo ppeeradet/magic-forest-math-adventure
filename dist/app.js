@@ -79,7 +79,8 @@ const ITEM_BOOK={
  'กระดิ่งเสียงหัวเราะ':{art:'golden-star.png',note:'กระดิ่งที่ระลึกจากการรวมเสียงหัวเราะ 512 กับ 299 จนครบ 811 เสียง'},
  'หยดน้ำแห่งความทรงจำ':{art:'moon.png',note:'หยดน้ำที่ระลึกจากการคืนความทรงจำ 424 เรื่องให้กลับสู่แม่น้ำ'},
  'เมล็ดแห่งความสุข':{art:'golden-star.png',note:'เมล็ดที่ระลึกจากการเปิดผลไม้ 8 ผล ผลละ 5 เมล็ด รวม 40 เมล็ด'},
- 'ตรากระดิ่งคู่':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกระดิ่งสองกองให้รวมกันได้ 633 อัน'}
+ 'ตรากระดิ่งคู่':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกระดิ่งสองกองให้รวมกันได้ 633 อัน'},
+ 'ศิลาประกายเงียบ':{art:'echo-crystal.png',note:'ศิลาที่ระลึกจากการคำนวณจนรู้ว่าหินแห่งความเงียบยังเหลือ 425 ก้อน'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

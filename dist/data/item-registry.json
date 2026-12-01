@@ -1297,6 +1297,24 @@
       "description": "ตราที่ระลึกจากการจัดกระดิ่งสองกองให้รวมกันได้ 633 อัน",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world15.js"
+    },
+    {
+      "id": "item-073",
+      "nameTh": "ศิลาประกายเงียบ",
+      "nameEn": null,
+      "emoji": "🪨",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 73,
+        "world": 15,
+        "title": "ถ้ำแห่งความเงียบ"
+      },
+      "condition": "ผ่านตอนที่ 73 · ถ้ำแห่งความเงียบ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ศิลาที่ระลึกจากการคำนวณจนรู้ว่าหินแห่งความเงียบยังเหลือ 425 ก้อน",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world15.js"
     }
   ]
 }
