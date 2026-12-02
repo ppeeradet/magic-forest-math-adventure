@@ -122,7 +122,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level67-cave-puzzle",
@@ -196,6 +196,13 @@
         },
         {
           "stage": "level77-love-hearts",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level78-fear-lake",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -290,7 +297,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-62-explore",
@@ -448,6 +455,13 @@
         },
         {
           "stage": "level77-love-hearts",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level78-fear-lake",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -700,6 +714,13 @@
         },
         {
           "stage": "level77-love-hearts",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level78-fear-lake",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

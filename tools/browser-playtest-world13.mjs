@@ -283,11 +283,27 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('จี้หัวใจเรืองแสง')"))throw new Error(`${name} ด่าน 77 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-16 [data-level="78"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level78-fear-lake',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('200 หน่วย · กลุ่มที่สอง 265 หน่วย')"))throw new Error(`${name} ด่าน 78 โอนไม่ผ่าน`);
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('189 หน่วย · กลุ่มที่สอง 276 หน่วย')"))throw new Error(`${name} ด่าน 78 เริ่มใหม่ไม่ผ่าน`);
+    await click('#puzzle .primary');
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 465 หน่วย')"))throw new Error(`${name} ด่าน 78 ยอดผิด`);
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('จี้แสงฝ่าหมอก')"))throw new Error(`${name} ด่าน 78 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–77 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–78 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

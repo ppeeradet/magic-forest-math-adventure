@@ -12,6 +12,7 @@ const secretTrees = LEVELS.find(level => level.id === 74);
 const angerLake = LEVELS.find(level => level.id === 75);
 const tearValley = LEVELS.find(level => level.id === 76);
 const heartForest = LEVELS.find(level => level.id === 77);
+const fearLake = LEVELS.find(level => level.id === 78);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -118,6 +119,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === fearLake.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === fearLake.answer) finish(fearLake, 1);
+    }, {
+      actions:['ย้ายพลัง 11 หน่วย', 'รวมพลังสองกลุ่ม', 'ข้ามทะเลสาบ'],
+      status:['กลุ่มแรก 189 หน่วย · กลุ่มที่สอง 276 หน่วย', 'กลุ่มแรก 200 หน่วย · กลุ่มที่สอง 265 หน่วย', '189 + 276 = 200 + 265 = 465 หน่วย'],
+      total:(189 + 11) + (276 - 11),
+    });
+  }
   if (id === angerLake.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === angerLake.answer) finish(angerLake, 1);
@@ -164,7 +174,7 @@ map = () => {
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-16"><h2>World 16 · จากความเศร้าสู่ความสงบ</h2><div class="stage-grid"></div></section>');
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
-  valleyGrid.innerHTML = [tearValley, heartForest].map(level => stageCard(level, recommended)).join('');
+  valleyGrid.innerHTML = [tearValley, heartForest, fearLake].map(level => stageCard(level, recommended)).join('');
   valleyGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -220,5 +230,9 @@ if (save.stars[75] && save.unlocked < tearValley.id) {
 }
 if (save.stars[76] && save.unlocked < heartForest.id) {
   save.unlocked = heartForest.id;
+  persist();
+}
+if (save.stars[77] && save.unlocked < fearLake.id) {
+  save.unlocked = fearLake.id;
   persist();
 }

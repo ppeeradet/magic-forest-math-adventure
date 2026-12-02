@@ -1387,6 +1387,24 @@
       "description": "จี้ที่ระลึกจากการปลุกหัวใจทั้งเจ็ดดวง ดวงละ 6 หน่วย รวม 42 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world16.js"
+    },
+    {
+      "id": "item-078",
+      "nameTh": "จี้แสงฝ่าหมอก",
+      "nameEn": null,
+      "emoji": "🌙",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 78,
+        "world": 16,
+        "title": "ทะเลสาบแห่งความหวาดกลัว"
+      },
+      "condition": "ผ่านตอนที่ 78 · ทะเลสาบแห่งความหวาดกลัว",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการจัดกลุ่มพลังความหวาดกลัวและรวมได้ 465 หน่วย",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world16.js"
     }
   ]
 }
