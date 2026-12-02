@@ -1369,6 +1369,24 @@
       "description": "จี้ที่ระลึกจากการนับน้ำตาที่เหลือ 441 หยดในหุบเขาแห่งความเศร้าโศก",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world16.js"
+    },
+    {
+      "id": "item-077",
+      "nameTh": "จี้หัวใจเรืองแสง",
+      "nameEn": null,
+      "emoji": "💗",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 77,
+        "world": 16,
+        "title": "ป่าแห่งความรัก"
+      },
+      "condition": "ผ่านตอนที่ 77 · ป่าแห่งความรัก",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการปลุกหัวใจทั้งเจ็ดดวง ดวงละ 6 หน่วย รวม 42 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world16.js"
     }
   ]
 }

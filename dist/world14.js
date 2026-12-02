@@ -11,6 +11,7 @@ const quietCave = LEVELS.find(level => level.id === 73);
 const secretTrees = LEVELS.find(level => level.id === 74);
 const angerLake = LEVELS.find(level => level.id === 75);
 const tearValley = LEVELS.find(level => level.id === 76);
+const heartForest = LEVELS.find(level => level.id === 77);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -44,12 +45,13 @@ function mountLaughingMeadow(panel, level) {
 
 function mountHopeFlowers(panel, level) {
   const fruit = level.type === 'joy-fruit';
+  const hearts = level.type === 'love-hearts';
   const trees = level.type === 'secret-trees';
-  const groupLabel = trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
-  const objectLabel = trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
-  const unit = trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
-  const finishLabel = trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
-  const icons = trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
+  const groupLabel = hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
+  const objectLabel = hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
+  const unit = hearts ? 'หน่วย' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
+  const finishLabel = hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
+  const icons = hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
     <div role="group" aria-label="${groupLabel}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
       ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${objectLabel}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
@@ -134,7 +136,7 @@ play = id => {
       total: (345 - 12) + (288 + 12),
     });
   }
-  if (id === fruitLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), fruitLevel);
+  if (id === fruitLevel.id || id === heartForest.id) mountHopeFlowers(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
@@ -162,8 +164,10 @@ map = () => {
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-16"><h2>World 16 · จากความเศร้าสู่ความสงบ</h2><div class="stage-grid"></div></section>');
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
-  valleyGrid.innerHTML = stageCard(tearValley, recommended);
-  valleyGrid.querySelector('button').onclick = () => beginLevel(tearValley.id);
+  valleyGrid.innerHTML = [tearValley, heartForest].map(level => stageCard(level, recommended)).join('');
+  valleyGrid.querySelectorAll('button').forEach(button => {
+    button.onclick = () => beginLevel(Number(button.dataset.level));
+  });
   fruitGrid.innerHTML = [fruitLevel, bellLevel, quietCave, secretTrees, angerLake].map(level => stageCard(level, recommended)).join('');
   fruitGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -212,5 +216,9 @@ if (save.stars[74] && save.unlocked < angerLake.id) {
 }
 if (save.stars[75] && save.unlocked < tearValley.id) {
   save.unlocked = tearValley.id;
+  persist();
+}
+if (save.stars[76] && save.unlocked < heartForest.id) {
+  save.unlocked = heartForest.id;
   persist();
 }

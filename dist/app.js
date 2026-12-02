@@ -83,7 +83,8 @@ const ITEM_BOOK={
  'ศิลาประกายเงียบ':{art:'echo-crystal.png',note:'ศิลาที่ระลึกจากการคำนวณจนรู้ว่าหินแห่งความเงียบยังเหลือ 425 ก้อน'},
  'ใบไม้บันทึกความลับ':{art:'adventure-map.png',note:'ใบไม้ที่ชิปใช้บันทึกความลับ 32 เรื่องจากต้นไม้ทั้งแปดต้น'},
  'จี้ผิวน้ำสงบ':{art:'moon.png',note:'จี้ที่ระลึกจากการรวมพลัง 925 หน่วยจนผิวน้ำทะเลสาบกลับมาสงบ'},
- 'จี้หยดน้ำใจ':{art:'moon.png',note:'จี้ที่ระลึกจากการนับน้ำตาที่เหลือ 441 หยดในหุบเขาแห่งความเศร้าโศก'}
+ 'จี้หยดน้ำใจ':{art:'moon.png',note:'จี้ที่ระลึกจากการนับน้ำตาที่เหลือ 441 หยดในหุบเขาแห่งความเศร้าโศก'},
+ 'จี้หัวใจเรืองแสง':{art:'golden-star.png',note:'จี้ที่ระลึกจากการปลุกหัวใจทั้งเจ็ดดวง ดวงละ 6 หน่วย รวม 42 หน่วย'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

@@ -45,7 +45,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-62-puzzle",
@@ -122,7 +122,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level67-cave-puzzle",
@@ -189,6 +189,13 @@
         },
         {
           "stage": "level76-valley-tears",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level77-love-hearts",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -438,6 +445,13 @@
           "scrollWidth": 820,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level77-love-hearts",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -679,6 +693,13 @@
         },
         {
           "stage": "level76-valley-tears",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level77-love-hearts",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
