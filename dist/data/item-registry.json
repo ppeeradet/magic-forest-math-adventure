@@ -1405,6 +1405,24 @@
       "description": "จี้ที่ระลึกจากการจัดกลุ่มพลังความหวาดกลัวและรวมได้ 465 หน่วย",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world16.js"
+    },
+    {
+      "id": "item-079",
+      "nameTh": "ผลึกแห่งความเข้าใจ",
+      "nameEn": null,
+      "emoji": "💎",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 79,
+        "world": 16,
+        "title": "ถ้ำแห่งความเข้าใจ"
+      },
+      "condition": "ผ่านตอนที่ 79 · ถ้ำแห่งความเข้าใจ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่ระลึกจากการลบ 400 แล้วคืน 2 จนพบความรู้ที่ยังเข้าถึงได้ 452 หน่วย",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world16.js"
     }
   ]
 }

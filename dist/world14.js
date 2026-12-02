@@ -13,6 +13,7 @@ const angerLake = LEVELS.find(level => level.id === 75);
 const tearValley = LEVELS.find(level => level.id === 76);
 const heartForest = LEVELS.find(level => level.id === 77);
 const fearLake = LEVELS.find(level => level.id === 78);
+const understandingCave = LEVELS.find(level => level.id === 79);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -94,7 +95,8 @@ function mountSubtraction(panel, level) {
   const [advance, reset] = panel.querySelectorAll('button');
   function render(equation = '') {
     status.textContent = `${equation ? equation + ' · ' : ''}${level.remainingLabel ?? (level.unit ? 'ความทรงจำเหลือ' : 'พลังเหลือ')} ${remaining} ${unit}`;
-    advance.textContent = step === level.parts.length ? (level.finishLabel ?? 'เปิดทางออกจากถ้ำ') : `ลบ ${level.parts[step]} ${unit}`;
+    const amount = level.parts[step];
+    advance.textContent = step === level.parts.length ? (level.finishLabel ?? 'เปิดทางออกจากถ้ำ') : `${amount < 0 ? 'คืน' : 'ลบ'} ${Math.abs(amount)} ${unit}`;
   }
   advance.onclick = () => {
     if (step === level.parts.length) {
@@ -106,7 +108,7 @@ function mountSubtraction(panel, level) {
     const before = remaining;
     const amount = level.parts[step++];
     remaining -= amount;
-    render(`${before} − ${amount} = ${remaining}`);
+    render(`${before} ${amount < 0 ? '+' : '−'} ${Math.abs(amount)} = ${remaining}`);
   };
   reset.onclick = () => {
     step = 0;
@@ -150,7 +152,7 @@ play = id => {
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -174,7 +176,7 @@ map = () => {
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-16"><h2>World 16 · จากความเศร้าสู่ความสงบ</h2><div class="stage-grid"></div></section>');
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
-  valleyGrid.innerHTML = [tearValley, heartForest, fearLake].map(level => stageCard(level, recommended)).join('');
+  valleyGrid.innerHTML = [tearValley, heartForest, fearLake, understandingCave].map(level => stageCard(level, recommended)).join('');
   valleyGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -234,5 +236,9 @@ if (save.stars[76] && save.unlocked < heartForest.id) {
 }
 if (save.stars[77] && save.unlocked < fearLake.id) {
   save.unlocked = fearLake.id;
+  persist();
+}
+if (save.stars[78] && save.unlocked < understandingCave.id) {
+  save.unlocked = understandingCave.id;
   persist();
 }

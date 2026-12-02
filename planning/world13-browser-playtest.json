@@ -59,7 +59,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-explore",
@@ -203,6 +203,13 @@
         },
         {
           "stage": "level78-fear-lake",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level79-understanding-cave",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -297,7 +304,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "level-62-explore",
@@ -325,7 +332,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-puzzle",
@@ -462,6 +469,13 @@
         },
         {
           "stage": "level78-fear-lake",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level79-understanding-cave",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -563,7 +577,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-62-puzzle",
@@ -721,6 +735,13 @@
         },
         {
           "stage": "level78-fear-lake",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level79-understanding-cave",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
