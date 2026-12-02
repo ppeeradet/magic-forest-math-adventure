@@ -313,11 +313,27 @@ try{
     }
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกแห่งความเข้าใจ')"))throw new Error(`${name} ด่าน 79 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-16 [data-level="80"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level80-peace-birds',name));
+    await click('[data-flower="0"]');
+    await click('[data-flower="0"]');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 8 เพลง')"))throw new Error(`${name} ด่าน 80 นับซ้ำ`);
+    await click('[data-reset-flowers]');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 0 เพลง')"))throw new Error(`${name} ด่าน 80 เริ่มใหม่ไม่ผ่าน`);
+    for(let i=0;i<6;i++)await click('[data-flower="'+i+'"]');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 48 เพลง')"))throw new Error(`${name} ด่าน 80 ยอดผิด`);
+    await click('[data-finish-flowers]');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ขนนกแห่งความสงบ')"))throw new Error(`${name} ด่าน 80 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–79 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–80 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

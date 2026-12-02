@@ -79,3 +79,22 @@ window.MAGIC_FOREST_LEVELS.push({
   reward:'ผลึกแห่งความเข้าใจ',item:'💎',successTitle:'เปิดอ่านได้ 452 หน่วย!',
   success:'850 − 398 = 850 − 400 + 2 = 452 หน่วย'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:80,world:16,title:'ป่าแห่งความสงบสุข',icon:'🐦',scene:'scene-ancient-forest',
+  teaser:'ชวนนก 6 ตัวร้องเพลง',quest:'นับเพลงของนกทั้งหกตัว',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบฝูงนกพักอยู่บนกิ่งไม้',required:3,
+  hotspots:[
+    {icon:'🐦',label:'ฝูงนก',clue:'มีนก 6 ตัว'},
+    {icon:'🎵',label:'สมุดเพลง',clue:'นกแต่ละตัวร้องได้ 8 เพลง'},
+    {icon:'🐿️',label:'ป้ายของชิป',clue:'ชวนนกหนึ่งตัวแล้วนับเพิ่ม 8 เพลง'}
+  ],
+  dialogue:[
+    {who:'ฟลัฟฟี่',face:'🐇',text:'มาชวนนกร้องเพลงด้วยกันเถอะ'},
+    {who:'ชิป',face:'🐿️',text:'นกแต่ละตัวร้องได้แปดเพลง'},
+    {who:'แบมแบม',face:'🧒🏻',text:'เรานับจากสัญลักษณ์เพลงได้แม้ปิดเสียง'}
+  ],
+  type:'peace-birds',groups:6,each:8,answer:48,puzzleTitle:'เพลงแห่งความสงบ',
+  story:'นก 6 ตัว ตัวละ 8 เพลง',prompt:'แตะนกทีละตัวให้ออกเพลง แล้วนับเพลงทั้งหมด',
+  reward:'ขนนกแห่งความสงบ',item:'🪶',successTitle:'นับครบ 48 เพลง!',
+  success:'6 × 8 = 48 เพลง เพื่อนทั้งสามพักฟังเพลงใต้ต้นไม้และจบ World 16'
+});

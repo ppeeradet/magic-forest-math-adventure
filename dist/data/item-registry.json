@@ -1423,6 +1423,24 @@
       "description": "ผลึกที่ระลึกจากการลบ 400 แล้วคืน 2 จนพบความรู้ที่ยังเข้าถึงได้ 452 หน่วย",
       "imagePath": "assets/items/echo-crystal.png",
       "source": "dist/data/world16.js"
+    },
+    {
+      "id": "item-080",
+      "nameTh": "ขนนกแห่งความสงบ",
+      "nameEn": null,
+      "emoji": "🪶",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 80,
+        "world": 16,
+        "title": "ป่าแห่งความสงบสุข"
+      },
+      "condition": "ผ่านตอนที่ 80 · ป่าแห่งความสงบสุข",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ขนนกที่ระลึกจากการนับเพลงของนกทั้งหกตัว ตัวละ 8 เพลง รวม 48 เพลง",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world16.js"
     }
   ]
 }
