@@ -10,6 +10,7 @@ const bellLevel = LEVELS.find(level => level.id === 72);
 const quietCave = LEVELS.find(level => level.id === 73);
 const secretTrees = LEVELS.find(level => level.id === 74);
 const angerLake = LEVELS.find(level => level.id === 75);
+const tearValley = LEVELS.find(level => level.id === 76);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -137,7 +138,7 @@ play = id => {
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if ([caveLevel.id, riverLevel.id, quietCave.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -159,6 +160,10 @@ map = () => {
   });
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-15"><h2>World 15 · ป่าแห่งความสุข</h2><div class="stage-grid"></div></section>');
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
+  wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-16"><h2>World 16 · จากความเศร้าสู่ความสงบ</h2><div class="stage-grid"></div></section>');
+  const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
+  valleyGrid.innerHTML = stageCard(tearValley, recommended);
+  valleyGrid.querySelector('button').onclick = () => beginLevel(tearValley.id);
   fruitGrid.innerHTML = [fruitLevel, bellLevel, quietCave, secretTrees, angerLake].map(level => stageCard(level, recommended)).join('');
   fruitGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -203,5 +208,9 @@ if (save.stars[73] && save.unlocked < secretTrees.id) {
 }
 if (save.stars[74] && save.unlocked < angerLake.id) {
   save.unlocked = angerLake.id;
+  persist();
+}
+if (save.stars[75] && save.unlocked < tearValley.id) {
+  save.unlocked = tearValley.id;
   persist();
 }

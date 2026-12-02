@@ -1351,6 +1351,24 @@
       "description": "จี้ที่ระลึกจากการรวมพลัง 925 หน่วยจนผิวน้ำทะเลสาบกลับมาสงบ",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world15.js"
+    },
+    {
+      "id": "item-076",
+      "nameTh": "จี้หยดน้ำใจ",
+      "nameEn": null,
+      "emoji": "💧",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 76,
+        "world": 16,
+        "title": "หุบเขาแห่งความเศร้าโศก"
+      },
+      "condition": "ผ่านตอนที่ 76 · หุบเขาแห่งความเศร้าโศก",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการนับน้ำตาที่เหลือ 441 หยดในหุบเขาแห่งความเศร้าโศก",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world16.js"
     }
   ]
 }
