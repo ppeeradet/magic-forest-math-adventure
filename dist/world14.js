@@ -16,6 +16,7 @@ const fearLake = LEVELS.find(level => level.id === 78);
 const understandingCave = LEVELS.find(level => level.id === 79);
 const peaceForest = LEVELS.find(level => level.id === 80);
 const sunMeadow = LEVELS.find(level => level.id === 81);
+const coldStream = LEVELS.find(level => level.id === 82);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -164,7 +165,7 @@ play = id => {
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -190,8 +191,10 @@ map = () => {
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-17"><h2>World 17 · ทุ่งหญ้าแห่งแสงอาทิตย์</h2><div class="stage-grid"></div></section>');
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
-  sunGrid.innerHTML = stageCard(sunMeadow, recommended);
-  sunGrid.querySelector('button').onclick = () => beginLevel(sunMeadow.id);
+  sunGrid.innerHTML = [sunMeadow, coldStream].map(level => stageCard(level, recommended)).join('');
+  sunGrid.querySelectorAll('button').forEach(button => {
+    button.onclick = () => beginLevel(Number(button.dataset.level));
+  });
   valleyGrid.innerHTML = [tearValley, heartForest, fearLake, understandingCave, peaceForest].map(level => stageCard(level, recommended)).join('');
   valleyGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -264,5 +267,9 @@ if (save.stars[79] && save.unlocked < peaceForest.id) {
 }
 if (save.stars[80] && save.unlocked < sunMeadow.id) {
   save.unlocked = sunMeadow.id;
+  persist();
+}
+if (save.stars[81] && save.unlocked < coldStream.id) {
+  save.unlocked = coldStream.id;
   persist();
 }

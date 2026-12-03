@@ -88,7 +88,8 @@ const ITEM_BOOK={
  'จี้แสงฝ่าหมอก':{art:'moon.png',note:'จี้ที่ระลึกจากการจัดกลุ่มพลังความหวาดกลัวและรวมได้ 465 หน่วย'},
  'ผลึกแห่งความเข้าใจ':{art:'echo-crystal.png',note:'ผลึกที่ระลึกจากการลบ 400 แล้วคืน 2 จนพบความรู้ที่ยังเข้าถึงได้ 452 หน่วย'},
  'ขนนกแห่งความสงบ':{art:'golden-star.png',note:'ขนนกที่ระลึกจากการนับเพลงของนกทั้งหกตัว ตัวละ 8 เพลง รวม 48 เพลง'},
- 'ตราแสงอาทิตย์':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกลุ่มพลังแสงและความร้อนจนรวมได้ 765 หน่วย'}
+ 'ตราแสงอาทิตย์':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกลุ่มพลังแสงและความร้อนจนรวมได้ 765 หน่วย'},
+ 'ผลึกธารเย็น':{art:'echo-crystal.png',note:'ผลึกที่ระลึกจากการหักพลังความเย็นที่หายไปทีละหลักจนเหลือ 523 หน่วย'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

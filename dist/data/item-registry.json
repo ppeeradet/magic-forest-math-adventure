@@ -1459,6 +1459,24 @@
       "description": "ตราที่ระลึกจากการจัดกลุ่มพลังแสงและความร้อนจนรวมได้ 765 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world17.js"
+    },
+    {
+      "id": "item-082",
+      "nameTh": "ผลึกธารเย็น",
+      "nameEn": null,
+      "emoji": "❄️",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 82,
+        "world": 17,
+        "title": "ลำธารแห่งความเย็น"
+      },
+      "condition": "ผ่านตอนที่ 82 · ลำธารแห่งความเย็น",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่ระลึกจากการหักพลังความเย็นที่หายไปทีละหลักจนเหลือ 523 หน่วย",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world17.js"
     }
   ]
 }
