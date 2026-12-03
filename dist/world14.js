@@ -17,6 +17,7 @@ const understandingCave = LEVELS.find(level => level.id === 79);
 const peaceForest = LEVELS.find(level => level.id === 80);
 const sunMeadow = LEVELS.find(level => level.id === 81);
 const coldStream = LEVELS.find(level => level.id === 82);
+const echoCave = LEVELS.find(level => level.id === 83);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -53,11 +54,12 @@ function mountHopeFlowers(panel, level) {
   const hearts = level.type === 'love-hearts';
   const trees = level.type === 'secret-trees';
   const birds = level.type === 'peace-birds';
-  const groupLabel = birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
-  const objectLabel = birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
-  const unit = birds ? 'เพลง' : hearts ? 'หน่วย' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
-  const finishLabel = birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
-  const icons = birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
+  const echo = level.type === 'echo-points';
+  const groupLabel = echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
+  const objectLabel = echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
+  const unit = echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
+  const finishLabel = echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
+  const icons = echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
     <div role="group" aria-label="${groupLabel}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
       ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${objectLabel}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
@@ -161,7 +163,7 @@ play = id => {
       total: (345 - 12) + (288 + 12),
     });
   }
-  if ([fruitLevel.id, heartForest.id, peaceForest.id].includes(id)) mountHopeFlowers(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([fruitLevel.id, heartForest.id, peaceForest.id, echoCave.id].includes(id)) mountHopeFlowers(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
@@ -191,7 +193,7 @@ map = () => {
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-17"><h2>World 17 · ทุ่งหญ้าแห่งแสงอาทิตย์</h2><div class="stage-grid"></div></section>');
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
-  sunGrid.innerHTML = [sunMeadow, coldStream].map(level => stageCard(level, recommended)).join('');
+  sunGrid.innerHTML = [sunMeadow, coldStream, echoCave].map(level => stageCard(level, recommended)).join('');
   sunGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -271,5 +273,9 @@ if (save.stars[80] && save.unlocked < sunMeadow.id) {
 }
 if (save.stars[81] && save.unlocked < coldStream.id) {
   save.unlocked = coldStream.id;
+  persist();
+}
+if (save.stars[82] && save.unlocked < echoCave.id) {
+  save.unlocked = echoCave.id;
   persist();
 }
