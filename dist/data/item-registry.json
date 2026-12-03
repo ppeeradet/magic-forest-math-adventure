@@ -1513,6 +1513,24 @@
       "description": "ตราที่ระลึกจากการสำรวจสัตว์และพืชรวม 545 สิ่งมีชีวิตในป่าเร้นลับ",
       "imagePath": "assets/items/explorer-compass.png",
       "source": "dist/data/world17.js"
+    },
+    {
+      "id": "item-085",
+      "nameTh": "จี้หยดน้ำปลอบใจ",
+      "nameEn": null,
+      "emoji": "💧",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 85,
+        "world": 17,
+        "title": "หุบเขาแห่งความเสียใจ"
+      },
+      "condition": "ผ่านตอนที่ 85 · หุบเขาแห่งความเสียใจ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการลบ 300 แล้วคืน 4 จนพบว่าน้ำตาเหลือ 454 หยด",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world17.js"
     }
   ]
 }

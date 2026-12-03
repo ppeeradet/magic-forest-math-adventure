@@ -19,6 +19,7 @@ const sunMeadow = LEVELS.find(level => level.id === 81);
 const coldStream = LEVELS.find(level => level.id === 82);
 const echoCave = LEVELS.find(level => level.id === 83);
 const hiddenForest = LEVELS.find(level => level.id === 84);
+const regretValley = LEVELS.find(level => level.id === 85);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -177,7 +178,7 @@ play = id => {
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id, regretValley.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -203,7 +204,7 @@ map = () => {
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-17"><h2>World 17 · ทุ่งหญ้าแห่งแสงอาทิตย์</h2><div class="stage-grid"></div></section>');
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
-  sunGrid.innerHTML = [sunMeadow, coldStream, echoCave, hiddenForest].map(level => stageCard(level, recommended)).join('');
+  sunGrid.innerHTML = [sunMeadow, coldStream, echoCave, hiddenForest, regretValley].map(level => stageCard(level, recommended)).join('');
   sunGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -291,5 +292,9 @@ if (save.stars[82] && save.unlocked < echoCave.id) {
 }
 if (save.stars[83] && save.unlocked < hiddenForest.id) {
   save.unlocked = hiddenForest.id;
+  persist();
+}
+if (save.stars[84] && save.unlocked < regretValley.id) {
+  save.unlocked = regretValley.id;
   persist();
 }
