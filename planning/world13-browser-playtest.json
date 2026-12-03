@@ -242,6 +242,13 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level84-hidden-life",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -353,7 +360,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-explore",
@@ -532,6 +539,13 @@
         },
         {
           "stage": "level83-echo-points",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level84-hidden-life",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -826,6 +840,13 @@
         },
         {
           "stage": "level83-echo-points",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level84-hidden-life",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

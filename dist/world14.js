@@ -18,6 +18,7 @@ const peaceForest = LEVELS.find(level => level.id === 80);
 const sunMeadow = LEVELS.find(level => level.id === 81);
 const coldStream = LEVELS.find(level => level.id === 82);
 const echoCave = LEVELS.find(level => level.id === 83);
+const hiddenForest = LEVELS.find(level => level.id === 84);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -127,6 +128,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === hiddenForest.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === hiddenForest.answer) finish(hiddenForest, 1);
+    }, {
+      actions:['ย้ายบัตร 12 ใบ', 'รวมบัตรสองกอง', 'บันทึกผลสำรวจ'],
+      status:['กองแรก 188 ใบ · กองที่สอง 357 ใบ', 'กองแรก 200 ใบ · กองที่สอง 345 ใบ', '188 + 357 = 200 + 345 = 545 ใบ'],
+      total:(188 + 12) + (357 - 12),
+    });
+  }
   if (id === sunMeadow.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === sunMeadow.answer) finish(sunMeadow, 1);
@@ -193,7 +203,7 @@ map = () => {
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-17"><h2>World 17 · ทุ่งหญ้าแห่งแสงอาทิตย์</h2><div class="stage-grid"></div></section>');
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
-  sunGrid.innerHTML = [sunMeadow, coldStream, echoCave].map(level => stageCard(level, recommended)).join('');
+  sunGrid.innerHTML = [sunMeadow, coldStream, echoCave, hiddenForest].map(level => stageCard(level, recommended)).join('');
   sunGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -277,5 +287,9 @@ if (save.stars[81] && save.unlocked < coldStream.id) {
 }
 if (save.stars[82] && save.unlocked < echoCave.id) {
   save.unlocked = echoCave.id;
+  persist();
+}
+if (save.stars[83] && save.unlocked < hiddenForest.id) {
+  save.unlocked = hiddenForest.id;
   persist();
 }

@@ -1495,6 +1495,24 @@
       "description": "ผลึกที่ระลึกจากการรวมพลังเสียงสะท้อน 8 ครั้ง ครั้งละ 7 หน่วย รวม 56 หน่วย",
       "imagePath": "assets/items/echo-crystal.png",
       "source": "dist/data/world17.js"
+    },
+    {
+      "id": "item-084",
+      "nameTh": "ตรานักสำรวจป่าเร้นลับ",
+      "nameEn": null,
+      "emoji": "🌿",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 84,
+        "world": 17,
+        "title": "ป่าแห่งความเร้นลับ"
+      },
+      "condition": "ผ่านตอนที่ 84 · ป่าแห่งความเร้นลับ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการสำรวจสัตว์และพืชรวม 545 สิ่งมีชีวิตในป่าเร้นลับ",
+      "imagePath": "assets/items/explorer-compass.png",
+      "source": "dist/data/world17.js"
     }
   ]
 }

@@ -375,11 +375,27 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกเสียงสะท้อนถ้ำ')"))throw new Error('ด่าน 83 รางวัลไม่ผ่าน');
+    await click('#next');
+    await click('.world-map-17 [data-level="84"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level84-hidden-life',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('200 ใบ · กองที่สอง 345 ใบ')"))throw new Error('ด่าน 84 ย้ายบัตรไม่ผ่าน');
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('188 ใบ · กองที่สอง 357 ใบ')"))throw new Error('ด่าน 84 เริ่มใหม่ไม่ผ่าน');
+    await click('#puzzle .primary');
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 545 ใบ')"))throw new Error('ด่าน 84 ยอดผิด');
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ตรานักสำรวจป่าเร้นลับ')"))throw new Error('ด่าน 84 รางวัลไม่ผ่าน');
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–83 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–84 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();
