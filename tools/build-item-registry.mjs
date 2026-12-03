@@ -5,7 +5,7 @@ import {dirname,join} from 'node:path';
 const here=dirname(fileURLToPath(import.meta.url));
 const root=join(here,'..');
 globalThis.window=globalThis;
-for(const file of ['levels','world4','world5','world6','world7','world8','world9','world10','world11','world12','world13','world14','world15','world16','world17'])await import(`../dist/data/${file}.js`);
+for(const file of ['levels','world4','world5','world6','world7','world8','world9','world10','world11','world12','world13','world14','world15','world16','world17','world18'])await import(`../dist/data/${file}.js`);
 
 const appSource=readFileSync(join(root,'dist','app.js'),'utf8');
 const itemBookMatch=appSource.match(/const ITEM_BOOK=(\{[\s\S]*?\});\s*function itemInfo/);

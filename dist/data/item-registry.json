@@ -1531,6 +1531,24 @@
       "description": "จี้ที่ระลึกจากการลบ 300 แล้วคืน 4 จนพบว่าน้ำตาเหลือ 454 หยด",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world17.js"
+    },
+    {
+      "id": "item-086",
+      "nameTh": "ตรานักตั้งคำถาม",
+      "nameEn": null,
+      "emoji": "❔",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 86,
+        "world": 18,
+        "title": "ลำธารแห่งความสงสัย"
+      },
+      "condition": "ผ่านตอนที่ 86 · ลำธารแห่งความสงสัย",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการเปิดบัตรคำถาม 9 ใบ ใบละ 4 ส่วน รวม 36 ส่วน",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world18.js"
     }
   ]
 }

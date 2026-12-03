@@ -20,6 +20,7 @@ const coldStream = LEVELS.find(level => level.id === 82);
 const echoCave = LEVELS.find(level => level.id === 83);
 const hiddenForest = LEVELS.find(level => level.id === 84);
 const regretValley = LEVELS.find(level => level.id === 85);
+const questionStream = LEVELS.find(level => level.id === 86);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -57,11 +58,11 @@ function mountHopeFlowers(panel, level) {
   const trees = level.type === 'secret-trees';
   const birds = level.type === 'peace-birds';
   const echo = level.type === 'echo-points';
-  const groupLabel = echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
-  const objectLabel = echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
-  const unit = echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
-  const finishLabel = echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
-  const icons = echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
+  const groupLabel = level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
+  const objectLabel = level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
+  const unit = level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
+  const finishLabel = level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
+  const icons = level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
     <div role="group" aria-label="${groupLabel}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
       ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${objectLabel}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
@@ -129,6 +130,7 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === questionStream.id) mountHopeFlowers(document.querySelector('#puzzle'), questionStream);
   if (id === hiddenForest.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === hiddenForest.answer) finish(hiddenForest, 1);
@@ -204,6 +206,10 @@ map = () => {
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-17"><h2>World 17 · ทุ่งหญ้าแห่งแสงอาทิตย์</h2><div class="stage-grid"></div></section>');
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
+  wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-18"><h2>World 18 · ลำธารแห่งความสงสัย</h2><div class="stage-grid"></div></section>');
+  const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
+  questionGrid.innerHTML = stageCard(questionStream, recommended);
+  questionGrid.querySelector('button').onclick = () => beginLevel(questionStream.id);
   sunGrid.innerHTML = [sunMeadow, coldStream, echoCave, hiddenForest, regretValley].map(level => stageCard(level, recommended)).join('');
   sunGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -296,5 +302,9 @@ if (save.stars[83] && save.unlocked < hiddenForest.id) {
 }
 if (save.stars[84] && save.unlocked < regretValley.id) {
   save.unlocked = regretValley.id;
+  persist();
+}
+if (save.stars[85] && save.unlocked < questionStream.id) {
+  save.unlocked = questionStream.id;
   persist();
 }
