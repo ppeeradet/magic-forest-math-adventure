@@ -15,6 +15,7 @@ const heartForest = LEVELS.find(level => level.id === 77);
 const fearLake = LEVELS.find(level => level.id === 78);
 const understandingCave = LEVELS.find(level => level.id === 79);
 const peaceForest = LEVELS.find(level => level.id === 80);
+const sunMeadow = LEVELS.find(level => level.id === 81);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -123,6 +124,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === sunMeadow.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === sunMeadow.answer) finish(sunMeadow, 1);
+    }, {
+      actions:['ย้ายพลังแสง 11 หน่วย', 'รวมพลังสองกอง', 'บันทึกพลังรวม'],
+      status:['แสง 476 หน่วย · ความร้อน 289 หน่วย', 'แสง 465 หน่วย · ความร้อน 300 หน่วย', '476 + 289 = 465 + 300 = 765 หน่วย'],
+      total:(476 - 11) + (289 + 11),
+    });
+  }
   if (id === fearLake.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === fearLake.answer) finish(fearLake, 1);
@@ -178,6 +188,10 @@ map = () => {
   const fruitGrid = wrap.querySelector('.world-map-15 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-16"><h2>World 16 · จากความเศร้าสู่ความสงบ</h2><div class="stage-grid"></div></section>');
   const valleyGrid = wrap.querySelector('.world-map-16 .stage-grid');
+  wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-17"><h2>World 17 · ทุ่งหญ้าแห่งแสงอาทิตย์</h2><div class="stage-grid"></div></section>');
+  const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
+  sunGrid.innerHTML = stageCard(sunMeadow, recommended);
+  sunGrid.querySelector('button').onclick = () => beginLevel(sunMeadow.id);
   valleyGrid.innerHTML = [tearValley, heartForest, fearLake, understandingCave, peaceForest].map(level => stageCard(level, recommended)).join('');
   valleyGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -246,5 +260,9 @@ if (save.stars[78] && save.unlocked < understandingCave.id) {
 }
 if (save.stars[79] && save.unlocked < peaceForest.id) {
   save.unlocked = peaceForest.id;
+  persist();
+}
+if (save.stars[80] && save.unlocked < sunMeadow.id) {
+  save.unlocked = sunMeadow.id;
   persist();
 }

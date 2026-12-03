@@ -1441,6 +1441,24 @@
       "description": "ขนนกที่ระลึกจากการนับเพลงของนกทั้งหกตัว ตัวละ 8 เพลง รวม 48 เพลง",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world16.js"
+    },
+    {
+      "id": "item-081",
+      "nameTh": "ตราแสงอาทิตย์",
+      "nameEn": null,
+      "emoji": "☀️",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 81,
+        "world": 17,
+        "title": "ทุ่งหญ้าแห่งแสงอาทิตย์"
+      },
+      "condition": "ผ่านตอนที่ 81 · ทุ่งหญ้าแห่งแสงอาทิตย์",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการจัดกลุ่มพลังแสงและความร้อนจนรวมได้ 765 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world17.js"
     }
   ]
 }

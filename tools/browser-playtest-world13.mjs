@@ -329,11 +329,27 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ขนนกแห่งความสงบ')"))throw new Error(`${name} ด่าน 80 รางวัลไม่ผ่าน`);
+    await click('#next');
+    await click('.world-map-17 [data-level="81"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level81-sun-meadow',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('465 หน่วย · ความร้อน 300 หน่วย')"))throw new Error(`${name} ด่าน 81 โอนไม่ผ่าน`);
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('476 หน่วย · ความร้อน 289 หน่วย')"))throw new Error(`${name} ด่าน 81 เริ่มใหม่ไม่ผ่าน`);
+    await click('#puzzle .primary');
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 765 หน่วย')"))throw new Error(`${name} ด่าน 81 รวมยอดไม่ผ่าน`);
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราแสงอาทิตย์')"))throw new Error(`${name} ด่าน 81 รางวัลไม่ผ่าน`);
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–80 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–81 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

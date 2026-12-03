@@ -221,6 +221,13 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level81-sun-meadow",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -339,7 +346,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-puzzle",
@@ -490,6 +497,13 @@
         },
         {
           "stage": "level80-peace-birds",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level81-sun-meadow",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -763,6 +777,13 @@
         },
         {
           "stage": "level80-peace-birds",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level81-sun-meadow",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
