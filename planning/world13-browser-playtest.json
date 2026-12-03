@@ -59,7 +59,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-explore",
@@ -259,6 +259,13 @@
         },
         {
           "stage": "level86-question-cards",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level87-wisdom-books",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -374,14 +381,14 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-explore",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-puzzle",
@@ -574,6 +581,13 @@
         },
         {
           "stage": "level86-question-cards",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level87-wisdom-books",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -889,6 +903,13 @@
         },
         {
           "stage": "level86-question-cards",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level87-wisdom-books",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

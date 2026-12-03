@@ -421,11 +421,27 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ตรานักตั้งคำถาม')"))throw new Error('ด่าน 86 รางวัลไม่ผ่าน');
+    await click('#next');
+    await click('.world-map-18 [data-level="87"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level87-wisdom-books',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('243 เล่ม · กองที่สอง 400 เล่ม')"))throw new Error('ด่าน 87 ย้ายตำราไม่ผ่าน');
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('256 เล่ม · กองที่สอง 387 เล่ม')"))throw new Error('ด่าน 87 เริ่มใหม่ไม่ผ่าน');
+    await click('#puzzle .primary');
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 643 เล่ม')"))throw new Error('ด่าน 87 ยอดผิด');
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราผู้ดูแลตำรา')"))throw new Error('ด่าน 87 รางวัลไม่ผ่าน');
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–86 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–87 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

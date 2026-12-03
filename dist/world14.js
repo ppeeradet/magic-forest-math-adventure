@@ -21,6 +21,7 @@ const echoCave = LEVELS.find(level => level.id === 83);
 const hiddenForest = LEVELS.find(level => level.id === 84);
 const regretValley = LEVELS.find(level => level.id === 85);
 const questionStream = LEVELS.find(level => level.id === 86);
+const wisdomCave = LEVELS.find(level => level.id === 87);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -130,6 +131,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === wisdomCave.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === wisdomCave.answer) finish(wisdomCave, 1);
+    }, {
+      actions:['ย้ายตำรา 13 เล่ม', 'รวมตำราสองกอง', 'บันทึกจำนวนตำรา'],
+      status:['กองแรก 256 เล่ม · กองที่สอง 387 เล่ม', 'กองแรก 243 เล่ม · กองที่สอง 400 เล่ม', '256 + 387 = 243 + 400 = 643 เล่ม'],
+      total:(256 - 13) + (387 + 13),
+    });
+  }
   if (id === questionStream.id) mountHopeFlowers(document.querySelector('#puzzle'), questionStream);
   if (id === hiddenForest.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
@@ -208,8 +218,10 @@ map = () => {
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-18"><h2>World 18 · ลำธารแห่งความสงสัย</h2><div class="stage-grid"></div></section>');
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
-  questionGrid.innerHTML = stageCard(questionStream, recommended);
-  questionGrid.querySelector('button').onclick = () => beginLevel(questionStream.id);
+  questionGrid.innerHTML = [questionStream, wisdomCave].map(level => stageCard(level, recommended)).join('');
+  questionGrid.querySelectorAll('button').forEach(button => {
+    button.onclick = () => beginLevel(Number(button.dataset.level));
+  });
   sunGrid.innerHTML = [sunMeadow, coldStream, echoCave, hiddenForest, regretValley].map(level => stageCard(level, recommended)).join('');
   sunGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -306,5 +318,9 @@ if (save.stars[84] && save.unlocked < regretValley.id) {
 }
 if (save.stars[85] && save.unlocked < questionStream.id) {
   save.unlocked = questionStream.id;
+  persist();
+}
+if (save.stars[86] && save.unlocked < wisdomCave.id) {
+  save.unlocked = wisdomCave.id;
   persist();
 }

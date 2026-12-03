@@ -1549,6 +1549,24 @@
       "description": "ตราที่ระลึกจากการเปิดบัตรคำถาม 9 ใบ ใบละ 4 ส่วน รวม 36 ส่วน",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world18.js"
+    },
+    {
+      "id": "item-087",
+      "nameTh": "ตราผู้ดูแลตำรา",
+      "nameEn": null,
+      "emoji": "📚",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 87,
+        "world": 18,
+        "title": "ถ้ำแห่งปัญญา"
+      },
+      "condition": "ผ่านตอนที่ 87 · ถ้ำแห่งปัญญา",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการจัดกองตำราจนรวมได้ 643 เล่ม",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world18.js"
     }
   ]
 }

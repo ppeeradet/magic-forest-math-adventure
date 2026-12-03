@@ -93,7 +93,8 @@ const ITEM_BOOK={
  'ผลึกเสียงสะท้อนถ้ำ':{art:'echo-crystal.png',note:'ผลึกที่ระลึกจากการรวมพลังเสียงสะท้อน 8 ครั้ง ครั้งละ 7 หน่วย รวม 56 หน่วย'},
  'ตรานักสำรวจป่าเร้นลับ':{art:'explorer-compass.png',note:'ตราที่ระลึกจากการสำรวจสัตว์และพืชรวม 545 สิ่งมีชีวิตในป่าเร้นลับ'},
  'จี้หยดน้ำปลอบใจ':{art:'moon.png',note:'จี้ที่ระลึกจากการลบ 300 แล้วคืน 4 จนพบว่าน้ำตาเหลือ 454 หยด'},
- 'ตรานักตั้งคำถาม':{art:'golden-star.png',note:'ตราที่ระลึกจากการเปิดบัตรคำถาม 9 ใบ ใบละ 4 ส่วน รวม 36 ส่วน'}
+ 'ตรานักตั้งคำถาม':{art:'golden-star.png',note:'ตราที่ระลึกจากการเปิดบัตรคำถาม 9 ใบ ใบละ 4 ส่วน รวม 36 ส่วน'},
+ 'ตราผู้ดูแลตำรา':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกองตำราจนรวมได้ 643 เล่ม'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}
