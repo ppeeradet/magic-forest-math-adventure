@@ -1693,6 +1693,24 @@
       "description": "จี้ที่ระลึกจากการลบ 260 แล้วคืน 1 จนพบว่าน้ำตาเหลือ 441 หยด",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world19.js"
+    },
+    {
+      "id": "item-095",
+      "nameTh": "กลีบบัวแห่งความรัก",
+      "nameEn": null,
+      "emoji": "🌸",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 95,
+        "world": 19,
+        "title": "ทะเลสาบแห่งความรัก"
+      },
+      "condition": "ผ่านตอนที่ 95 · ทะเลสาบแห่งความรัก",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กลีบบัวที่ระลึกจากการนับดอกไม้แปดดอก ดอกละหกกลีบ รวม 48 กลีบ",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world19.js"
     }
   ]
 }

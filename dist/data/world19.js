@@ -52,3 +52,14 @@ window.MAGIC_FOREST_LEVELS.push({
   reward:'จี้ใบไม้ปลอบใจ',item:'🍃',successTitle:'น้ำตาเหลือ 441 หยด!',
   success:'700 − 259 = 700 − 260 + 1 = 441 หยด'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:95,world:19,title:'ทะเลสาบแห่งความรัก',icon:'🌸',scene:'scene-moon-lake',
+  teaser:'เปิดดอกไม้ 8 ดอก ดอกละ 6 กลีบ',quest:'นับกลีบดอกไม้ริมทะเลสาบ',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบดอกไม้ตูมริมทะเลสาบ',required:3,
+  hotspots:[{icon:'🌱',label:'ดอกไม้ตูม',clue:'มี 8 ดอก'},{icon:'🌸',label:'ดอกไม้ตัวอย่าง',clue:'มี 6 กลีบต่อดอก'},{icon:'🐿️',label:'ป้ายชิป',clue:'ดอกใหม่แต่ละดอกเพิ่ม 6 กลีบ'}],
+  dialogue:[{who:'ฟลัฟฟี่',face:'🐇',text:'มาช่วยให้ดอกไม้ริมทะเลสาบบานกัน'},{who:'ชิป',face:'🐿️',text:'นับเพิ่มทีละหกทุกครั้งที่ดอกใหม่บาน'},{who:'แบมแบม',face:'🧒🏻',text:'บานครบแปดดอกแล้วมาดูยอดรวม'}],
+  type:'love-flowers',groups:8,each:6,answer:48,puzzleTitle:'ให้ดอกไม้แห่งความรักบาน',
+  story:'ดอกไม้ 8 ดอก ดอกละ 6 กลีบ',prompt:'แตะดอกไม้ให้บานครบแล้วนับกลีบทั้งหมด',
+  reward:'กลีบบัวแห่งความรัก',item:'🌸',successTitle:'นับครบ 48 กลีบ!',
+  success:'8 × 6 = 48 กลีบ ดอกไม้บานครบและจบ World 19'
+});
