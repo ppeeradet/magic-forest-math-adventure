@@ -19,3 +19,13 @@ window.MAGIC_FOREST_LEVELS.push({
   reward:'ตราประกายหุบเขา',item:'⚡',successTitle:'พลังเหลือ 433 หน่วย!',
   success:'800 − 300 − 60 − 7 = 433 หน่วย'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:92,world:19,title:'ลำธารแห่งความสงบสุข',icon:'✨',scene:'scene-moon-lake',
+  teaser:'เปิดแสง 9 ลำ ลำละ 5 หน่วย',quest:'นับพลังแสงเหนือลำธาร',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบแสงเก้าลำเหนือน้ำ',required:3,
+  hotspots:[{icon:'💧',label:'ลำธาร',clue:'มีแสง 9 ลำ'},{icon:'✨',label:'แสงตัวอย่าง',clue:'ลำละ 5 หน่วย'},{icon:'🐿️',label:'ป้ายชิป',clue:'เปิดแสงใหม่ให้นับเพิ่ม 5'}],
+  dialogue:[{who:'ฟลัฟฟี่',face:'🐇',text:'มาช่วยให้แสงสะท้อนบนผิวน้ำกัน'},{who:'ชิป',face:'🐿️',text:'หนึ่งลำมีห้าหน่วย'},{who:'แบมแบม',face:'🧒🏻',text:'เปิดครบเก้าลำแล้วมารวมกัน'}],
+  type:'peace-beams',groups:9,each:5,answer:45,puzzleTitle:'เปิดแสงแห่งความสงบสุข',
+  story:'ลำแสง 9 ลำ ลำละ 5 หน่วย',prompt:'แตะเปิดแสงทั้งเก้าลำแล้วนับพลังทั้งหมด',
+  reward:'ตราแสงลำธาร',item:'✨',successTitle:'แสงรวม 45 หน่วย!',success:'9 × 5 = 45 หน่วย แสงสะท้อนทั่วลำธาร'
+});

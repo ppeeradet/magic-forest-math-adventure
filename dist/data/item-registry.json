@@ -1639,6 +1639,24 @@
       "description": "ตราที่ระลึกจากการลบ 367 จาก 800 ทีละหลักจนพบพลังที่เหลือ 433 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world19.js"
+    },
+    {
+      "id": "item-092",
+      "nameTh": "ตราแสงลำธาร",
+      "nameEn": null,
+      "emoji": "✨",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 92,
+        "world": 19,
+        "title": "ลำธารแห่งความสงบสุข"
+      },
+      "condition": "ผ่านตอนที่ 92 · ลำธารแห่งความสงบสุข",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการเปิดแสง 9 ลำ ลำละ 5 หน่วย รวม 45 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world19.js"
     }
   ]
 }

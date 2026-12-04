@@ -26,6 +26,7 @@ const energyForest = LEVELS.find(level => level.id === 88);
 const lanternLake = LEVELS.find(level => level.id === 89);
 const sleepyForest = LEVELS.find(level => level.id === 90);
 const excitedValley = LEVELS.find(level => level.id === 91);
+const peaceStream = LEVELS.find(level => level.id === 92);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -63,11 +64,11 @@ function mountHopeFlowers(panel, level) {
   const trees = level.type === 'secret-trees';
   const birds = level.type === 'peace-birds';
   const echo = level.type === 'echo-points';
-  const groupLabel = level.type === 'spirit-lanterns' ? 'กลุ่มโคม' : level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
-  const objectLabel = level.type === 'spirit-lanterns' ? 'โคมดวง' : level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
-  const unit = level.type === 'spirit-lanterns' ? 'หน่วย' : level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
-  const finishLabel = level.type === 'spirit-lanterns' ? 'บันทึกแสงรวม' : level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
-  const icons = level.type === 'spirit-lanterns' ? ['🏮','✨'] : level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
+  const groupLabel = level.type === 'peace-beams' ? 'แสงแห่งความสงบสุข' : level.type === 'spirit-lanterns' ? 'กลุ่มโคม' : level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
+  const objectLabel = level.type === 'peace-beams' ? 'ลำแสง' : level.type === 'spirit-lanterns' ? 'โคมดวง' : level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
+  const unit = level.type === 'peace-beams' ? 'หน่วย' : level.type === 'spirit-lanterns' ? 'หน่วย' : level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
+  const finishLabel = level.type === 'peace-beams' ? 'บันทึกพลังแสง' : level.type === 'spirit-lanterns' ? 'บันทึกแสงรวม' : level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
+  const icons = level.type === 'peace-beams' ? ['💧','✨'] : level.type === 'spirit-lanterns' ? ['🏮','✨'] : level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
     <div role="group" aria-label="${groupLabel}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
       ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${objectLabel}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
@@ -135,6 +136,7 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === peaceStream.id) mountHopeFlowers(document.querySelector('#puzzle'), peaceStream);
   if (id === sleepyForest.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === sleepyForest.answer) finish(sleepyForest, 1);
@@ -234,8 +236,10 @@ map = () => {
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-19"><h2>World 19 · หุบเขาแห่งความตื่นเต้น</h2><div class="stage-grid"></div></section>');
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
-  excitedGrid.innerHTML = stageCard(excitedValley, recommended);
-  excitedGrid.querySelector('button').onclick = () => beginLevel(excitedValley.id);
+  excitedGrid.innerHTML = [excitedValley, peaceStream].map(level => stageCard(level, recommended)).join('');
+  excitedGrid.querySelectorAll('button').forEach(button => {
+    button.onclick = () => beginLevel(Number(button.dataset.level));
+  });
   questionGrid.innerHTML = [questionStream, wisdomCave, energyForest, lanternLake, sleepyForest].map(level => stageCard(level, recommended)).join('');
   questionGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -356,5 +360,9 @@ if (save.stars[89] && save.unlocked < sleepyForest.id) {
 }
 if (save.stars[90] && save.unlocked < excitedValley.id) {
   save.unlocked = excitedValley.id;
+  persist();
+}
+if (save.stars[91] && save.unlocked < peaceStream.id) {
+  save.unlocked = peaceStream.id;
   persist();
 }
