@@ -1621,6 +1621,24 @@
       "description": "จี้ที่ระลึกจากการจัดกลุ่มพลังในป่าแห่งความง่วงนอนจนรวมได้ 734 หน่วย",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world18.js"
+    },
+    {
+      "id": "item-091",
+      "nameTh": "ตราประกายหุบเขา",
+      "nameEn": null,
+      "emoji": "⚡",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 91,
+        "world": 19,
+        "title": "หุบเขาแห่งความตื่นเต้น"
+      },
+      "condition": "ผ่านตอนที่ 91 · หุบเขาแห่งความตื่นเต้น",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการลบ 367 จาก 800 ทีละหลักจนพบพลังที่เหลือ 433 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world19.js"
     }
   ]
 }
