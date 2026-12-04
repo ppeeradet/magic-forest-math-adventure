@@ -27,6 +27,7 @@ const lanternLake = LEVELS.find(level => level.id === 89);
 const sleepyForest = LEVELS.find(level => level.id === 90);
 const excitedValley = LEVELS.find(level => level.id === 91);
 const peaceStream = LEVELS.find(level => level.id === 92);
+const fearCave = LEVELS.find(level => level.id === 93);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -136,6 +137,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === fearCave.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === fearCave.answer) finish(fearCave, 1);
+    }, {
+      actions:['ย้ายพลัง 31 หน่วย', 'รวมพลังสองกอง', 'บันทึกพลังรวม'],
+      status:['กองแรก 369 หน่วย · กองที่สอง 285 หน่วย', 'กองแรก 400 หน่วย · กองที่สอง 254 หน่วย', '369 + 285 = 400 + 254 = 654 หน่วย'],
+      total:(369 + 31) + (285 - 31),
+    });
+  }
   if (id === peaceStream.id) mountHopeFlowers(document.querySelector('#puzzle'), peaceStream);
   if (id === sleepyForest.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
@@ -236,7 +246,7 @@ map = () => {
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-19"><h2>World 19 · หุบเขาแห่งความตื่นเต้น</h2><div class="stage-grid"></div></section>');
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
-  excitedGrid.innerHTML = [excitedValley, peaceStream].map(level => stageCard(level, recommended)).join('');
+  excitedGrid.innerHTML = [excitedValley, peaceStream, fearCave].map(level => stageCard(level, recommended)).join('');
   excitedGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -364,5 +374,9 @@ if (save.stars[90] && save.unlocked < excitedValley.id) {
 }
 if (save.stars[91] && save.unlocked < peaceStream.id) {
   save.unlocked = peaceStream.id;
+  persist();
+}
+if (save.stars[92] && save.unlocked < fearCave.id) {
+  save.unlocked = fearCave.id;
   persist();
 }

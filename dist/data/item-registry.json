@@ -1657,6 +1657,24 @@
       "description": "ตราที่ระลึกจากการเปิดแสง 9 ลำ ลำละ 5 หน่วย รวม 45 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world19.js"
+    },
+    {
+      "id": "item-093",
+      "nameTh": "โคมกล้าก้าว",
+      "nameEn": null,
+      "emoji": "🕯️",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 93,
+        "world": 19,
+        "title": "ถ้ำแห่งความกลัว"
+      },
+      "condition": "ผ่านตอนที่ 93 · ถ้ำแห่งความกลัว",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "โคมที่ระลึกจากการจัดพลังสองกองและรวมได้ 654 หน่วย",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world19.js"
     }
   ]
 }
