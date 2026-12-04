@@ -1567,6 +1567,24 @@
       "description": "ตราที่ระลึกจากการจัดกองตำราจนรวมได้ 643 เล่ม",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world18.js"
+    },
+    {
+      "id": "item-088",
+      "nameTh": "ผลึกพลังป่า",
+      "nameEn": null,
+      "emoji": "💎",
+      "category": "ผลึกและวัตถุเวทมนตร์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 88,
+        "world": 18,
+        "title": "ป่าแห่งความบ้าคลั่ง"
+      },
+      "condition": "ผ่านตอนที่ 88 · ป่าแห่งความบ้าคลั่ง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่ระลึกจากการลบ 458 จาก 910 จนพบพลังที่เหลือ 452 หน่วย",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world18.js"
     }
   ]
 }

@@ -37,3 +37,23 @@ window.MAGIC_FOREST_LEVELS.push({
   reward:'ตราผู้ดูแลตำรา',item:'📚',successTitle:'รวมตำราได้ 643 เล่ม!',
   success:'256 + 387 = 243 + 400 = 643 เล่ม'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:88,world:18,title:'ป่าแห่งความบ้าคลั่ง',icon:'🌪️',scene:'scene-ancient-forest',
+  teaser:'ตามรอยพลังที่หายไป',quest:'คำนวณพลังที่เหลือในป่า',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบร่องรอยพลังตามทางเดิน',required:3,
+  hotspots:[
+    {icon:'🌪️',label:'พลังเดิม',clue:'เริ่มที่ 910 หน่วย'},
+    {icon:'🌑',label:'รอยเงา',clue:'พ่อมดเงาดูดไป 458 หน่วย'},
+    {icon:'🐿️',label:'ป้ายของชิป',clue:'458 = 400 + 50 + 8'}
+  ],
+  dialogue:[
+    {who:'ฟลัฟฟี่',face:'🐇',text:'เราค่อย ๆ ตามรอยพลังไปด้วยกันนะ'},
+    {who:'ชิป',face:'🐿️',text:'แยก 458 เป็น 400, 50 และ 8 แล้วลบทีละส่วน'},
+    {who:'แบมแบม',face:'🧒🏻',text:'มาดูว่าหลังแต่ละขั้นเหลือพลังเท่าไร'}
+  ],
+  type:'forest-energy',start:910,parts:[400,50,8],answer:452,
+  finishLabel:'บันทึกพลังที่เหลือ',puzzleTitle:'ตามรอยพลังในป่า',
+  story:'พ่อมดเงาดูดพลัง 458 จาก 910 หน่วย',prompt:'ลบทีละหลัก แล้วบันทึกพลังที่เหลือ',
+  reward:'ผลึกพลังป่า',item:'💎',successTitle:'พลังเหลือ 452 หน่วย!',
+  success:'910 − 400 − 50 − 8 = 452 หน่วย'
+});
