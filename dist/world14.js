@@ -23,6 +23,7 @@ const regretValley = LEVELS.find(level => level.id === 85);
 const questionStream = LEVELS.find(level => level.id === 86);
 const wisdomCave = LEVELS.find(level => level.id === 87);
 const energyForest = LEVELS.find(level => level.id === 88);
+const lanternLake = LEVELS.find(level => level.id === 89);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -60,11 +61,11 @@ function mountHopeFlowers(panel, level) {
   const trees = level.type === 'secret-trees';
   const birds = level.type === 'peace-birds';
   const echo = level.type === 'echo-points';
-  const groupLabel = level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
-  const objectLabel = level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
-  const unit = level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
-  const finishLabel = level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
-  const icons = level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
+  const groupLabel = level.type === 'spirit-lanterns' ? 'กลุ่มโคม' : level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
+  const objectLabel = level.type === 'spirit-lanterns' ? 'โคมดวง' : level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
+  const unit = level.type === 'spirit-lanterns' ? 'หน่วย' : level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
+  const finishLabel = level.type === 'spirit-lanterns' ? 'บันทึกแสงรวม' : level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
+  const icons = level.type === 'spirit-lanterns' ? ['🏮','✨'] : level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
     <div role="group" aria-label="${groupLabel}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
       ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${objectLabel}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
@@ -132,6 +133,7 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === lanternLake.id) mountHopeFlowers(document.querySelector('#puzzle'), lanternLake);
   if (id === wisdomCave.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === wisdomCave.answer) finish(wisdomCave, 1);
@@ -219,7 +221,7 @@ map = () => {
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-18"><h2>World 18 · ลำธารแห่งความสงสัย</h2><div class="stage-grid"></div></section>');
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
-  questionGrid.innerHTML = [questionStream, wisdomCave, energyForest].map(level => stageCard(level, recommended)).join('');
+  questionGrid.innerHTML = [questionStream, wisdomCave, energyForest, lanternLake].map(level => stageCard(level, recommended)).join('');
   questionGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -327,5 +329,9 @@ if (save.stars[86] && save.unlocked < wisdomCave.id) {
 }
 if (save.stars[87] && save.unlocked < energyForest.id) {
   save.unlocked = energyForest.id;
+  persist();
+}
+if (save.stars[88] && save.unlocked < lanternLake.id) {
+  save.unlocked = lanternLake.id;
   persist();
 }

@@ -57,3 +57,13 @@ window.MAGIC_FOREST_LEVELS.push({
   reward:'ผลึกพลังป่า',item:'💎',successTitle:'พลังเหลือ 452 หน่วย!',
   success:'910 − 400 − 50 − 8 = 452 หน่วย'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:89,world:18,title:'ทะเลสาบแห่งความตาย',icon:'🏮',scene:'scene-moon-lake',
+  teaser:'จุดโคมของดวงวิญญาณ',quest:'นับแสงของโคมทั้งเก้าดวง',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบโคมลอยนิ่งอยู่เหนือทะเลสาบ',required:3,
+  hotspots:[{icon:'🏮',label:'โคม',clue:'มีโคม 9 ดวง'},{icon:'✨',label:'แสง',clue:'ดวงละ 3 หน่วย'},{icon:'🐿️',label:'ป้ายชิป',clue:'นับเพิ่มทีละ 3'}],
+  dialogue:[{who:'ฟลัฟฟี่',face:'🐇',text:'มาช่วยให้โคมส่องแสงกัน'},{who:'ชิป',face:'🐿️',text:'ทุกดวงมีพลังสามหน่วย'},{who:'แบมแบม',face:'🧒🏻',text:'จุดครบแล้วมานับพร้อมกัน'}],
+  type:'spirit-lanterns',groups:9,each:3,answer:27,puzzleTitle:'จุดโคมริมทะเลสาบ',
+  story:'ดวงวิญญาณ 9 ดวง ดวงละ 3 หน่วย',prompt:'แตะโคมให้ครบ แล้วนับพลังทั้งหมด',
+  reward:'โคมแสงอ่อน',item:'🏮',successTitle:'แสงรวม 27 หน่วย!',success:'9 × 3 = 27 หน่วย แสงโคมส่องทางให้เพื่อนทั้งสาม'
+});

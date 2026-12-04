@@ -1585,6 +1585,24 @@
       "description": "ผลึกที่ระลึกจากการลบ 458 จาก 910 จนพบพลังที่เหลือ 452 หน่วย",
       "imagePath": "assets/items/echo-crystal.png",
       "source": "dist/data/world18.js"
+    },
+    {
+      "id": "item-089",
+      "nameTh": "โคมแสงอ่อน",
+      "nameEn": null,
+      "emoji": "🏮",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 89,
+        "world": 18,
+        "title": "ทะเลสาบแห่งความตาย"
+      },
+      "condition": "ผ่านตอนที่ 89 · ทะเลสาบแห่งความตาย",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "โคมที่ระลึกจากการจุดโคมทั้งเก้าดวง ดวงละ 3 หน่วย รวม 27 หน่วย",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world18.js"
     }
   ]
 }
