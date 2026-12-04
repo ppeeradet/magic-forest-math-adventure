@@ -28,6 +28,7 @@ const sleepyForest = LEVELS.find(level => level.id === 90);
 const excitedValley = LEVELS.find(level => level.id === 91);
 const peaceStream = LEVELS.find(level => level.id === 92);
 const fearCave = LEVELS.find(level => level.id === 93);
+const sadnessForest = LEVELS.find(level => level.id === 94);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -216,7 +217,7 @@ play = id => {
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id) mountHopeFlowers(document.querySelector('#puzzle'), hopeLevel);
-  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id, regretValley.id, energyForest.id, excitedValley.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id, regretValley.id, energyForest.id, excitedValley.id, sadnessForest.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -246,7 +247,7 @@ map = () => {
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-19"><h2>World 19 · หุบเขาแห่งความตื่นเต้น</h2><div class="stage-grid"></div></section>');
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
-  excitedGrid.innerHTML = [excitedValley, peaceStream, fearCave].map(level => stageCard(level, recommended)).join('');
+  excitedGrid.innerHTML = [excitedValley, peaceStream, fearCave, sadnessForest].map(level => stageCard(level, recommended)).join('');
   excitedGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -378,5 +379,9 @@ if (save.stars[91] && save.unlocked < peaceStream.id) {
 }
 if (save.stars[92] && save.unlocked < fearCave.id) {
   save.unlocked = fearCave.id;
+  persist();
+}
+if (save.stars[93] && save.unlocked < sadnessForest.id) {
+  save.unlocked = sadnessForest.id;
   persist();
 }

@@ -39,3 +39,16 @@ window.MAGIC_FOREST_LEVELS.push({
   story:'พลังความกลัว 369 หน่วย และพลังความหวาดหวั่น 285 หน่วย',prompt:'ย้าย 31 หน่วยไปกองแรก แล้วรวมสองกอง',
   reward:'โคมกล้าก้าว',item:'🕯️',successTitle:'รวมพลังได้ 654 หน่วย!',success:'369 + 285 = 400 + 254 = 654 หน่วย'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:94,world:19,title:'ป่าแห่งความเศร้า',icon:'💧',scene:'scene-ancient-forest',
+  teaser:'ลบ 260 แล้วคืน 1 หยด',quest:'นับหยดน้ำตาที่เหลือ',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบหยดน้ำตาบนใบไม้หลังออกจากถ้ำ',required:3,
+  hotspots:[{icon:'💧',label:'หยดน้ำตาเดิม',clue:'มี 700 หยด'},{icon:'🌑',label:'รอยเงา',clue:'พ่อมดเงาดูดไป 259 หยด'},{icon:'🐿️',label:'ป้ายชิป',clue:'259 น้อยกว่า 260 อยู่ 1'}],
+  dialogue:[{who:'ฟลัฟฟี่',face:'🐇',text:'ถ้าเศร้า เราพักด้วยกันได้นะ'},{who:'ชิป',face:'🐿️',text:'ลองลบ 260 แล้วคืน 1 ที่ลบเกิน'},{who:'แบมแบม',face:'🧒🏻',text:'จาก 440 พอคืน 1 ก็เหลือ 441 หยด'}],
+  type:'sadness-forest',start:700,parts:[260,-1],answer:441,
+  unit:'หยด',remainingLabel:'น้ำตาเหลือ',finishLabel:'บันทึกยอด',
+  puzzleTitle:'คืนหยดที่ลบเกิน',story:'เดิมมีน้ำตา 700 หยด พ่อมดเงาดูดไป 259 หยด',
+  prompt:'ลบ 260 หยด แล้วคืน 1 หยดที่ลบเกิน',
+  reward:'จี้ใบไม้ปลอบใจ',item:'🍃',successTitle:'น้ำตาเหลือ 441 หยด!',
+  success:'700 − 259 = 700 − 260 + 1 = 441 หยด'
+});

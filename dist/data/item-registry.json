@@ -1675,6 +1675,24 @@
       "description": "โคมที่ระลึกจากการจัดพลังสองกองและรวมได้ 654 หน่วย",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world19.js"
+    },
+    {
+      "id": "item-094",
+      "nameTh": "จี้ใบไม้ปลอบใจ",
+      "nameEn": null,
+      "emoji": "🍃",
+      "category": "พืชและการฟื้นฟู",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 94,
+        "world": 19,
+        "title": "ป่าแห่งความเศร้า"
+      },
+      "condition": "ผ่านตอนที่ 94 · ป่าแห่งความเศร้า",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการลบ 260 แล้วคืน 1 จนพบว่าน้ำตาเหลือ 441 หยด",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world19.js"
     }
   ]
 }
