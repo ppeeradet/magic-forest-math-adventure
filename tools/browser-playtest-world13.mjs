@@ -467,11 +467,27 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('โคมแสงอ่อน')"))throw new Error('ด่าน 89 รางวัลไม่ผ่าน');
+    await click('#next');
+    await click('.world-map-18 [data-level="90"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level90-sleepy-forest',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('500 หน่วย · กองที่สอง 234 หน่วย')"))throw new Error('ด่าน 90 ย้ายพลังไม่ผ่าน');
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('458 หน่วย · กองที่สอง 276 หน่วย')"))throw new Error('ด่าน 90 เริ่มใหม่ไม่ผ่าน');
+    await click('#puzzle .primary');
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 734 หน่วย')"))throw new Error('ด่าน 90 ยอดผิด');
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('จี้จันทร์พักใจ')"))throw new Error('ด่าน 90 รางวัลไม่ผ่าน');
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–89 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–90 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

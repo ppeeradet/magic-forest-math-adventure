@@ -24,6 +24,7 @@ const questionStream = LEVELS.find(level => level.id === 86);
 const wisdomCave = LEVELS.find(level => level.id === 87);
 const energyForest = LEVELS.find(level => level.id === 88);
 const lanternLake = LEVELS.find(level => level.id === 89);
+const sleepyForest = LEVELS.find(level => level.id === 90);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -133,6 +134,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === sleepyForest.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === sleepyForest.answer) finish(sleepyForest, 1);
+    }, {
+      actions:['ย้ายพลัง 42 หน่วย', 'รวมพลังสองกอง', 'บันทึกยอดแล้วพัก'],
+      status:['กองแรก 458 หน่วย · กองที่สอง 276 หน่วย', 'กองแรก 500 หน่วย · กองที่สอง 234 หน่วย', '458 + 276 = 500 + 234 = 734 หน่วย'],
+      total:(458 + 42) + (276 - 42),
+    });
+  }
   if (id === lanternLake.id) mountHopeFlowers(document.querySelector('#puzzle'), lanternLake);
   if (id === wisdomCave.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
@@ -221,7 +231,7 @@ map = () => {
   const sunGrid = wrap.querySelector('.world-map-17 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-18"><h2>World 18 · ลำธารแห่งความสงสัย</h2><div class="stage-grid"></div></section>');
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
-  questionGrid.innerHTML = [questionStream, wisdomCave, energyForest, lanternLake].map(level => stageCard(level, recommended)).join('');
+  questionGrid.innerHTML = [questionStream, wisdomCave, energyForest, lanternLake, sleepyForest].map(level => stageCard(level, recommended)).join('');
   questionGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -333,5 +343,9 @@ if (save.stars[87] && save.unlocked < energyForest.id) {
 }
 if (save.stars[88] && save.unlocked < lanternLake.id) {
   save.unlocked = lanternLake.id;
+  persist();
+}
+if (save.stars[89] && save.unlocked < sleepyForest.id) {
+  save.unlocked = sleepyForest.id;
   persist();
 }

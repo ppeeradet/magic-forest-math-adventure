@@ -96,7 +96,8 @@ const ITEM_BOOK={
  'ตรานักตั้งคำถาม':{art:'golden-star.png',note:'ตราที่ระลึกจากการเปิดบัตรคำถาม 9 ใบ ใบละ 4 ส่วน รวม 36 ส่วน'},
  'ตราผู้ดูแลตำรา':{art:'golden-star.png',note:'ตราที่ระลึกจากการจัดกองตำราจนรวมได้ 643 เล่ม'},
  'ผลึกพลังป่า':{art:'echo-crystal.png',note:'ผลึกที่ระลึกจากการลบ 458 จาก 910 จนพบพลังที่เหลือ 452 หน่วย'},
- 'โคมแสงอ่อน':{art:'moon.png',note:'โคมที่ระลึกจากการจุดโคมทั้งเก้าดวง ดวงละ 3 หน่วย รวม 27 หน่วย'}
+ 'โคมแสงอ่อน':{art:'moon.png',note:'โคมที่ระลึกจากการจุดโคมทั้งเก้าดวง ดวงละ 3 หน่วย รวม 27 หน่วย'},
+ 'จี้จันทร์พักใจ':{art:'moon.png',note:'จี้ที่ระลึกจากการจัดกลุ่มพลังในป่าแห่งความง่วงนอนจนรวมได้ 734 หน่วย'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

@@ -1603,6 +1603,24 @@
       "description": "โคมที่ระลึกจากการจุดโคมทั้งเก้าดวง ดวงละ 3 หน่วย รวม 27 หน่วย",
       "imagePath": "assets/items/moon.png",
       "source": "dist/data/world18.js"
+    },
+    {
+      "id": "item-090",
+      "nameTh": "จี้จันทร์พักใจ",
+      "nameEn": null,
+      "emoji": "🌙",
+      "category": "ของวิเศษภารกิจ",
+      "rarity": "epic",
+      "obtainedAt": {
+        "level": 90,
+        "world": 18,
+        "title": "ป่าแห่งความง่วงนอน"
+      },
+      "condition": "ผ่านตอนที่ 90 · ป่าแห่งความง่วงนอน",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "จี้ที่ระลึกจากการจัดกลุ่มพลังในป่าแห่งความง่วงนอนจนรวมได้ 734 หน่วย",
+      "imagePath": "assets/items/moon.png",
+      "source": "dist/data/world18.js"
     }
   ]
 }
