@@ -122,7 +122,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level67-cave-puzzle",
@@ -322,6 +322,13 @@
         },
         {
           "stage": "level95-love-flowers",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level96-resolve-forest",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -704,6 +711,13 @@
           "scrollWidth": 820,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level96-resolve-forest",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -1078,6 +1092,13 @@
         },
         {
           "stage": "level95-love-flowers",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level96-resolve-forest",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

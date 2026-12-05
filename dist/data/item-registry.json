@@ -1711,6 +1711,24 @@
       "description": "กลีบบัวที่ระลึกจากการนับดอกไม้แปดดอก ดอกละหกกลีบ รวม 48 กลีบ",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world19.js"
+    },
+    {
+      "id": "item-096",
+      "nameTh": "ตราแห่งความมุ่งมั่น",
+      "nameEn": null,
+      "emoji": "✨",
+      "category": "เครื่องรางและสัญลักษณ์",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 96,
+        "world": 20,
+        "title": "ป่าแห่งความมุ่งมั่น"
+      },
+      "condition": "ผ่านตอนที่ 96 · ป่าแห่งความมุ่งมั่น",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ตราที่ระลึกจากการย้ายพลัง 3 หน่วยแล้วรวมได้ 921 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world20.js"
     }
   ]
 }

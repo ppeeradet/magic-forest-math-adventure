@@ -102,7 +102,8 @@ const ITEM_BOOK={
  'ตราแสงลำธาร':{art:'golden-star.png',note:'ตราที่ระลึกจากการเปิดแสง 9 ลำ ลำละ 5 หน่วย รวม 45 หน่วย'},
  'โคมกล้าก้าว':{art:'moon.png',note:'โคมที่ระลึกจากการจัดพลังสองกองและรวมได้ 654 หน่วย'},
  'จี้ใบไม้ปลอบใจ':{art:'moon.png',note:'จี้ที่ระลึกจากการลบ 260 แล้วคืน 1 จนพบว่าน้ำตาเหลือ 441 หยด'},
- 'กลีบบัวแห่งความรัก':{art:'golden-star.png',note:'กลีบบัวที่ระลึกจากการนับดอกไม้แปดดอก ดอกละหกกลีบ รวม 48 กลีบ'}
+ 'กลีบบัวแห่งความรัก':{art:'golden-star.png',note:'กลีบบัวที่ระลึกจากการนับดอกไม้แปดดอก ดอกละหกกลีบ รวม 48 กลีบ'},
+ 'ตราแห่งความมุ่งมั่น':{art:'golden-star.png',note:'ตราที่ระลึกจากการย้ายพลัง 3 หน่วยแล้วรวมได้ 921 หน่วย'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}

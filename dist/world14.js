@@ -30,6 +30,7 @@ const peaceStream = LEVELS.find(level => level.id === 92);
 const fearCave = LEVELS.find(level => level.id === 93);
 const sadnessForest = LEVELS.find(level => level.id === 94);
 const loveLake = LEVELS.find(level => level.id === 95);
+const resolveForest = LEVELS.find(level => level.id === 96);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -139,6 +140,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === resolveForest.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === resolveForest.answer) finish(resolveForest, 1);
+    }, {
+      actions:['ย้ายพลัง 3 หน่วย', 'รวมพลังสองกอง', 'บันทึกพลังรวม'],
+      status:['กองแรก 524 หน่วย · กองที่สอง 397 หน่วย', 'กองแรก 521 หน่วย · กองที่สอง 400 หน่วย', '524 + 397 = 521 + 400 = 921 หน่วย'],
+      total:(524 - 3) + (397 + 3),
+    });
+  }
   if (id === fearCave.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === fearCave.answer) finish(fearCave, 1);
@@ -248,6 +258,10 @@ map = () => {
   const questionGrid = wrap.querySelector('.world-map-18 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-19"><h2>World 19 · หุบเขาแห่งความตื่นเต้น</h2><div class="stage-grid"></div></section>');
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
+  wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-20"><h2>World 20 · ทางสู่ปราสาท</h2><div class="stage-grid"></div></section>');
+  const castleGrid = wrap.querySelector('.world-map-20 .stage-grid');
+  castleGrid.innerHTML = stageCard(resolveForest, recommended);
+  castleGrid.querySelector('button').onclick = () => beginLevel(resolveForest.id);
   excitedGrid.innerHTML = [excitedValley, peaceStream, fearCave, sadnessForest, loveLake].map(level => stageCard(level, recommended)).join('');
   excitedGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -388,5 +402,9 @@ if (save.stars[93] && save.unlocked < sadnessForest.id) {
 }
 if (save.stars[94] && save.unlocked < loveLake.id) {
   save.unlocked = loveLake.id;
+  persist();
+}
+if (save.stars[95] && save.unlocked < resolveForest.id) {
+  save.unlocked = resolveForest.id;
   persist();
 }
