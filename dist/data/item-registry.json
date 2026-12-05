@@ -1729,6 +1729,24 @@
       "description": "ตราที่ระลึกจากการย้ายพลัง 3 หน่วยแล้วรวมได้ 921 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world20.js"
+    },
+    {
+      "id": "item-097",
+      "nameTh": "ผลึกแสงหุบเขา",
+      "nameEn": null,
+      "emoji": "💎",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 97,
+        "world": 20,
+        "title": "หุบเขาแห่งความสิ้นหวัง"
+      },
+      "condition": "ผ่านตอนที่ 97 · หุบเขาแห่งความสิ้นหวัง",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "ผลึกที่ระลึกจากการลบ 458 จาก 800 ทีละหลักจนเหลือพลัง 342 หน่วย",
+      "imagePath": "assets/items/echo-crystal.png",
+      "source": "dist/data/world20.js"
     }
   ]
 }

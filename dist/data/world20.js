@@ -8,3 +8,14 @@ window.MAGIC_FOREST_LEVELS.push({
   story:'พลังความมุ่งมั่น 524 หน่วย และพลังความตั้งใจ 397 หน่วย',prompt:'ย้าย 3 หน่วยไปกองที่สอง แล้วรวมพลัง',
   reward:'ตราแห่งความมุ่งมั่น',item:'✨',successTitle:'รวมพลังได้ 921 หน่วย!',success:'524 + 397 = 521 + 400 = 921 หน่วย'
 });
+window.MAGIC_FOREST_LEVELS.push({
+  id:97,world:20,title:'หุบเขาแห่งความสิ้นหวัง',icon:'⛰️',scene:'scene-ancient-forest',
+  teaser:'ตามรอยพลังที่หายไป',quest:'หาพลังที่ยังเหลือในหุบเขา',
+  exploreText:'แบมแบม ชิป และฟลัฟฟี่พบรอยเงาบนทางสู่ปราสาท',required:3,
+  hotspots:[{icon:'✨',label:'พลังเดิม',clue:'800 หน่วย'},{icon:'🌑',label:'รอยเงา',clue:'พ่อมดเงาดูดไป 458 หน่วย'},{icon:'🐿️',label:'ป้ายชิป',clue:'458 = 400 + 50 + 8'}],
+  dialogue:[{who:'ฟลัฟฟี่',face:'🐇',text:'เราค่อย ๆ ทำทีละขั้นด้วยกันนะ'},{who:'ชิป',face:'🐿️',text:'แยก 458 เป็น 400, 50 และ 8'},{who:'แบมแบม',face:'🧒🏻',text:'มาดูพลังที่เหลือหลังลบแต่ละครั้ง'}],
+  type:'despair-valley',start:800,parts:[400,50,8],answer:342,finishLabel:'บันทึกพลังที่เหลือ',
+  puzzleTitle:'นับพลังในหุบเขา',story:'พ่อมดเงาดูดพลังไป 458 จาก 800 หน่วย',
+  prompt:'ลบ 400, 50 และ 8 ทีละส่วน',
+  reward:'ผลึกแสงหุบเขา',item:'💎',successTitle:'พลังเหลือ 342 หน่วย!',success:'800 − 400 − 50 − 8 = 342 หน่วย'
+});

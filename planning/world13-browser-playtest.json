@@ -333,6 +333,13 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level97-despair-valley",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -718,6 +725,13 @@
           "scrollWidth": 820,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level97-despair-valley",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -1099,6 +1113,13 @@
         },
         {
           "stage": "level96-resolve-forest",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level97-despair-valley",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

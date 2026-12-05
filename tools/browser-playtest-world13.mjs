@@ -575,11 +575,25 @@ try{
     await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราแห่งความมุ่งมั่น')"))throw new Error('ด่าน 96 รางวัลไม่ผ่าน');
+    await click('#next');
+    await click('.world-map-20 [data-level="97"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level97-despair-valley',name));
+    await click('#puzzle .primary');
+    await click('#puzzle .secondary');
+    for(const total of [800,400,350,342]){
+      if(!await evaluate(`document.querySelector('#puzzle [role=status]').textContent.includes('เหลือ ${total} หน่วย')`))throw new Error(`${name} ด่าน 97 ยอดผิด ${total}`);
+      await click('#puzzle .primary');
+    }
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกแสงหุบเขา')"))throw new Error('ด่าน 97 รางวัลไม่ผ่าน');
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–96 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–97 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

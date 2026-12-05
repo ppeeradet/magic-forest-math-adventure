@@ -31,6 +31,7 @@ const fearCave = LEVELS.find(level => level.id === 93);
 const sadnessForest = LEVELS.find(level => level.id === 94);
 const loveLake = LEVELS.find(level => level.id === 95);
 const resolveForest = LEVELS.find(level => level.id === 96);
+const despairValley = LEVELS.find(level => level.id === 97);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -228,7 +229,7 @@ play = id => {
   if (id === secretTrees.id) mountHopeFlowers(document.querySelector('#puzzle'), secretTrees);
   if (id === meadowLevel.id) mountLaughingMeadow(document.querySelector('#puzzle'), meadowLevel);
   if (id === hopeLevel.id || id === loveLake.id) mountHopeFlowers(document.querySelector('#puzzle'), LEVELS[id-1]);
-  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id, regretValley.id, energyForest.id, excitedValley.id, sadnessForest.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
+  if ([caveLevel.id, riverLevel.id, quietCave.id, tearValley.id, understandingCave.id, coldStream.id, regretValley.id, energyForest.id, excitedValley.id, sadnessForest.id, despairValley.id].includes(id)) mountSubtraction(document.querySelector('#puzzle'), LEVELS[id-1]);
   if (id === lakeLevel.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === lakeLevel.answer) finish(lakeLevel, 1);
@@ -260,8 +261,10 @@ map = () => {
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-20"><h2>World 20 · ทางสู่ปราสาท</h2><div class="stage-grid"></div></section>');
   const castleGrid = wrap.querySelector('.world-map-20 .stage-grid');
-  castleGrid.innerHTML = stageCard(resolveForest, recommended);
-  castleGrid.querySelector('button').onclick = () => beginLevel(resolveForest.id);
+  castleGrid.innerHTML = [resolveForest, despairValley].map(level => stageCard(level, recommended)).join('');
+  castleGrid.querySelectorAll('button').forEach(button => {
+    button.onclick = () => beginLevel(Number(button.dataset.level));
+  });
   excitedGrid.innerHTML = [excitedValley, peaceStream, fearCave, sadnessForest, loveLake].map(level => stageCard(level, recommended)).join('');
   excitedGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
@@ -406,5 +409,9 @@ if (save.stars[94] && save.unlocked < loveLake.id) {
 }
 if (save.stars[95] && save.unlocked < resolveForest.id) {
   save.unlocked = resolveForest.id;
+  persist();
+}
+if (save.stars[96] && save.unlocked < despairValley.id) {
+  save.unlocked = despairValley.id;
   persist();
 }
