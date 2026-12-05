@@ -1747,6 +1747,24 @@
       "description": "ผลึกที่ระลึกจากการลบ 458 จาก 800 ทีละหลักจนเหลือพลัง 342 หน่วย",
       "imagePath": "assets/items/echo-crystal.png",
       "source": "dist/data/world20.js"
+    },
+    {
+      "id": "item-098",
+      "nameTh": "เหรียญแสงชัยชนะ",
+      "nameEn": null,
+      "emoji": "🪙",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 98,
+        "world": 20,
+        "title": "ลำธารแห่งชัยชนะ"
+      },
+      "condition": "ผ่านตอนที่ 98 · ลำธารแห่งชัยชนะ",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "เหรียญที่ระลึกจากการรวมมูลค่าเหรียญเก้าเหรียญ เหรียญละเจ็ดหน่วย ได้ 63 หน่วย",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world20.js"
     }
   ]
 }

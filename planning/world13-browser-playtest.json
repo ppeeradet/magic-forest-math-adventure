@@ -340,6 +340,13 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level98-victory-coins",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -732,6 +739,13 @@
           "scrollWidth": 820,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level98-victory-coins",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -1120,6 +1134,13 @@
         },
         {
           "stage": "level97-despair-valley",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level98-victory-coins",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

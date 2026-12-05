@@ -32,6 +32,7 @@ const sadnessForest = LEVELS.find(level => level.id === 94);
 const loveLake = LEVELS.find(level => level.id === 95);
 const resolveForest = LEVELS.find(level => level.id === 96);
 const despairValley = LEVELS.find(level => level.id === 97);
+const victoryStream = LEVELS.find(level => level.id === 98);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -69,11 +70,11 @@ function mountHopeFlowers(panel, level) {
   const trees = level.type === 'secret-trees';
   const birds = level.type === 'peace-birds';
   const echo = level.type === 'echo-points';
-  const groupLabel = level.type === 'peace-beams' ? 'แสงแห่งความสงบสุข' : level.type === 'spirit-lanterns' ? 'กลุ่มโคม' : level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
-  const objectLabel = level.type === 'peace-beams' ? 'ลำแสง' : level.type === 'spirit-lanterns' ? 'โคมดวง' : level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
-  const unit = level.type === 'peace-beams' ? 'หน่วย' : level.type === 'spirit-lanterns' ? 'หน่วย' : level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
-  const finishLabel = level.type === 'peace-beams' ? 'บันทึกพลังแสง' : level.type === 'spirit-lanterns' ? 'บันทึกแสงรวม' : level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
-  const icons = level.type === 'peace-beams' ? ['💧','✨'] : level.type === 'spirit-lanterns' ? ['🏮','✨'] : level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
+  const groupLabel = level.type === 'victory-coins' ? 'เหรียญแห่งชัยชนะ' : level.type === 'peace-beams' ? 'แสงแห่งความสงบสุข' : level.type === 'spirit-lanterns' ? 'กลุ่มโคม' : level.type === 'question-cards' ? 'บัตรคำถาม' : echo ? 'จุดสะท้อน' : birds ? 'ฝูงนก' : hearts ? 'หัวใจแห่งความรัก' : trees ? 'ป่าต้นไม้ลับ' : fruit ? 'ตะกร้าผลไม้' : 'แปลงดอกไม้';
+  const objectLabel = level.type === 'victory-coins' ? 'เหรียญ' : level.type === 'peace-beams' ? 'ลำแสง' : level.type === 'spirit-lanterns' ? 'โคมดวง' : level.type === 'question-cards' ? 'ใบ' : echo ? 'จุด' : birds ? 'นกตัว' : hearts ? 'ดวง' : trees ? 'ต้น' : fruit ? 'ผล' : 'ดอก';
+  const unit = level.type === 'victory-coins' ? 'หน่วย' : level.type === 'peace-beams' ? 'หน่วย' : level.type === 'spirit-lanterns' ? 'หน่วย' : level.type === 'question-cards' ? 'ส่วน' : echo || hearts ? 'หน่วย' : birds ? 'เพลง' : trees ? 'เรื่อง' : fruit ? 'เมล็ด' : 'กลีบ';
+  const finishLabel = level.type === 'victory-coins' ? 'บันทึกมูลค่ารวม' : level.type === 'peace-beams' ? 'บันทึกพลังแสง' : level.type === 'spirit-lanterns' ? 'บันทึกแสงรวม' : level.type === 'question-cards' ? 'บันทึกยอดรวม' : echo ? 'บันทึกพลังเสียง' : birds ? 'บันทึกเพลงทั้งหมด' : hearts ? 'รวมแสงหัวใจ' : trees ? 'บันทึกความลับ' : fruit ? 'เก็บเมล็ดไปปลูก' : 'เก็บแสงจากดอกไม้';
+  const icons = level.type === 'victory-coins' ? ['🪙','✨'] : level.type === 'peace-beams' ? ['💧','✨'] : level.type === 'spirit-lanterns' ? ['🏮','✨'] : level.type === 'question-cards' ? ['🃏','🧩'] : echo ? ['🪨','🎵'] : birds ? ['🐦','🐦🎵'] : hearts ? ['🤍','💗'] : trees ? ['🌳','✨'] : fruit ? ['🍎','🌱'] : ['🌱','🌷'];
   panel.innerHTML = `<p role="status" aria-atomic="true"></p>
     <div role="group" aria-label="${groupLabel}" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem">
       ${Array.from({length:level.groups}, (_, index) => `<button type="button" class="secondary" data-flower="${index}" aria-label="${objectLabel}ที่ ${index + 1}" aria-pressed="false" style="min-height:44px"></button>`).join('')}
@@ -141,6 +142,7 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === victoryStream.id) mountHopeFlowers(document.querySelector('#puzzle'), victoryStream);
   if (id === resolveForest.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === resolveForest.answer) finish(resolveForest, 1);
@@ -261,7 +263,7 @@ map = () => {
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-20"><h2>World 20 · ทางสู่ปราสาท</h2><div class="stage-grid"></div></section>');
   const castleGrid = wrap.querySelector('.world-map-20 .stage-grid');
-  castleGrid.innerHTML = [resolveForest, despairValley].map(level => stageCard(level, recommended)).join('');
+  castleGrid.innerHTML = [resolveForest, despairValley, victoryStream].map(level => stageCard(level, recommended)).join('');
   castleGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -413,5 +415,9 @@ if (save.stars[95] && save.unlocked < resolveForest.id) {
 }
 if (save.stars[96] && save.unlocked < despairValley.id) {
   save.unlocked = despairValley.id;
+  persist();
+}
+if (save.stars[97] && save.unlocked < victoryStream.id) {
+  save.unlocked = victoryStream.id;
   persist();
 }
