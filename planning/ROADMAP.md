@@ -1,5 +1,7 @@
 # แผนพัฒนาแบบ Sprint
 
+- รุ่นก่อนเผยแพร่: เกมมีครบ 100 ด่านและ 100 รางวัล ตรวจคำตอบทุกด่านกับคลังโจทย์ผ่าน `node tools/build-item-registry.mjs --check` แล้ว ผลทดสอบ Chrome ด่าน 61–100 ฉากจบ และการโหลดเซฟจริงอยู่ใน `planning/world13-browser-playtest.json` ส่วน GitHub Pages รอเชื่อม remote ของโครงการและเข้าสู่ระบบ งานถัดไปคือทดสอบเส้นทางผู้เล่นใหม่ตั้งแต่เริ่มเกม
+
 - Sprint 1–3 (2–3 วัน): ทำ World 1 ให้สมบูรณ์ทั้ง UX, บทสนทนา, animation, audio และ playtest
 - Sprint 4–7 (2–3 สัปดาห์): ✅ Core game ขยายเป็น World 1–3 รวม 15 ด่านและฉากจบ โดยใช้คลังโจทย์ 100 ด่านเป็นต้นฉบับ · โปรไฟล์ชาย/หญิงและชื่อกำหนดเอง, save/progress, รางวัล, accessibility, touch target ≥44px และ responsive desktop/mobile/iPad ผ่านการทดสอบ · World 3 เชื่อมจากประตูเห็ดยักษ์ไปสู่นครเห็ด ป่าหมอก หุบเขาดอกไม้ ทะเลสาบเอลฟ์ และป่าต้นไม้นับพัน พร้อมปลายทางสู่นครลอยฟ้า
 - Sprint 8–10 (2–4 วัน): 🔄 ฐานระบบบันทึกพร้อมแล้วด้วย save schema v3, migration/repair, timestamp, deterministic conflict merge และ cloud-save adapter ที่ปิดใช้งานโดยค่าเริ่มต้นพร้อม mock online/offline · เพิ่มมุมผู้ปกครองสำหรับสรุปการเรียนรู้และส่งออก/นำเข้าไฟล์สำรองแล้ว · ขั้นถัดไปกำหนด Firebase project/config และ consent flow แล้วจึงเชื่อม cloud save จริง

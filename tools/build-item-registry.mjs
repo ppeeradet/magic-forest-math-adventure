@@ -12,6 +12,14 @@ const itemBookMatch=appSource.match(/const ITEM_BOOK=(\{[\s\S]*?\});\s*function 
 if(!itemBookMatch)throw new Error('ไม่พบ ITEM_BOOK ใน dist/app.js');
 const itemBook=Function(`"use strict";return (${itemBookMatch[1]})`)();
 const levels=globalThis.MAGIC_FOREST_LEVELS;
+const questionBank=JSON.parse(readFileSync(join(root,'dist','data','question-bank.json'),'utf8'));
+if(levels.length!==questionBank.length)throw new Error('จำนวนด่านเกมไม่ตรงกับคลังโจทย์');
+for(const [index,level] of levels.entries()){
+  const question=questionBank[index];
+  if(level.id!==index+1 || question.id!==level.id || Number(level.answer)!==question.answer){
+    throw new Error(`ลำดับด่านหรือคำตอบไม่ตรงกับคลังโจทย์ที่ด่าน ${index+1}`);
+  }
+}
 
 function category(level){
   if(level.reward.includes('ผลึกหัวใจ'))return 'ผลึกหัวใจ';
