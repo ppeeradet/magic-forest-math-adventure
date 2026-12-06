@@ -368,6 +368,13 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level100-save-reloaded",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -417,6 +424,12 @@
           }
         }
       ],
+      "saveReload": {
+        "unlocked": 100,
+        "stars": 3,
+        "rewardSaved": true,
+        "crystalsAdded": 10
+      },
       "ending": {
         "completed": "5/5",
         "next": "ไปต่อที่นี่ ✦ตอนที่ 66 ทะเลสาบแห่งความเงียบย้ายพลัง 1 หน่วยให้รวมได้ง่ายขึ้น"
@@ -788,6 +801,13 @@
           "scrollWidth": 820,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level100-save-reloaded",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -837,6 +857,12 @@
           }
         }
       ],
+      "saveReload": {
+        "unlocked": 100,
+        "stars": 3,
+        "rewardSaved": true,
+        "crystalsAdded": 10
+      },
       "ending": {
         "completed": "5/5",
         "next": "ไปต่อที่นี่ ✦ตอนที่ 66 ทะเลสาบแห่งความเงียบย้ายพลัง 1 หน่วยให้รวมได้ง่ายขึ้น"
@@ -927,7 +953,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-64-puzzle",
@@ -1208,6 +1234,13 @@
           "scrollWidth": 1366,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "level100-save-reloaded",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
         }
       ],
       "levels": [
@@ -1257,6 +1290,12 @@
           }
         }
       ],
+      "saveReload": {
+        "unlocked": 100,
+        "stars": 3,
+        "rewardSaved": true,
+        "crystalsAdded": 10
+      },
       "ending": {
         "completed": "5/5",
         "next": "ไปต่อที่นี่ ✦ตอนที่ 66 ทะเลสาบแห่งความเงียบย้ายพลัง 1 หน่วยให้รวมได้ง่ายขึ้น"

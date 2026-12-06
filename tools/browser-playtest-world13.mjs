@@ -621,7 +621,15 @@ try{
     await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('กุญแจแสงปราสาท')"))throw new Error('ด่าน 99 รางวัลไม่ผ่าน');
-    await click('#next');
+    const beforeFinale=await evaluate(`(()=>{
+      const previous={...save,unlocked:99};
+      localStorage.setItem(KEY,JSON.stringify(previous));
+      return {crystals:previous.crystals,items:previous.items.length};
+    })()`);
+    await cdp('Page.navigate',{url:`${baseUrl}/?saveqa=${Date.now()}`});
+    await waitFor('html[data-world-maps-ready]',8000);
+    await waitFor('#mapBtn',8000);
+    await click('#mapBtn');
     await click('.world-map-20 [data-level="100"]:not(:disabled)');
     await click('#skip');
     for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
@@ -643,11 +651,24 @@ try{
     run.stages.push(await metrics('level100-ending',name));
     await click('#skip');
     await waitFor('.world-map-20');
+    const persisted=await evaluate(`JSON.parse(localStorage.getItem(KEY))`);
+    if(persisted.stars[100]!==3 || persisted.items.length!==beforeFinale.items+1 ||
+      !persisted.items.some(item=>item.includes('ตราผู้พิทักษ์ป่าเวทมนตร์')) ||
+      persisted.crystals!==beforeFinale.crystals+10 || persisted.unlocked!==100){
+      throw new Error(`${name} บันทึกเซฟด่าน 100 ไม่ครบ`);
+    }
+    await cdp('Page.reload');
+    await waitFor('html[data-world-maps-ready]',8000);
+    await waitFor('#mapBtn',8000);
+    await click('#mapBtn');
+    await waitFor('.world-map-20 [data-level="100"].done');
+    run.stages.push(await metrics('level100-save-reloaded',name));
+    run.saveReload={unlocked:persisted.unlocked,stars:persisted.stars[100],rewardSaved:true,crystalsAdded:10};
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–100 และฉากจบ บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–100 ฉากจบ และโหลดเซฟจริง บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

@@ -453,3 +453,4 @@ if (save.stars[99] && save.unlocked < castleFinale.id) {
   save.unlocked = castleFinale.id;
   persist();
 }
+document.documentElement.dataset.worldMapsReady = 'true';
