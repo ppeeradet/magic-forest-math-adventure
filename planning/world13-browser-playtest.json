@@ -45,7 +45,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-62-puzzle",
@@ -59,14 +59,14 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-explore",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-puzzle",
@@ -122,7 +122,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level67-cave-puzzle",
@@ -343,6 +343,13 @@
         },
         {
           "stage": "level98-victory-coins",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level99-castle-gate",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -465,7 +472,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-63-puzzle",
@@ -507,7 +514,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-65-puzzle",
@@ -742,6 +749,13 @@
         },
         {
           "stage": "level98-victory-coins",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level99-castle-gate",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -1141,6 +1155,13 @@
         },
         {
           "stage": "level98-victory-coins",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "level99-castle-gate",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

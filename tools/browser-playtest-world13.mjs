@@ -605,11 +605,27 @@ try{
     await click('[data-finish-flowers]');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('เหรียญแสงชัยชนะ')"))throw new Error('ด่าน 98 รางวัลไม่ผ่าน');
+    await click('#next');
+    await click('.world-map-20 [data-level="99"]:not(:disabled)');
+    await click('#skip');
+    for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
+    await click('#solve');
+    run.stages.push(await metrics('level99-castle-gate',name));
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('100 × 3 = 300')"))throw new Error('ด่าน 99 พลังกลุ่มแรกผิด');
+    await click('#puzzle .secondary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('150 กรง = 100 กรง + 50 กรง')"))throw new Error('ด่าน 99 เริ่มใหม่ไม่ผ่าน');
+    await click('#puzzle .primary');
+    await click('#puzzle .primary');
+    if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('300 + 150 = 450')"))throw new Error('ด่าน 99 ยอดผิด');
+    await click('#puzzle .primary');
+    await waitFor('.reward');
+    if(!await evaluate("document.querySelector('.reward').textContent.includes('กุญแจแสงปราสาท')"))throw new Error('ด่าน 99 รางวัลไม่ผ่าน');
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–98 บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 61–99 บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();

@@ -33,6 +33,7 @@ const loveLake = LEVELS.find(level => level.id === 95);
 const resolveForest = LEVELS.find(level => level.id === 96);
 const despairValley = LEVELS.find(level => level.id === 97);
 const victoryStream = LEVELS.find(level => level.id === 98);
+const castleGate = LEVELS.find(level => level.id === 99);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -142,6 +143,15 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === castleGate.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total === castleGate.answer) finish(castleGate, 1);
+    }, {
+      actions:['คิดพลัง 100 กรง', 'เพิ่มพลังอีก 50 กรง', 'เปิดประตูปราสาท'],
+      status:['150 กรง = 100 กรง + 50 กรง · กรงละ 3 หน่วย', '100 × 3 = 300 หน่วย · เหลืออีก 50 กรง', '50 × 3 = 150 หน่วย · รวม 300 + 150 = 450 หน่วย'],
+      total:100 * 3 + 50 * 3,
+    });
+  }
   if (id === victoryStream.id) mountHopeFlowers(document.querySelector('#puzzle'), victoryStream);
   if (id === resolveForest.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
@@ -263,7 +273,7 @@ map = () => {
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-20"><h2>World 20 · ทางสู่ปราสาท</h2><div class="stage-grid"></div></section>');
   const castleGrid = wrap.querySelector('.world-map-20 .stage-grid');
-  castleGrid.innerHTML = [resolveForest, despairValley, victoryStream].map(level => stageCard(level, recommended)).join('');
+  castleGrid.innerHTML = [resolveForest, despairValley, victoryStream, castleGate].map(level => stageCard(level, recommended)).join('');
   castleGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -419,5 +429,9 @@ if (save.stars[96] && save.unlocked < despairValley.id) {
 }
 if (save.stars[97] && save.unlocked < victoryStream.id) {
   save.unlocked = victoryStream.id;
+  persist();
+}
+if (save.stars[98] && save.unlocked < castleGate.id) {
+  save.unlocked = castleGate.id;
   persist();
 }

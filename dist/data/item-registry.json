@@ -1765,6 +1765,24 @@
       "description": "เหรียญที่ระลึกจากการรวมมูลค่าเหรียญเก้าเหรียญ เหรียญละเจ็ดหน่วย ได้ 63 หน่วย",
       "imagePath": "assets/items/golden-star.png",
       "source": "dist/data/world20.js"
+    },
+    {
+      "id": "item-099",
+      "nameTh": "กุญแจแสงปราสาท",
+      "nameEn": null,
+      "emoji": "🗝️",
+      "category": "แสงและการนำทาง",
+      "rarity": "rare",
+      "obtainedAt": {
+        "level": 99,
+        "world": 20,
+        "title": "ประตูสู่ปราสาท: ด่านสุดท้าย"
+      },
+      "condition": "ผ่านตอนที่ 99 · ประตูสู่ปราสาท: ด่านสุดท้าย",
+      "effect": "เพิ่มของสะสมใหม่และผลึกเวทมนตร์ +10 เมื่อผ่านครั้งแรก",
+      "description": "กุญแจที่ระลึกจากการคำนวณพลังเวท 450 หน่วยเพื่อเปิดประตูปราสาท",
+      "imagePath": "assets/items/golden-star.png",
+      "source": "dist/data/world20.js"
     }
   ]
 }
