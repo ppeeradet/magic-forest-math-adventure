@@ -34,6 +34,7 @@ const resolveForest = LEVELS.find(level => level.id === 96);
 const despairValley = LEVELS.find(level => level.id === 97);
 const victoryStream = LEVELS.find(level => level.id === 98);
 const castleGate = LEVELS.find(level => level.id === 99);
+const castleFinale = LEVELS.find(level => level.id === 100);
 
 function mountLaughingMeadow(panel, level) {
   let step = 0;
@@ -143,6 +144,19 @@ function mountSubtraction(panel, level) {
 const previousPlay = play;
 play = id => {
   previousPlay(id);
+  if (id === castleFinale.id) {
+    mountLakeEnergy(document.querySelector('#puzzle'), total => {
+      if (total !== castleFinale.answer) return;
+      finish(castleFinale, 1);
+      const next = document.querySelector('#next');
+      next.textContent = 'ดูฉากจบ';
+      next.onclick = () => story(window.WORLD_TWENTY_ENDING, map);
+    }, {
+      actions:['คำนวณพลังที่ใช้', 'หักจากพลังเดิม', 'ปลดม่านเวท'],
+      status:['มีพลังเดิม 600 หน่วย · สัตว์ 125 ตัว ตัวละ 4 ชั้น', '125 × 4 × 1 = 500 หน่วยที่ใช้ไป', '600 − 500 = 100 หน่วยที่เหลือ'],
+      total:600 - 125 * 4,
+    });
+  }
   if (id === castleGate.id) {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total === castleGate.answer) finish(castleGate, 1);
@@ -273,7 +287,7 @@ map = () => {
   const excitedGrid = wrap.querySelector('.world-map-19 .stage-grid');
   wrap.insertAdjacentHTML('beforeend', '<section class="world-map world-map-20"><h2>World 20 · ทางสู่ปราสาท</h2><div class="stage-grid"></div></section>');
   const castleGrid = wrap.querySelector('.world-map-20 .stage-grid');
-  castleGrid.innerHTML = [resolveForest, despairValley, victoryStream, castleGate].map(level => stageCard(level, recommended)).join('');
+  castleGrid.innerHTML = [resolveForest, despairValley, victoryStream, castleGate, castleFinale].map(level => stageCard(level, recommended)).join('');
   castleGrid.querySelectorAll('button').forEach(button => {
     button.onclick = () => beginLevel(Number(button.dataset.level));
   });
@@ -433,5 +447,9 @@ if (save.stars[97] && save.unlocked < victoryStream.id) {
 }
 if (save.stars[98] && save.unlocked < castleGate.id) {
   save.unlocked = castleGate.id;
+  persist();
+}
+if (save.stars[99] && save.unlocked < castleFinale.id) {
+  save.unlocked = castleFinale.id;
   persist();
 }

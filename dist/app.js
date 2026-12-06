@@ -106,7 +106,8 @@ const ITEM_BOOK={
  'ตราแห่งความมุ่งมั่น':{art:'golden-star.png',note:'ตราที่ระลึกจากการย้ายพลัง 3 หน่วยแล้วรวมได้ 921 หน่วย'},
  'ผลึกแสงหุบเขา':{art:'echo-crystal.png',note:'ผลึกที่ระลึกจากการลบ 458 จาก 800 ทีละหลักจนเหลือพลัง 342 หน่วย'},
  'เหรียญแสงชัยชนะ':{art:'golden-star.png',note:'เหรียญที่ระลึกจากการรวมมูลค่าเหรียญเก้าเหรียญ เหรียญละเจ็ดหน่วย ได้ 63 หน่วย'},
- 'กุญแจแสงปราสาท':{art:'golden-star.png',note:'กุญแจที่ระลึกจากการคำนวณพลังเวท 450 หน่วยเพื่อเปิดประตูปราสาท'}
+ 'กุญแจแสงปราสาท':{art:'golden-star.png',note:'กุญแจที่ระลึกจากการคำนวณพลังเวท 450 หน่วยเพื่อเปิดประตูปราสาท'},
+ 'ตราผู้พิทักษ์ป่าเวทมนตร์':{art:'golden-star.png',note:'ตราที่ระลึกจากการหักพลังที่ใช้ไป 500 หน่วยจนเหลือ 100 และช่วยสัตว์วิเศษกลับป่า'}
 };
 function itemInfo(savedItem){const name=savedItem.replace(/^\S+\s+/,'');return {name,...(ITEM_BOOK[name]||{art:'golden-star.png',note:'ของวิเศษจากการผจญภัย'})}}
 function itemArt(savedItem,extra=''){const item=itemInfo(savedItem);return `<img class="item-art ${extra}" src="assets/items/${item.art}" alt="${item.name}">`}
