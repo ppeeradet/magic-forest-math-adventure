@@ -119,6 +119,39 @@ try{
     await waitFor('[data-level="2"]:not(:disabled)');
     if(!await evaluate("(()=>{const saved=JSON.parse(localStorage.getItem(KEY));return saved.stars[1]===2 && saved.unlocked===2 && saved.items.some(item=>item.includes('เมล็ดแสง'))})()"))throw new Error('คะแนน รางวัล หรือการปลดล็อกไม่อยู่ในเซฟ');
     onboarding.push(await metrics('new-player-second-level-unlocked',name));
+    await click('#homeBtn');
+    await click('#parentBtn');
+    const exported=await evaluate(`(async()=>{
+      let blob;
+      const original=URL.createObjectURL;
+      URL.createObjectURL=value=>{blob=value;return original.call(URL,value)};
+      try{document.querySelector('[data-export-save]').click()}
+      finally{URL.createObjectURL=original}
+      return blob?.text();
+    })()`);
+    const backup=JSON.parse(exported);
+    if(backup.stars[1]!==2 || backup.unlocked!==2 ||
+      !backup.items.some(item=>item.includes('เมล็ดแสง')))throw new Error('ไฟล์ส่งออกไม่ครบ');
+    await evaluate("localStorage.removeItem(KEY)");
+    await cdp('Page.reload');
+    await waitFor('html[data-world-maps-ready]',8000);
+    await evaluate("document.querySelector('#playerNameInput').value='แบมแบม'");
+    await click('#savePlayer');
+    await click('#parentBtn');
+    const attachBackup=content=>evaluate(`(()=>{
+      const input=document.querySelector('[data-save-file]');
+      const transfer=new DataTransfer();
+      transfer.items.add(new File([${JSON.stringify(content)}],'backup.json',{type:'application/json'}));
+      input.files=transfer.files;
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+    })()`);
+    await attachBackup('{');
+    await waitFor('[data-backup-status]');
+    if(!await evaluate("document.querySelector('[data-backup-status]').textContent.includes('อ่านไฟล์ไม่ได้')"))throw new Error('ไฟล์เสียไม่ได้ถูกปฏิเสธ');
+    await attachBackup(exported);
+    await waitFor('[data-confirm-import]');
+    await click('[data-confirm-import]');
+    if(!await evaluate("(()=>{const restored=JSON.parse(localStorage.getItem(KEY));return restored.stars[1]===2 && restored.unlocked===2 && restored.items.some(item=>item.includes('เมล็ดแสง'))})()"))throw new Error('กู้คืนความคืบหน้าไม่ครบ');
     await cdp('Page.navigate',{url:`${baseUrl}/?playtest=world13&browserqa=${Date.now()}`});
     await waitFor('#mapBtn',8000);
     const run={viewport:`${name} ${width}x${height}`,stages:onboarding,levels:[]};
