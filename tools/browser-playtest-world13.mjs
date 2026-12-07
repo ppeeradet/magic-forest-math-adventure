@@ -76,9 +76,28 @@ try{
   const viewports=[['mobile',390,844],['ipad',820,1180],['desktop',1366,768]],report=[];
   for(const [name,width,height] of viewports){
     await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:name==='mobile'});
+    await cdp('Page.navigate',{url:`${baseUrl}/?newplayerqa=${Date.now()}`});
+    await waitFor('html[data-world-maps-ready]',8000);
+    await evaluate("localStorage.removeItem(KEY)");
+    await cdp('Page.reload');
+    await waitFor('html[data-world-maps-ready]',8000);
+    const onboarding=[await metrics('new-player-profile',name)];
+    await click('#savePlayer');
+    if(!await evaluate("Boolean(document.querySelector('#nameError').textContent.trim())"))throw new Error('ชื่อว่างต้องแสดงคำแนะนำ');
+    await evaluate("document.querySelector('#playerNameInput').value='แบมแบม'");
+    await click('#savePlayer');
+    await click('#mapBtn');
+    await waitFor('[data-level="1"]:not(:disabled)');
+    if(!await evaluate("document.querySelector('[data-level=\"2\"]').disabled"))throw new Error('เซฟใหม่ต้องล็อกด่าน 2');
+    onboarding.push(await metrics('new-player-map',name));
+    await click('[data-level="1"]');
+    await click('#skip');
+    await waitFor('[data-spot="0"]');
+    if(!await evaluate("JSON.parse(localStorage.getItem(KEY)).player.name==='แบมแบม'"))throw new Error('เซฟใหม่ต้องเก็บชื่อผู้เล่น');
+    onboarding.push(await metrics('new-player-first-exploration',name));
     await cdp('Page.navigate',{url:`${baseUrl}/?playtest=world13&browserqa=${Date.now()}`});
     await waitFor('#mapBtn',8000);
-    const run={viewport:`${name} ${width}x${height}`,stages:[],levels:[]};
+    const run={viewport:`${name} ${width}x${height}`,stages:onboarding,levels:[]};
     run.stages.push(await metrics('home',name));
     await click('#mapBtn');await waitFor('.world-map-13');
     run.stages.push(await metrics('map',name));
@@ -667,11 +686,11 @@ try{
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
-  writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:'2026-11-24',browser:'Chrome headless CDP',report},null,2)}\n`);
+  writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:new Date().toISOString().slice(0,10),browser:'Chrome headless CDP',report},null,2)}\n`);
   console.log('✓ Browser playtest ผ่านด่าน 61–100 ฉากจบ และโหลดเซฟจริง บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   try{socket?.close()}catch{}
   browser.kill();server.kill();
   await sleep(200);
-  rmSync(profile,{recursive:true,force:true});
+  rmSync(profile,{recursive:true,force:true,maxRetries:12,retryDelay:200});
 }
