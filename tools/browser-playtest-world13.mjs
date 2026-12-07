@@ -152,6 +152,18 @@ try{
     await waitFor('[data-confirm-import]');
     await click('[data-confirm-import]');
     if(!await evaluate("(()=>{const restored=JSON.parse(localStorage.getItem(KEY));return restored.stars[1]===2 && restored.unlocked===2 && restored.items.some(item=>item.includes('เมล็ดแสง'))})()"))throw new Error('กู้คืนความคืบหน้าไม่ครบ');
+    await waitFor('body:not(:has(.parent-modal)) #parentBtn');
+    await click('#parentBtn');
+    const current=await evaluate("JSON.parse(localStorage.getItem(KEY))");
+    await attachBackup(JSON.stringify({...current,updatedAt:'2020-01-01T00:00:00Z',unlocked:1,stars:{1:1},items:[],crystals:0}));
+    await waitFor('[data-confirm-import]');
+    onboarding.push(await metrics('older-save-import-preview',name));
+    await click('[data-confirm-import]');
+    const merged=await evaluate("JSON.parse(localStorage.getItem(KEY))");
+    for(const key of ['unlocked','stars','items','crystals','player']){
+      if(JSON.stringify(merged[key])!==JSON.stringify(current[key]))throw new Error(`${name} เซฟเก่าเปลี่ยนข้อมูลปัจจุบัน: ${key}`);
+    }
+    onboarding.push({stage:'older-save-progress-preserved',passed:true});
     await cdp('Page.navigate',{url:`${baseUrl}/?playtest=world13&browserqa=${Date.now()}`});
     await waitFor('#mapBtn',8000);
     const run={viewport:`${name} ${width}x${height}`,stages:onboarding,levels:[]};
