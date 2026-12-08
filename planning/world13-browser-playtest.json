@@ -66,6 +66,27 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-second-level-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-reward",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-reward-reloaded",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -84,7 +105,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-61-puzzle",
@@ -161,7 +182,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-65-explore",
@@ -559,6 +580,27 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-second-level-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-reward",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-reward-reloaded",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -577,7 +619,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "level-61-puzzle",
@@ -1046,6 +1088,27 @@
         },
         {
           "stage": "offline-second-level-exploration",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-reward",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-second-level-reward-reloaded",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
