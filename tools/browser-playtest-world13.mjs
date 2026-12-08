@@ -46,7 +46,7 @@ try{
     if(message.method==='Log.entryAdded'&&['error','warning'].includes(message.params.entry.level))browserErrors.push(`${message.params.entry.level}: ${message.params.entry.text}`);
   });
   const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++messageId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}))});
-  await Promise.all([cdp('Page.enable'),cdp('Runtime.enable'),cdp('Log.enable')]);
+  await Promise.all([cdp('Page.enable'),cdp('Runtime.enable'),cdp('Log.enable'),cdp('Network.enable')]);
 
   async function evaluate(expression){
     const result=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
@@ -164,6 +164,27 @@ try{
       if(JSON.stringify(merged[key])!==JSON.stringify(current[key]))throw new Error(`${name} เซฟเก่าเปลี่ยนข้อมูลปัจจุบัน: ${key}`);
     }
     onboarding.push({stage:'older-save-progress-preserved',passed:true});
+    await retry(async()=>{
+      if(!await evaluate('Boolean(navigator.serviceWorker.controller)'))throw new Error('service worker ยังไม่พร้อม');
+    },`${name} offline cache`);
+    const setOffline=offline=>cdp('Network.emulateNetworkConditions',{
+      offline,latency:0,downloadThroughput:-1,uploadThroughput:-1
+    });
+    try{
+      await setOffline(true);
+      await cdp('Page.navigate',{url:`${baseUrl}/?offlineqa=${Date.now()}`});
+      await waitFor('html[data-world-maps-ready]',8000);
+      if(await evaluate('navigator.onLine'))throw new Error(`${name} ยังอยู่ในโหมดออนไลน์`);
+      await click('#mapBtn');
+      await waitFor('[data-level="2"]:not(:disabled)');
+      onboarding.push(await metrics('offline-map-with-saved-progress',name));
+      await click('[data-level="2"]');
+      await click('#skip');
+      await waitFor('[data-spot="0"]');
+      onboarding.push(await metrics('offline-second-level-exploration',name));
+    }finally{
+      await setOffline(false);
+    }
     await cdp('Page.navigate',{url:`${baseUrl}/?playtest=world13&browserqa=${Date.now()}`});
     await waitFor('#mapBtn',8000);
     const run={viewport:`${name} ${width}x${height}`,stages:onboarding,levels:[]};
