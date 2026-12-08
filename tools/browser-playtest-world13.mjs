@@ -193,11 +193,24 @@ try{
       await click('[data-spot="1"]');
       await click('#solve');
       onboarding.push(await metrics('offline-second-level-puzzle',name));
-      for(const digit of String(876-324))await click(`.digit-keys [data-v="${digit}"]`);
-      await click('#submitDigits');
-      await waitFor('.reward');
+      const solveBridge=async()=>{
+        for(const digit of String(876-324))await click(`.digit-keys [data-v="${digit}"]`);
+        await click('#submitDigits');
+        await waitFor('.reward');
+      };
+      await solveBridge();
       if(!await evaluate("document.querySelector('.reward').textContent.includes('เศษผลึกฟ้า')"))throw new Error(`${name} ไม่พบรางวัลด่าน 2`);
       onboarding.push(await metrics('offline-second-level-reward',name));
+      const crystals=await evaluate('JSON.parse(localStorage.getItem(KEY)).crystals');
+      await click('#retry');
+      await click('[data-spot="0"]');
+      await click('[data-spot="1"]');
+      await click('#solve');
+      for(const digit of '542')await click(`.digit-keys [data-v="${digit}"]`);
+      await click('#submitDigits');
+      await solveBridge();
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ไม่ได้รับผลึกซ้ำ')"))throw new Error(`${name} ไม่พบข้อความแจ้งรางวัลซ้ำ`);
+      onboarding.push(await metrics('offline-second-level-replay-reward',name));
       await cdp('Page.navigate',{url:`${baseUrl}/?offlinerewardqa=${Date.now()}`});
       await waitFor('html[data-world-maps-ready]',8000);
       await click('#mapBtn');
@@ -205,7 +218,7 @@ try{
       await waitFor('[data-level="3"]:not(:disabled)');
       if(!await evaluate(`(()=>{
         const saved=JSON.parse(localStorage.getItem(KEY));
-        return !navigator.onLine && saved.unlocked===3 && saved.stars[2]===3 &&
+        return !navigator.onLine && saved.unlocked===3 && saved.stars[2]===3 && saved.crystals===${crystals} &&
           saved.items.filter(item=>item.includes('เศษผลึกฟ้า')).length===1;
       })()`))throw new Error(`${name} โหลดเซฟด่าน 2 ขณะออฟไลน์ไม่ครบ`);
       onboarding.push(await metrics('offline-second-level-reward-reloaded',name));
