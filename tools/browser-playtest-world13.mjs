@@ -222,6 +222,23 @@ try{
           saved.items.filter(item=>item.includes('เศษผลึกฟ้า')).length===1;
       })()`))throw new Error(`${name} โหลดเซฟด่าน 2 ขณะออฟไลน์ไม่ครบ`);
       onboarding.push(await metrics('offline-second-level-reward-reloaded',name));
+      await click('[data-inventory]');
+      const crystalImage='.collection-modal img[alt="เศษผลึกฟ้า"]';
+      await waitFor(crystalImage);
+      await retry(async()=>{
+        if(!await evaluate(`(()=>{
+          const image=document.querySelector(${JSON.stringify(crystalImage)});
+          const card=image.closest('.collection-card');
+          return !navigator.onLine && image.complete && image.naturalWidth>0 &&
+            image.getAttribute('src')==='assets/items/echo-crystal.png' &&
+            card.querySelector('strong').textContent==='เศษผลึกฟ้า' &&
+            card.querySelector('p').textContent.includes('เศษหัวใจของป่า');
+        })()`))throw new Error('รูปหรือรายละเอียดเศษผลึกฟ้าไม่ครบ');
+      },`${name} offline inventory`);
+      onboarding.push(await metrics('offline-inventory-crystal',name));
+      const shot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      writeFileSync(join(screenshotDir,`offline-inventory-${name}.png`),Buffer.from(shot.data,'base64'));
+      await click('.collection-close');
     }finally{
       await setOffline(false);
     }
