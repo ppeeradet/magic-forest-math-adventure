@@ -47,6 +47,8 @@ try{
   });
   const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++messageId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}))});
   await Promise.all([cdp('Page.enable'),cdp('Runtime.enable'),cdp('Log.enable'),cdp('Network.enable')]);
+  // The export check reads the generated Blob directly.
+  await cdp('Page.setDownloadBehavior',{behavior:'deny'});
 
   async function evaluate(expression){
     const result=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
@@ -524,6 +526,27 @@ try{
           saved.crystals===${crystals+80} && saved.items.filter(item=>item.includes('เม็ดทรายแห่งโอเอซิส')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อก World 3 ไม่ครบ');
       onboarding.push(await metrics('player-world-three-unlocked',name));
+      await click('[data-level="11"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-eleventh-level-puzzle',name));
+      for(let ring=0;ring<6;ring++){
+        await click(`[data-mushroom-ring="${ring}"]`);
+        const equation=`${ring+1} × 7 = ${(ring+1)*7} ดวง`;
+        if(await evaluate("document.querySelector('#mushroomEquation').textContent")!==equation)throw new Error('สมการจำนวนโคมเห็ดไม่ถูกต้อง');
+      }
+      await click('#wakeMushroomCity');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('โคมเห็ดรุ่งอรุณ')"))throw new Error('ไม่พบรางวัลโคมเห็ดรุ่งอรุณ');
+      await click('#next');
+      await waitFor('[data-level="12"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===12 && saved.stars[11]===3 &&
+          saved.crystals===${crystals+90} && saved.items.filter(item=>item.includes('โคมเห็ดรุ่งอรุณ')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 12 ไม่ครบ');
+      onboarding.push(await metrics('player-twelfth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
