@@ -417,6 +417,23 @@ try{
           saved.crystals===${crystals+30} && saved.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 1')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อก World 2 ไม่ครบ');
       onboarding.push(await metrics('player-world-two-unlocked',name));
+      await click('[data-level="6"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-sixth-level-puzzle',name));
+      await click(`#puzzle [data-v="${569+374}"]`);
+      await click('#castChoice');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ศิลาจันทร์คู่')"))throw new Error('ไม่พบรางวัลศิลาจันทร์คู่');
+      await click('#next');
+      await waitFor('[data-level="7"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===7 && saved.stars[6]===3 &&
+          saved.crystals===${crystals+40} && saved.items.filter(item=>item.includes('ศิลาจันทร์คู่')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 7 ไม่ครบ');
+      onboarding.push(await metrics('player-seventh-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
