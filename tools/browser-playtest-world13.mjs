@@ -457,6 +457,26 @@ try{
           saved.crystals===${crystals+50} && saved.items.filter(item=>item.includes('แกนคริสตัลสมบูรณ์')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 8 ไม่ครบ');
       onboarding.push(await metrics('player-eighth-level-unlocked',name));
+      await click('[data-level="8"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-eighth-level-puzzle',name));
+      for(let fish=0;fish<8;fish++){
+        await click(`[data-fish="${fish}"]`);
+        if(await evaluate("Number(document.querySelector('#scaleCount').textContent)")!==(fish+1)*7)throw new Error('จำนวนเกล็ดปลาไม่ถูกต้อง');
+      }
+      await click('#releaseRainbow');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เกล็ดรุ้งแปดสี')"))throw new Error('ไม่พบรางวัลเกล็ดรุ้งแปดสี');
+      await click('#next');
+      await waitFor('[data-level="9"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===9 && saved.stars[8]===3 &&
+          saved.crystals===${crystals+60} && saved.items.filter(item=>item.includes('เกล็ดรุ้งแปดสี')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 9 ไม่ครบ');
+      onboarding.push(await metrics('player-ninth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }

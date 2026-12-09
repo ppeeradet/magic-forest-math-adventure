@@ -232,6 +232,20 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "player-eighth-level-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-ninth-level-unlocked",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -285,7 +299,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-63-explore",
@@ -334,7 +348,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-65-puzzle",
@@ -885,6 +899,20 @@
         },
         {
           "stage": "player-eighth-level-unlocked",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-eighth-level-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-ninth-level-unlocked",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
@@ -1530,6 +1558,20 @@
         },
         {
           "stage": "player-eighth-level-unlocked",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-eighth-level-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-ninth-level-unlocked",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
