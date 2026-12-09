@@ -252,6 +252,27 @@ try{
         if(!await evaluate(`document.activeElement===document.querySelector(${JSON.stringify(selector)})`))throw new Error(`${name} โฟกัสออกจากลำดับในกระเป๋า`);
       }
       onboarding.push({stage:'offline-inventory-tab-focus-contained',passed:true});
+      const pressKey=async(key,windowsVirtualKeyCode)=>{
+        for(const type of ['keyDown','keyUp']){
+          await cdp('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode});
+        }
+      };
+      await pressKey('Tab',9);
+      const panelScroll=()=>evaluate("document.querySelector('.collection-panel').scrollTop");
+      const beforeArrow=await panelScroll();
+      await pressKey('ArrowDown',40);
+      await retry(async()=>{
+        if(await panelScroll()<=beforeArrow)throw new Error('ปุ่มลูกศรไม่เลื่อนรายการ');
+      },`${name} offline inventory ArrowDown`);
+      await pressKey('End',35);
+      await retry(async()=>{
+        if(!await evaluate(`(()=>{
+          const panel=document.activeElement;
+          return panel.matches('.collection-panel') &&
+            panel.scrollHeight-panel.clientHeight-panel.scrollTop<=1;
+        })()`))throw new Error('ปุ่ม End ไม่เลื่อนถึงท้ายรายการ');
+      },`${name} offline inventory End`);
+      onboarding.push(await metrics('offline-inventory-keyboard-scroll',name));
       await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
