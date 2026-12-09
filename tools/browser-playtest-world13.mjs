@@ -248,7 +248,8 @@ try{
       await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
-      onboarding.push({stage:'offline-inventory-escape',passed:true});
+      if(!await evaluate("document.activeElement===document.querySelector('[data-inventory]')"))throw new Error('โฟกัสไม่กลับไปที่ปุ่มเปิดกระเป๋า');
+      onboarding.push({stage:'offline-inventory-escape-focus-restored',passed:true});
     }finally{
       await setOffline(false);
     }
