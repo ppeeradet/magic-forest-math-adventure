@@ -368,6 +368,30 @@ try{
           saved.items.filter(item=>item.includes('ใบปัญญา')).length===1;
       })()`))throw new Error('ดาว รางวัล หรือการปลดล็อกด่าน 4 ไม่ครบ');
       onboarding.push(await metrics('player-fourth-level-unlocked',name));
+      await click('[data-level="4"]');
+      await click('#skip');
+      await click('[data-spot="0"]');
+      await click('[data-spot="1"]');
+      await click('#solve');
+      onboarding.push(await metrics('player-fourth-level-puzzle',name));
+      let dew=732;
+      for(const part of [200,80,9]){
+        await click(`[data-subtract="${part}"]`);
+        dew-=part;
+        if(await evaluate("Number(document.querySelector('#echoTotal').textContent)")!==dew)throw new Error('ยอดน้ำค้างระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#revealEcho');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('หยดน้ำค้างแท้')"))throw new Error('ไม่พบรางวัลหยดน้ำค้างแท้');
+      onboarding.push(await metrics('player-fourth-level-reward',name));
+      await click('#next');
+      await waitFor('[data-level="5"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===5 && saved.stars[4]===3 &&
+          saved.crystals===${crystals+20} && saved.items.filter(item=>item.includes('หยดน้ำค้างแท้')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 5 ไม่ครบ');
+      onboarding.push(await metrics('player-fifth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
