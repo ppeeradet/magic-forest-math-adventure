@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "browser": "Chrome headless CDP",
   "report": [
     {
@@ -45,7 +45,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "older-save-progress-preserved",
@@ -101,6 +101,17 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-inventory-scrolled",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-inventory-escape",
+          "passed": true
+        },
+        {
           "stage": "home",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -133,7 +144,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-62-explore",
@@ -629,6 +640,17 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-inventory-scrolled",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-inventory-escape",
+          "passed": true
+        },
+        {
           "stage": "home",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -682,7 +704,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-63-explore",
@@ -1094,7 +1116,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "older-save-import-preview",
@@ -1157,6 +1179,17 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-inventory-scrolled",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "offline-inventory-escape",
+          "passed": true
+        },
+        {
           "stage": "home",
           "innerWidth": 1366,
           "scrollWidth": 1366,
@@ -1196,7 +1229,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-62-puzzle",
@@ -1259,7 +1292,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-65-puzzle",

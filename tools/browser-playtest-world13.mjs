@@ -238,7 +238,17 @@ try{
       onboarding.push(await metrics('offline-inventory-crystal',name));
       const shot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
       writeFileSync(join(screenshotDir,`offline-inventory-${name}.png`),Buffer.from(shot.data,'base64'));
-      await click('.collection-close');
+      await evaluate("document.querySelector('.collection-panel').scrollTop=100000");
+      if(!await evaluate(`(()=>{
+        const panel=document.querySelector('.collection-panel');
+        const lastCard=panel.querySelector('.collection-world:last-child .collection-card:last-child');
+        return panel.scrollTop>0 && lastCard.getBoundingClientRect().bottom<=panel.getBoundingClientRect().bottom;
+      })()`))throw new Error(`${name} เลื่อนไม่ถึงไอเท็มท้ายกระเป๋า`);
+      onboarding.push(await metrics('offline-inventory-scrolled',name));
+      await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
+      onboarding.push({stage:'offline-inventory-escape',passed:true});
     }finally{
       await setOffline(false);
     }
