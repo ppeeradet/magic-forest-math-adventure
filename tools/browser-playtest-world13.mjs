@@ -345,6 +345,29 @@ try{
           await resize(width,height);
         }
       }
+      await click('[data-level="3"]');
+      await click('#skip');
+      await click('[data-spot="0"]');
+      await click('[data-spot="1"]');
+      await click('#solve');
+      onboarding.push(await metrics('player-third-level-puzzle',name));
+      const answer=457+186;
+      for(const [wheel,digit] of [1,2].map(wheel=>[wheel,Number(String(answer)[wheel])])){
+        for(let step=0;step<digit;step++)await click(`[data-wheel="${wheel}"][data-dir="1"]`);
+      }
+      if(await evaluate("Number(document.querySelector('#total').textContent)")!==answer)throw new Error('วงล้อแสดงผลรวมผิด');
+      await click('#cast');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ใบปัญญา')"))throw new Error('ไม่พบรางวัลใบปัญญา');
+      onboarding.push(await metrics('player-third-level-reward',name));
+      await click('#next');
+      await waitFor('[data-level="4"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return saved.unlocked===4 && saved.stars[3]===3 && saved.crystals===${crystals+10} &&
+          saved.items.filter(item=>item.includes('ใบปัญญา')).length===1;
+      })()`))throw new Error('ดาว รางวัล หรือการปลดล็อกด่าน 4 ไม่ครบ');
+      onboarding.push(await metrics('player-fourth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
