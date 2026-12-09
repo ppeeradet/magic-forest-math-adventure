@@ -477,6 +477,28 @@ try{
           saved.crystals===${crystals+60} && saved.items.filter(item=>item.includes('เกล็ดรุ้งแปดสี')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 9 ไม่ครบ');
       onboarding.push(await metrics('player-ninth-level-unlocked',name));
+      await click('[data-level="9"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-ninth-level-puzzle',name));
+      let leaves=189;
+      for(const [index,bundle] of [200,50,6].entries()){
+        await click(`[data-leaf="${index}"]`);
+        leaves+=bundle;
+        if(await evaluate("Number(document.querySelector('#leafCount').textContent)")!==leaves)throw new Error('ยอดใบไม้ระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#openLeafGate');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราประตูใบไม้')"))throw new Error('ไม่พบรางวัลตราประตูใบไม้');
+      await click('#next');
+      await waitFor('[data-level="10"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===10 && saved.stars[9]===3 &&
+          saved.crystals===${crystals+70} && saved.items.filter(item=>item.includes('ตราประตูใบไม้')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 10 ไม่ครบ');
+      onboarding.push(await metrics('player-tenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
