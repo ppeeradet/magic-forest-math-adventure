@@ -45,7 +45,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "older-save-progress-preserved",
@@ -121,6 +121,13 @@
         {
           "stage": "offline-inventory-escape-focus-restored",
           "passed": true
+        },
+        {
+          "stage": "offline-inventory-touch-scroll",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
         },
         {
           "stage": "offline-inventory-touch-close-and-reopen",
@@ -571,7 +578,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "new-player-first-exploration",
@@ -617,7 +624,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "offline-second-level-puzzle",
@@ -677,6 +684,13 @@
           "passed": true
         },
         {
+          "stage": "offline-inventory-touch-scroll",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "offline-inventory-touch-close-and-reopen",
           "passed": true
         },
@@ -734,7 +748,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-explore",
@@ -776,7 +790,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-65-explore",
@@ -1192,7 +1206,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "offline-second-level-reward-reloaded",

@@ -295,6 +295,29 @@ try{
       if(!await evaluate("document.activeElement===document.querySelector('[data-inventory]')"))throw new Error(`${name} แตะปิดแล้วโฟกัสไม่กลับ`);
       await click('[data-inventory]');
       await waitFor(crystalImage);
+      if(name!=='desktop'){
+        await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+        const swipe=await evaluate(`(()=>{
+          const panel=document.querySelector('.collection-panel');
+          const rect=panel.getBoundingClientRect();
+          return {x:Math.round(rect.left+rect.width/2),y:Math.round(rect.top+rect.height*.75),before:panel.scrollTop};
+        })()`);
+        try{
+          await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:swipe.x,y:swipe.y}]});
+          for(let distance=30;distance<=180;distance+=30){
+            await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:swipe.x,y:swipe.y-distance}]});
+            await sleep(25);
+          }
+          await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+          await retry(async()=>{
+            const position=await evaluate("document.querySelector('.collection-panel').scrollTop");
+            if(position<=swipe.before+40)throw new Error('ปัดแล้วรายการไม่เลื่อน');
+          },`${name} offline inventory swipe`);
+          onboarding.push(await metrics('offline-inventory-touch-scroll',name));
+        }finally{
+          await cdp('Emulation.setTouchEmulationEnabled',{enabled:false});
+        }
+      }
       await click('.collection-close');
       onboarding.push({stage:'offline-inventory-touch-close-and-reopen',passed:true});
     }finally{
