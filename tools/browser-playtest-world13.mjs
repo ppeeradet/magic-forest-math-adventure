@@ -320,6 +320,31 @@ try{
       }
       await click('.collection-close');
       onboarding.push({stage:'offline-inventory-touch-close-and-reopen',passed:true});
+      if(name!=='desktop'){
+        const resize=(width,height)=>cdp('Emulation.setDeviceMetricsOverride',{
+          width,height,deviceScaleFactor:1,mobile:name==='mobile'
+        });
+        await resize(height,width);
+        try{
+          await click('[data-inventory]');
+          await waitFor(crystalImage);
+          onboarding.push(await metrics('offline-inventory-landscape',`${name} ${height}x${width}`));
+          if(!await evaluate(`(()=>{
+            const panel=document.querySelector('.collection-panel');
+            const rect=panel.getBoundingClientRect();
+            const close=panel.querySelector('.collection-close').getBoundingClientRect();
+            return !navigator.onLine && innerWidth>innerHeight && rect.top>=0 &&
+              rect.bottom<=innerHeight && close.bottom<=rect.bottom &&
+              panel.scrollHeight>panel.clientHeight && panel.scrollWidth<=panel.clientWidth+1;
+          })()`))throw new Error(`${name} กระเป๋าแนวนอนไม่พอดีกับจอ`);
+          const landscape=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+          writeFileSync(join(screenshotDir,`offline-inventory-${name}-landscape.png`),Buffer.from(landscape.data,'base64'));
+          await pressKey('Escape',27);
+          await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
+        }finally{
+          await resize(width,height);
+        }
+      }
     }finally{
       await setOffline(false);
     }

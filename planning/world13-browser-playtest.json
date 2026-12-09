@@ -134,6 +134,13 @@
           "passed": true
         },
         {
+          "stage": "offline-inventory-landscape",
+          "innerWidth": 844,
+          "scrollWidth": 844,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -578,7 +585,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "new-player-first-exploration",
@@ -695,6 +702,13 @@
           "passed": true
         },
         {
+          "stage": "offline-inventory-landscape",
+          "innerWidth": 1180,
+          "scrollWidth": 1180,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -776,7 +790,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-64-puzzle",
@@ -1206,7 +1220,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "offline-second-level-reward-reloaded",
