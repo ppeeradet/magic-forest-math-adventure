@@ -392,6 +392,31 @@ try{
           saved.crystals===${crystals+20} && saved.items.filter(item=>item.includes('หยดน้ำค้างแท้')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 5 ไม่ครบ');
       onboarding.push(await metrics('player-fifth-level-unlocked',name));
+      await click('[data-level="5"]');
+      await click('#skip');
+      await click('[data-spot="0"]');
+      await click('[data-spot="1"]');
+      await click('[data-spot="2"]');
+      await click('#solve');
+      onboarding.push(await metrics('player-fifth-level-puzzle',name));
+      for(let butterfly=0;butterfly<9;butterfly++){
+        await click(`[data-butterfly="${butterfly}"]`);
+        if(await evaluate("Number(document.querySelector('#wingCount').textContent)")!==(butterfly+1)*2)throw new Error('จำนวนปีกผีเสื้อไม่ถูกต้อง');
+      }
+      await click('#finalSpell');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 1')"))throw new Error('ไม่พบรางวัลผลึกหัวใจชิ้นที่ 1');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-one-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="6"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===6 && saved.stars[5]===3 &&
+          saved.crystals===${crystals+30} && saved.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 1')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อก World 2 ไม่ครบ');
+      onboarding.push(await metrics('player-world-two-unlocked',name));
     }finally{
       await setOffline(false);
     }
