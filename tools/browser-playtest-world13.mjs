@@ -434,6 +434,29 @@ try{
           saved.crystals===${crystals+40} && saved.items.filter(item=>item.includes('ศิลาจันทร์คู่')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 7 ไม่ครบ');
       onboarding.push(await metrics('player-seventh-level-unlocked',name));
+      await click('[data-level="7"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-seventh-level-puzzle',name));
+      let remaining=915;
+      for(const part of [400,50,8]){
+        await click(`[data-shard][data-value="${part}"]`);
+        await click(`[data-place="${part}"]`);
+        remaining-=part;
+        if(await evaluate("Number(document.querySelector('#crystalTotal').textContent)")!==remaining)throw new Error('ยอดคริสตัลระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#repairCrystal');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('แกนคริสตัลสมบูรณ์')"))throw new Error('ไม่พบรางวัลแกนคริสตัลสมบูรณ์');
+      await click('#next');
+      await waitFor('[data-level="8"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===8 && saved.stars[7]===3 &&
+          saved.crystals===${crystals+50} && saved.items.filter(item=>item.includes('แกนคริสตัลสมบูรณ์')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 8 ไม่ครบ');
+      onboarding.push(await metrics('player-eighth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
