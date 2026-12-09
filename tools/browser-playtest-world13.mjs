@@ -264,6 +264,11 @@ try{
       await retry(async()=>{
         if(await panelScroll()<=beforeArrow)throw new Error('ปุ่มลูกศรไม่เลื่อนรายการ');
       },`${name} offline inventory ArrowDown`);
+      await retry(async()=>{
+        const position=await panelScroll();
+        await sleep(100);
+        if(await panelScroll()!==position)throw new Error('รายการยังเลื่อนอยู่');
+      },`${name} offline inventory scroll settles`);
       await pressKey('End',35);
       await retry(async()=>{
         if(!await evaluate(`(()=>{
@@ -278,6 +283,20 @@ try{
       await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
       if(!await evaluate("document.activeElement===document.querySelector('[data-inventory]')"))throw new Error('โฟกัสไม่กลับไปที่ปุ่มเปิดกระเป๋า');
       onboarding.push({stage:'offline-inventory-escape-focus-restored',passed:true});
+      await click('[data-inventory]');
+      await waitFor('.collection-close');
+      const closePoint=await evaluate(`(()=>{
+        const rect=document.querySelector('.collection-close').getBoundingClientRect();
+        return {x:rect.x+rect.width/2,y:rect.y+rect.height/2};
+      })()`);
+      await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[closePoint]});
+      await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
+      if(!await evaluate("document.activeElement===document.querySelector('[data-inventory]')"))throw new Error(`${name} แตะปิดแล้วโฟกัสไม่กลับ`);
+      await click('[data-inventory]');
+      await waitFor(crystalImage);
+      await click('.collection-close');
+      onboarding.push({stage:'offline-inventory-touch-close-and-reopen',passed:true});
     }finally{
       await setOffline(false);
     }
