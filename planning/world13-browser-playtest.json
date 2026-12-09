@@ -108,6 +108,10 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-inventory-tab-focus-contained",
+          "passed": true
+        },
+        {
           "stage": "offline-inventory-escape-focus-restored",
           "passed": true
         },
@@ -151,7 +155,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-62-puzzle",
@@ -165,7 +169,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-explore",
@@ -647,6 +651,10 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-inventory-tab-focus-contained",
+          "passed": true
+        },
+        {
           "stage": "offline-inventory-escape-focus-restored",
           "passed": true
         },
@@ -711,7 +719,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "level-63-puzzle",
@@ -732,7 +740,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-64-puzzle",
@@ -1186,6 +1194,10 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "offline-inventory-tab-focus-contained",
+          "passed": true
+        },
+        {
           "stage": "offline-inventory-escape-focus-restored",
           "passed": true
         },
@@ -1208,7 +1220,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-61-puzzle",

@@ -245,6 +245,13 @@ try{
         return panel.scrollTop>0 && lastCard.getBoundingClientRect().bottom<=panel.getBoundingClientRect().bottom;
       })()`))throw new Error(`${name} เลื่อนไม่ถึงไอเท็มท้ายกระเป๋า`);
       onboarding.push(await metrics('offline-inventory-scrolled',name));
+      for(const [modifiers,selector] of [[0,'.collection-panel'],[0,'.collection-close'],[8,'.collection-panel'],[8,'.collection-close']]){
+        for(const type of ['keyDown','keyUp']){
+          await cdp('Input.dispatchKeyEvent',{type,key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers});
+        }
+        if(!await evaluate(`document.activeElement===document.querySelector(${JSON.stringify(selector)})`))throw new Error(`${name} โฟกัสออกจากลำดับในกระเป๋า`);
+      }
+      onboarding.push({stage:'offline-inventory-tab-focus-contained',passed:true});
       await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
       await waitFor('body:not(:has(.collection-modal)) [data-inventory]');
