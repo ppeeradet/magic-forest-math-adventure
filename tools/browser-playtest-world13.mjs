@@ -499,6 +499,31 @@ try{
           saved.crystals===${crystals+70} && saved.items.filter(item=>item.includes('ตราประตูใบไม้')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 10 ไม่ครบ');
       onboarding.push(await metrics('player-tenth-level-unlocked',name));
+      await click('[data-level="10"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-tenth-level-puzzle',name));
+      let sand=600;
+      for(const [index,scoop] of [100,40,5].entries()){
+        await click(`[data-sand="${index}"]`);
+        sand-=scoop;
+        if(await evaluate("Number(document.querySelector('#sandCount').textContent)")!==sand)throw new Error('น้ำหนักทรายระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#restoreOasis');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เม็ดทรายแห่งโอเอซิส')"))throw new Error('ไม่พบรางวัลเม็ดทรายแห่งโอเอซิส');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-two-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="11"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===11 && saved.stars[10]===3 &&
+          saved.crystals===${crystals+80} && saved.items.filter(item=>item.includes('เม็ดทรายแห่งโอเอซิส')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อก World 3 ไม่ครบ');
+      onboarding.push(await metrics('player-world-three-unlocked',name));
     }finally{
       await setOffline(false);
     }
