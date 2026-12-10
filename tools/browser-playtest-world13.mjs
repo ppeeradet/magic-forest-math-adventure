@@ -777,6 +777,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 23 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-23-unlocked',name));
+      await click('[data-level="23"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-23-puzzle',name));
+      for(let flower=0;flower<7;flower++){
+        await click(`[data-night-flower="${flower}"]`);
+        if(await evaluate("Number(document.querySelector('#petalCount').textContent)")!==(flower+1)*8)throw new Error('จำนวนกลีบสะสมไม่ถูกต้อง');
+      }
+      await click('#openNightPath');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('กลีบราตรีเจ็ดดาว')"))throw new Error('ไม่พบรางวัลกลีบราตรีเจ็ดดาว');
+      await click('#next');
+      await waitFor('[data-level="24"]:not(:disabled)');
+      const flowerSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || flowerSave.unlocked!==24 || flowerSave.stars[23]!==3 ||
+        flowerSave.crystals!==timeSave.crystals+10 || flowerSave.items.filter(item=>item.includes('กลีบราตรีเจ็ดดาว')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 24 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-24-unlocked',name));
     }finally{
       await setOffline(false);
     }
