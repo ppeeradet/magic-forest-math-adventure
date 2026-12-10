@@ -569,6 +569,28 @@ try{
           saved.crystals===${crystals+100} && saved.items.filter(item=>item.includes('ตะเกียงหมอกใส')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 13 ไม่ครบ');
       onboarding.push(await metrics('player-thirteenth-level-unlocked',name));
+      await click('[data-level="13"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-thirteenth-level-puzzle',name));
+      let voices=823;
+      for(const [index,part] of [100,70,9].entries()){
+        await click(`[data-cursed-voice="${index}"]`);
+        voices-=part;
+        if(await evaluate("Number(document.querySelector('#choirVoices').textContent)")!==voices)throw new Error('จำนวนเสียงระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#revealSong');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('โน้ตกลีบดอกทอง')"))throw new Error('ไม่พบรางวัลโน้ตกลีบดอกทอง');
+      await click('#next');
+      await waitFor('[data-level="14"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===14 && saved.stars[13]===3 &&
+          saved.crystals===${crystals+110} && saved.items.filter(item=>item.includes('โน้ตกลีบดอกทอง')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 14 ไม่ครบ');
+      onboarding.push(await metrics('player-fourteenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
