@@ -909,6 +909,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 29 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-29-unlocked',name));
+      await click('[data-level="29"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-29-puzzle',name));
+      for(let bottle=0;bottle<7;bottle++){
+        await click(`[data-potion="${bottle}"]`);
+        if(await evaluate("Number(document.querySelector('#levitationPower').textContent)")!==(bottle+1)*8)throw new Error('พลังลอยตัวสะสมไม่ถูกต้อง');
+      }
+      await click('#raiseLibraryStair');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('น้ำยาเจ็ดประกาย')"))throw new Error('ไม่พบรางวัลน้ำยาเจ็ดประกาย');
+      await click('#next');
+      await waitFor('[data-level="30"]:not(:disabled)');
+      const potionSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || potionSave.unlocked!==30 || potionSave.stars[29]!==3 ||
+        potionSave.crystals!==stairSave.crystals+10 || potionSave.items.filter(item=>item.includes('น้ำยาเจ็ดประกาย')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 30 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-30-unlocked',name));
     }finally{
       await setOffline(false);
     }
