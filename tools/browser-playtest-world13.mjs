@@ -755,6 +755,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 22 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-22-unlocked',name));
+      await click('[data-level="22"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-22-puzzle',name));
+      let days=900;
+      for(const [index,part] of [300,80,7].entries()){
+        await click(`[data-time-part="${index}"]`);
+        days-=part;
+        if(await evaluate("Number(document.querySelector('#dayCount').textContent)")!==days)throw new Error('จำนวนวันระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#wakeStatues');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เศษนาฬิกาแห่งความหวัง')"))throw new Error('ไม่พบรางวัลเศษนาฬิกาแห่งความหวัง');
+      await click('#next');
+      await waitFor('[data-level="23"]:not(:disabled)');
+      const timeSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || timeSave.unlocked!==23 || timeSave.stars[22]!==3 ||
+        timeSave.crystals!==memorySave.crystals+10 || timeSave.items.filter(item=>item.includes('เศษนาฬิกาแห่งความหวัง')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 23 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-23-unlocked',name));
     }finally{
       await setOffline(false);
     }
