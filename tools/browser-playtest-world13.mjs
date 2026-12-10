@@ -611,6 +611,31 @@ try{
           saved.crystals===${crystals+120} && saved.items.filter(item=>item.includes('หยดน้ำตาเอลฟ์')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 15 ไม่ครบ');
       onboarding.push(await metrics('player-fifteenth-level-unlocked',name));
+      await click('[data-level="15"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-fifteenth-level-puzzle',name));
+      let forestPower=367;
+      for(const [index,part] of [400,80,5].entries()){
+        await click(`[data-root-step="${index}"]`);
+        forestPower+=part;
+        if(await evaluate("Number(document.querySelector('#forestPower').textContent)")!==forestPower)throw new Error('พลังต้นไม้ระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#breakChains');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 3')"))throw new Error('ไม่พบรางวัลผลึกหัวใจชิ้นที่ 3');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-three-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="16"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===16 && saved.stars[15]===3 &&
+          saved.crystals===${crystals+130} && saved.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 3')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อก World 4 ไม่ครบ');
+      onboarding.push(await metrics('player-world-four-unlocked',name));
     }finally{
       await setOffline(false);
     }
