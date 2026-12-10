@@ -700,6 +700,39 @@ try{
           saved.crystals===${crystals+160} && saved.items.filter(item=>item.includes('คีย์โน้ตแห่งความสุข')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 19 ไม่ครบ');
       onboarding.push(await metrics('player-nineteenth-level-unlocked',name));
+      const worldFourFinalLevels=[
+        {id:19,spots:3,initial:721,changes:[-400,-50,-6],step:'data-mirror-part',total:'#mirrorCount',submit:'#followTruePath',reward:'เข็มทิศกระจกจริง'},
+        {id:20,spots:4,initial:0,changes:Array(8).fill(3),step:'data-magic-animal',total:'#lightDropCount',submit:'#cleanseLake',reward:'ผลึกหัวใจชิ้นที่ 4'}
+      ];
+      for(const level of worldFourFinalLevels){
+        await click(`[data-level="${level.id}"]`);
+        await click('#skip');
+        for(let spot=0;spot<level.spots;spot++)await click(`[data-spot="${spot}"]`);
+        await click('#solve');
+        onboarding.push(await metrics(`player-level-${level.id}-puzzle`,name));
+        let total=level.initial;
+        for(const [index,change] of level.changes.entries()){
+          await click(`[${level.step}="${index}"]`);
+          total+=change;
+          if(await evaluate(`Number(document.querySelector(${JSON.stringify(level.total)}).textContent)`)!==total)throw new Error(`ค่าระหว่างคำนวณด่าน ${level.id} ไม่ถูกต้อง`);
+        }
+        await click(level.submit);
+        await waitFor('.reward');
+        if(!await evaluate(`document.querySelector('.reward').textContent.includes(${JSON.stringify(level.reward)})`))throw new Error(`ไม่พบรางวัลด่าน ${level.id}`);
+        await click('#next');
+        if(level.id===20){
+          await waitFor('.story-screen');
+          onboarding.push(await metrics('player-world-four-ending',name));
+          await click('#skip');
+        }
+        await waitFor(`[data-level="${level.id+1}"]:not(:disabled)`);
+        const saved=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+        if(await evaluate('navigator.onLine') || saved.unlocked!==level.id+1 || saved.stars[level.id]!==3 ||
+          saved.crystals!==crystals+(level.id-2)*10 || saved.items.filter(item=>item.includes(level.reward)).length!==1){
+          throw new Error(`เซฟรางวัลหรือการปลดล็อกหลังด่าน ${level.id} ไม่ครบ`);
+        }
+      }
+      onboarding.push(await metrics('player-world-five-unlocked',name));
     }finally{
       await setOffline(false);
     }
