@@ -819,6 +819,31 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 25 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-25-unlocked',name));
+      await click('[data-level="25"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-25-puzzle',name));
+      let energy=950;
+      for(const [index,part] of [400,80,9].entries()){
+        await click(`[data-energy-part="${index}"]`);
+        energy-=part;
+        if(await evaluate("Number(document.querySelector('#energyCount').textContent)")!==energy)throw new Error('พลังระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#restoreHeartCrystal');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 5')"))throw new Error('ไม่พบผลึกหัวใจชิ้นที่ 5');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-five-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="26"]:not(:disabled)');
+      const hallSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || hallSave.unlocked!==26 || hallSave.stars[25]!==3 ||
+        hallSave.crystals!==rescueSave.crystals+10 || hallSave.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 5')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อก World 6 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-world-six-unlocked',name));
     }finally{
       await setOffline(false);
     }
