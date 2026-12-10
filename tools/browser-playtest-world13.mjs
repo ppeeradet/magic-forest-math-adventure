@@ -865,6 +865,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 27 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-27-unlocked',name));
+      await click('[data-level="27"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-27-puzzle',name));
+      let owls=312;
+      for(const [index,part] of [200,40,9].entries()){
+        await click(`[data-owl-part="${index}"]`);
+        owls+=part;
+        if(await evaluate("Number(document.querySelector('#owlTotal').textContent)")!==owls)throw new Error('จำนวนนกฮูกระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#liftOwlStair');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ขนนกฮูกนำทาง')"))throw new Error('ไม่พบรางวัลขนนกฮูกนำทาง');
+      await click('#next');
+      await waitFor('[data-level="28"]:not(:disabled)');
+      const owlSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || owlSave.unlocked!==28 || owlSave.stars[27]!==3 ||
+        owlSave.crystals!==ringSave.crystals+10 || owlSave.items.filter(item=>item.includes('ขนนกฮูกนำทาง')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 28 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-28-unlocked',name));
     }finally{
       await setOffline(false);
     }
