@@ -636,6 +636,28 @@ try{
           saved.crystals===${crystals+130} && saved.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 3')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อก World 4 ไม่ครบ');
       onboarding.push(await metrics('player-world-four-unlocked',name));
+      await click('[data-level="16"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-sixteenth-level-puzzle',name));
+      let stones=500;
+      for(const [index,part] of [200,70,3].entries()){
+        await click(`[data-stone-part="${index}"]`);
+        stones-=part;
+        if(await evaluate("Number(document.querySelector('#stoneCount').textContent)")!==stones)throw new Error('จำนวนศิลาระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#openSkyGate');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เศษระฆังศิลา')"))throw new Error('ไม่พบรางวัลเศษระฆังศิลา');
+      await click('#next');
+      await waitFor('[data-level="17"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===17 && saved.stars[16]===3 &&
+          saved.crystals===${crystals+140} && saved.items.filter(item=>item.includes('เศษระฆังศิลา')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 17 ไม่ครบ');
+      onboarding.push(await metrics('player-seventeenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
