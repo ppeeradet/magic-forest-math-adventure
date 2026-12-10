@@ -678,6 +678,28 @@ try{
           saved.crystals===${crystals+150} && saved.items.filter(item=>item.includes('ตราผู้พิทักษ์เมฆ')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 18 ไม่ครบ');
       onboarding.push(await metrics('player-eighteenth-level-unlocked',name));
+      await click('[data-level="18"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-eighteenth-level-puzzle',name));
+      let notes=472;
+      for(const [index,part] of [300,80,9].entries()){
+        await click(`[data-music-part="${index}"]`);
+        notes+=part;
+        if(await evaluate("Number(document.querySelector('#musicNoteCount').textContent)")!==notes)throw new Error('จำนวนโน้ตระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#crossMusicBridge');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('คีย์โน้ตแห่งความสุข')"))throw new Error('ไม่พบรางวัลคีย์โน้ตแห่งความสุข');
+      await click('#next');
+      await waitFor('[data-level="19"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===19 && saved.stars[18]===3 &&
+          saved.crystals===${crystals+160} && saved.items.filter(item=>item.includes('คีย์โน้ตแห่งความสุข')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 19 ไม่ครบ');
+      onboarding.push(await metrics('player-nineteenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
