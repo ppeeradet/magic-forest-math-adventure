@@ -954,6 +954,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อก World 7 ไม่ครบ');
       }
       onboarding.push(await metrics('player-world-seven-unlocked',name));
+      await click('[data-level="31"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-31-puzzle',name));
+      let flowers=621;
+      for(const [index,part] of [100,80,5].entries()){
+        await click(`[data-wilted-part="${index}"]`);
+        flowers-=part;
+        if(await evaluate("Number(document.querySelector('#gardenTotal').textContent)")!==flowers)throw new Error('จำนวนดอกไม้ระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#awakenLifeGarden');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เมล็ดชีวิตเรืองแสง')"))throw new Error('ไม่พบเมล็ดชีวิตเรืองแสง');
+      await click('#next');
+      await waitFor('[data-level="32"]:not(:disabled)');
+      const gardenSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || gardenSave.unlocked!==32 || gardenSave.stars[31]!==3 ||
+        gardenSave.crystals!==librarySave.crystals+10 || gardenSave.items.filter(item=>item.includes('เมล็ดชีวิตเรืองแสง')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 32 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-32-unlocked',name));
     }finally{
       await setOffline(false);
     }
