@@ -929,6 +929,31 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 30 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-30-unlocked',name));
+      await click('[data-level="30"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-30-puzzle',name));
+      let books=436;
+      for(const [index,part] of [200,90,7].entries()){
+        await click(`[data-book-part="${index}"]`);
+        books+=part;
+        if(await evaluate("Number(document.querySelector('#libraryTotal').textContent)")!==books)throw new Error('จำนวนหนังสือระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#restoreSixthCrystal');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 6')"))throw new Error('ไม่พบผลึกหัวใจชิ้นที่ 6');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-six-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="31"]:not(:disabled)');
+      const librarySave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || librarySave.unlocked!==31 || librarySave.stars[30]!==3 ||
+        librarySave.crystals!==potionSave.crystals+10 || librarySave.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 6')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อก World 7 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-world-seven-unlocked',name));
     }finally{
       await setOffline(false);
     }
