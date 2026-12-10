@@ -797,6 +797,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 24 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-24-unlocked',name));
+      await click('[data-level="24"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-24-puzzle',name));
+      let signals=175;
+      for(const [index,part] of [200,80,8].entries()){
+        await click(`[data-signal-part="${index}"]`);
+        signals+=part;
+        if(await evaluate("Number(document.querySelector('#signalCount').textContent)")!==signals)throw new Error('จำนวนสัญญาณระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#openRescueGate');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ตรากุญแจสองเผ่าพันธุ์')"))throw new Error('ไม่พบรางวัลตรากุญแจสองเผ่าพันธุ์');
+      await click('#next');
+      await waitFor('[data-level="25"]:not(:disabled)');
+      const rescueSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || rescueSave.unlocked!==25 || rescueSave.stars[24]!==3 ||
+        rescueSave.crystals!==flowerSave.crystals+10 || rescueSave.items.filter(item=>item.includes('ตรากุญแจสองเผ่าพันธุ์')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 25 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-25-unlocked',name));
     }finally{
       await setOffline(false);
     }
