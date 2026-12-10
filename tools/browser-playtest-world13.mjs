@@ -591,6 +591,26 @@ try{
           saved.crystals===${crystals+110} && saved.items.filter(item=>item.includes('โน้ตกลีบดอกทอง')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 14 ไม่ครบ');
       onboarding.push(await metrics('player-fourteenth-level-unlocked',name));
+      await click('[data-level="14"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-fourteenth-level-puzzle',name));
+      for(let boat=0;boat<4;boat++){
+        await click(`[data-lotus-boat="${boat}"]`);
+        if(await evaluate("Number(document.querySelector('#dropCount').textContent)")!==(boat+1)*6)throw new Error('จำนวนหยดแสงบนเรือไม่ถูกต้อง');
+      }
+      await click('#sailLotus');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('หยดน้ำตาเอลฟ์')"))throw new Error('ไม่พบรางวัลหยดน้ำตาเอลฟ์');
+      await click('#next');
+      await waitFor('[data-level="15"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===15 && saved.stars[14]===3 &&
+          saved.crystals===${crystals+120} && saved.items.filter(item=>item.includes('หยดน้ำตาเอลฟ์')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 15 ไม่ครบ');
+      onboarding.push(await metrics('player-fifteenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
