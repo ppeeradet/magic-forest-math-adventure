@@ -658,6 +658,26 @@ try{
           saved.crystals===${crystals+140} && saved.items.filter(item=>item.includes('เศษระฆังศิลา')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 17 ไม่ครบ');
       onboarding.push(await metrics('player-seventeenth-level-unlocked',name));
+      await click('[data-level="17"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-seventeenth-level-puzzle',name));
+      for(let wave=0;wave<5;wave++){
+        await click(`[data-spell-wave="${wave}"]`);
+        if(await evaluate("Number(document.querySelector('#shieldPower').textContent)")!==(wave+1)*9)throw new Error('พลังโล่สะสมไม่ถูกต้อง');
+      }
+      await click('#reflectSpell');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราผู้พิทักษ์เมฆ')"))throw new Error('ไม่พบรางวัลตราผู้พิทักษ์เมฆ');
+      await click('#next');
+      await waitFor('[data-level="18"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===18 && saved.stars[17]===3 &&
+          saved.crystals===${crystals+150} && saved.items.filter(item=>item.includes('ตราผู้พิทักษ์เมฆ')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 18 ไม่ครบ');
+      onboarding.push(await metrics('player-eighteenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
