@@ -733,6 +733,28 @@ try{
         }
       }
       onboarding.push(await metrics('player-world-five-unlocked',name));
+      await click('[data-level="21"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-21-puzzle',name));
+      let memories=587;
+      for(const [index,part] of [200,30,5].entries()){
+        await click(`[data-memory-part="${index}"]`);
+        memories+=part;
+        if(await evaluate("Number(document.querySelector('#memoryCount').textContent)")!==memories)throw new Error('จำนวนความทรงจำระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#revealMemoryMap');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เมล็ดความทรงจำอบอุ่น')"))throw new Error('ไม่พบรางวัลเมล็ดความทรงจำอบอุ่น');
+      await click('#next');
+      await waitFor('[data-level="22"]:not(:disabled)');
+      const memorySave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || memorySave.unlocked!==22 || memorySave.stars[21]!==3 ||
+        memorySave.crystals!==crystals+190 || memorySave.items.filter(item=>item.includes('เมล็ดความทรงจำอบอุ่น')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 22 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-22-unlocked',name));
     }finally{
       await setOffline(false);
     }
