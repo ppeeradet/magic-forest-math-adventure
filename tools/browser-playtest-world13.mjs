@@ -547,6 +547,28 @@ try{
           saved.crystals===${crystals+90} && saved.items.filter(item=>item.includes('โคมเห็ดรุ่งอรุณ')).length===1;
       })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 12 ไม่ครบ');
       onboarding.push(await metrics('player-twelfth-level-unlocked',name));
+      await click('[data-level="12"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-twelfth-level-puzzle',name));
+      let lanternPower=295;
+      for(const [index,part] of [300,40,8].entries()){
+        await click(`[data-lantern-part="${index}"]`);
+        lanternPower+=part;
+        if(await evaluate("Number(document.querySelector('#fogPowerValue').textContent)")!==lanternPower)throw new Error('พลังตะเกียงระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#clearFog');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ตะเกียงหมอกใส')"))throw new Error('ไม่พบรางวัลตะเกียงหมอกใส');
+      await click('#next');
+      await waitFor('[data-level="13"]:not(:disabled)');
+      if(!await evaluate(`(()=>{
+        const saved=JSON.parse(localStorage.getItem(KEY));
+        return !navigator.onLine && saved.unlocked===13 && saved.stars[12]===3 &&
+          saved.crystals===${crystals+100} && saved.items.filter(item=>item.includes('ตะเกียงหมอกใส')).length===1;
+      })()`))throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 13 ไม่ครบ');
+      onboarding.push(await metrics('player-thirteenth-level-unlocked',name));
     }finally{
       await setOffline(false);
     }
