@@ -887,6 +887,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 28 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-28-unlocked',name));
+      await click('[data-level="28"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-28-puzzle',name));
+      let stairEnergy=850;
+      for(const [index,part] of [400,90,5].entries()){
+        await click(`[data-shadow-part="${index}"]`);
+        stairEnergy-=part;
+        if(await evaluate("Number(document.querySelector('#energyTotal').textContent)")!==stairEnergy)throw new Error('พลังบันไดระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#openPotionRoom');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ศิลาพลังคงเหลือ')"))throw new Error('ไม่พบรางวัลศิลาพลังคงเหลือ');
+      await click('#next');
+      await waitFor('[data-level="29"]:not(:disabled)');
+      const stairSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || stairSave.unlocked!==29 || stairSave.stars[28]!==3 ||
+        stairSave.crystals!==owlSave.crystals+10 || stairSave.items.filter(item=>item.includes('ศิลาพลังคงเหลือ')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 29 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-29-unlocked',name));
     }finally{
       await setOffline(false);
     }
