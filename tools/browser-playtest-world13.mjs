@@ -21,10 +21,10 @@ async function retry(fn,label,attempts=80){
 const server=spawn(process.execPath,['tools/preview-server.mjs'],{cwd:root,stdio:'ignore',windowsHide:true});
 const browser=spawn(chrome,[
   '--headless=new',`--remote-debugging-port=${debugPort}`,'--remote-debugging-address=127.0.0.1',
-  `--user-data-dir=${profile}`,'--no-first-run','--disable-default-apps','--disable-gpu','--hide-scrollbars','about:blank'
+  `--user-data-dir=${profile}`,'--no-first-run','--disable-default-apps','--disable-gpu','--disable-smooth-scrolling','--hide-scrollbars','about:blank'
 ],{stdio:'ignore',windowsHide:true});
 
-let socket;
+let socket,closeBrowser;
 try{
   await retry(async()=>{const response=await fetch(baseUrl);if(!response.ok)throw new Error(String(response.status))},'preview server');
   const target=await retry(async()=>{
@@ -47,6 +47,7 @@ try{
   });
   const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=++messageId;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}))});
   await Promise.all([cdp('Page.enable'),cdp('Runtime.enable'),cdp('Log.enable'),cdp('Network.enable')]);
+  closeBrowser=()=>cdp('Browser.close');
   // The export check reads the generated Blob directly.
   await cdp('Page.setDownloadBehavior',{behavior:'deny'});
 
@@ -844,6 +845,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อก World 6 ไม่ครบ');
       }
       onboarding.push(await metrics('player-world-six-unlocked',name));
+      await click('[data-level="26"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-26-puzzle',name));
+      for(let ring=0;ring<6;ring++){
+        await click(`[data-spell-ring="${ring}"]`);
+        if(await evaluate("Number(document.querySelector('#spellPower').textContent)")!==(ring+1)*9)throw new Error('พลังวงแหวนสะสมไม่ถูกต้อง');
+      }
+      await click('#openOwlStair');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราหกคาถา')"))throw new Error('ไม่พบรางวัลตราหกคาถา');
+      await click('#next');
+      await waitFor('[data-level="27"]:not(:disabled)');
+      const ringSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || ringSave.unlocked!==27 || ringSave.stars[26]!==3 ||
+        ringSave.crystals!==hallSave.crystals+10 || ringSave.items.filter(item=>item.includes('ตราหกคาถา')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 27 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-27-unlocked',name));
     }finally{
       await setOffline(false);
     }
@@ -1441,8 +1462,13 @@ try{
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:new Date().toISOString().slice(0,10),browser:'Chrome headless CDP',report},null,2)}\n`);
   console.log('✓ Browser playtest ผ่านด่าน 61–100 ฉากจบ และโหลดเซฟจริง บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
+  if(closeBrowser)await Promise.race([closeBrowser().catch(()=>{}),sleep(1000)]);
   try{socket?.close()}catch{}
   browser.kill();server.kill();
   await sleep(200);
-  rmSync(profile,{recursive:true,force:true,maxRetries:12,retryDelay:200});
+  try{
+    rmSync(profile,{recursive:true,force:true,maxRetries:12,retryDelay:200});
+  }catch(error){
+    console.warn(`Chrome test profile cleanup: ${error.message}`);
+  }
 }
