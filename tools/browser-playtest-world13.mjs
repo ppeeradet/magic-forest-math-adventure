@@ -996,6 +996,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 33 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-33-unlocked',name));
+      await click('[data-level="33"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-33-puzzle',name));
+      let ice=279;
+      for(const [index,part] of [300,50,4].entries()){
+        await click(`[data-ice-part="${index}"]`);
+        ice+=part;
+        if(await evaluate("Number(document.querySelector('#iceTotal').textContent)")!==ice)throw new Error('จำนวนก้อนน้ำแข็งสะสมไม่ถูกต้อง');
+      }
+      await click('#crossIceBridge');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('แกนน้ำแข็งสองสี')"))throw new Error('ไม่พบรางวัลแกนน้ำแข็งสองสี');
+      await click('#next');
+      await waitFor('[data-level="34"]:not(:disabled)');
+      const iceSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || iceSave.unlocked!==34 || iceSave.stars[33]!==3 ||
+        iceSave.crystals!==nectarSave.crystals+10 || iceSave.items.filter(item=>item.includes('แกนน้ำแข็งสองสี')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 34 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-34-unlocked',name));
     }finally{
       await setOffline(false);
     }
