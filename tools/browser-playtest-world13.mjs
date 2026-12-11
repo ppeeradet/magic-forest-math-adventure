@@ -1040,6 +1040,29 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 35 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-35-unlocked',name));
+      await click('[data-level="35"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-35-puzzle',name));
+      for(let firefly=0;firefly<9;firefly++){
+        await click(`[data-firefly="${firefly}"]`);
+        if(await evaluate("Number(document.querySelector('#fireflyTotal').textContent)")!==(firefly+1)*7)throw new Error('จำนวนแสงหิ่งห้อยไม่ถูกต้อง');
+      }
+      await click('#freeHeartCrystal');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 7')"))throw new Error('ไม่พบผลึกหัวใจชิ้นที่ 7');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-seven-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="36"]:not(:disabled)');
+      const fireflySave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || fireflySave.unlocked!==36 || fireflySave.stars[35]!==3 ||
+        fireflySave.crystals!==fountainSave.crystals+10 || fireflySave.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 7')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อก World 8 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-world-eight-unlocked',name));
     }finally{
       await setOffline(false);
     }
