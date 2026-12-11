@@ -1216,6 +1216,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 43 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-43-unlocked',name));
+      await click('[data-level="43"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-43-puzzle',name));
+      let tears=830;
+      for(const [index,part] of [400,70,5].entries()){
+        await click(`[data-tear-part="${index}"]`);
+        tears-=part;
+        if(await evaluate("Number(document.querySelector('#tearTotal').textContent)")!==tears)throw new Error('จำนวนน้ำตาหินระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#comfortStoneGuardians');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('น้ำตาหินบริสุทธิ์')"))throw new Error('ไม่พบรางวัลน้ำตาหินบริสุทธิ์');
+      await click('#next');
+      await waitFor('[data-level="44"]:not(:disabled)');
+      const tearSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || tearSave.unlocked!==44 || tearSave.stars[43]!==3 ||
+        tearSave.crystals!==prismSave.crystals+10 || tearSave.items.filter(item=>item.includes('น้ำตาหินบริสุทธิ์')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 44 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-44-unlocked',name));
     }finally{
       await setOffline(false);
     }
