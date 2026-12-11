@@ -1018,6 +1018,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 34 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-34-unlocked',name));
+      await click('[data-level="34"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-34-puzzle',name));
+      let partsLeft=800;
+      for(const [index,part] of [200,30,7].entries()){
+        await click(`[data-time-part="${index}"]`);
+        partsLeft-=part;
+        if(await evaluate("Number(document.querySelector('#timeTotal').textContent)")!==partsLeft)throw new Error('จำนวนชิ้นส่วนวงล้อเวลาระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#restartTime');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ทรายเวลาใส')"))throw new Error('ไม่พบรางวัลทรายเวลาใส');
+      await click('#next');
+      await waitFor('[data-level="35"]:not(:disabled)');
+      const fountainSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || fountainSave.unlocked!==35 || fountainSave.stars[34]!==3 ||
+        fountainSave.crystals!==iceSave.crystals+10 || fountainSave.items.filter(item=>item.includes('ทรายเวลาใส')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 35 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-35-unlocked',name));
     }finally{
       await setOffline(false);
     }
