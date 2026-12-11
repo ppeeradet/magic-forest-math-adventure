@@ -397,7 +397,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-19-puzzle",
@@ -744,6 +744,20 @@
         },
         {
           "stage": "player-level-42-unlocked",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-42-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-43-unlocked",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
@@ -1927,6 +1941,20 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "player-level-42-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-43-unlocked",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -3084,6 +3112,20 @@
         },
         {
           "stage": "player-level-42-unlocked",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-42-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-43-unlocked",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,

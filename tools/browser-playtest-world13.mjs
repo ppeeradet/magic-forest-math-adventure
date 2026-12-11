@@ -1194,6 +1194,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 42 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-42-unlocked',name));
+      await click('[data-level="42"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-42-puzzle',name));
+      let sunlight=168;
+      for(const [index,part] of [200,90,5].entries()){
+        await click(`[data-sun-part="${index}"]`);
+        sunlight+=part;
+        if(await evaluate("Number(document.querySelector('#sunTotal').textContent)")!==sunlight)throw new Error('จำนวนผลึกแสงระหว่างบวกไม่ถูกต้อง');
+      }
+      await click('#openSunDoor');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ปริซึมสุริยะ')"))throw new Error('ไม่พบรางวัลปริซึมสุริยะ');
+      await click('#next');
+      await waitFor('[data-level="43"]:not(:disabled)');
+      const prismSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || prismSave.unlocked!==43 || prismSave.stars[42]!==3 ||
+        prismSave.crystals!==relaySave.crystals+10 || prismSave.items.filter(item=>item.includes('ปริซึมสุริยะ')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 43 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-43-unlocked',name));
     }finally{
       await setOffline(false);
     }
