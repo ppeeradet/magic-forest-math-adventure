@@ -1174,6 +1174,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อก World 9 ไม่ครบ');
       }
       onboarding.push(await metrics('player-world-nine-unlocked',name));
+      await click('[data-level="41"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-41-puzzle',name));
+      for(let fish=0;fish<6;fish++){
+        await click(`[data-relay-fish="${fish}"]`);
+        if(await evaluate("Number(document.querySelector('#relayTotal').textContent)")!==(fish+1)*9)throw new Error('ระยะทางสะสมไม่ถูกต้อง');
+      }
+      await click('#crossSpeedStream');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ครีบกระแสน้ำ')"))throw new Error('ไม่พบรางวัลครีบกระแสน้ำ');
+      await click('#next');
+      await waitFor('[data-level="42"]:not(:disabled)');
+      const relaySave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || relaySave.unlocked!==42 || relaySave.stars[41]!==3 ||
+        relaySave.crystals!==echoSave.crystals+10 || relaySave.items.filter(item=>item.includes('ครีบกระแสน้ำ')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 42 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-42-unlocked',name));
     }finally{
       await setOffline(false);
     }
