@@ -425,7 +425,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-21-puzzle",
@@ -481,7 +481,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 172.659912109375
+          "minButtonHeight": 172.65997314453125
         },
         {
           "stage": "player-level-25-puzzle",
@@ -673,6 +673,20 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "player-level-37-puzzle",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-38-unlocked",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -754,7 +768,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-64-puzzle",
@@ -1525,7 +1539,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-21-puzzle",
@@ -1773,6 +1787,20 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "player-level-37-puzzle",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-38-unlocked",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "home",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -1805,7 +1833,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-62-explore",
@@ -1826,14 +1854,14 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-explore",
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-puzzle",
@@ -1889,7 +1917,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level67-cave-puzzle",
@@ -2245,7 +2273,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "older-save-progress-preserved",
@@ -2667,7 +2695,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 269.6600341796875
+          "minButtonHeight": 56
         },
         {
           "stage": "player-level-25-puzzle",
@@ -2821,7 +2849,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-35-puzzle",
@@ -2853,6 +2881,20 @@
         },
         {
           "stage": "player-level-37-unlocked",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-37-puzzle",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "player-level-38-unlocked",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
