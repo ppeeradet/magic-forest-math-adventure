@@ -976,6 +976,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 32 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-32-unlocked',name));
+      await click('[data-level="32"]');
+      await click('#skip');
+      for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-32-puzzle',name));
+      for(let bird=0;bird<8;bird++){
+        await click(`[data-humming-bird="${bird}"]`);
+        if(await evaluate("Number(document.querySelector('#nectarTotal').textContent)")!==(bird+1)*5)throw new Error('จำนวนจังหวะน้ำหวานสะสมไม่ถูกต้อง');
+      }
+      await click('#openIcePath');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ขนนกฮัมมิ่งเบิร์ด')"))throw new Error('ไม่พบรางวัลขนนกฮัมมิ่งเบิร์ด');
+      await click('#next');
+      await waitFor('[data-level="33"]:not(:disabled)');
+      const nectarSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || nectarSave.unlocked!==33 || nectarSave.stars[32]!==3 ||
+        nectarSave.crystals!==gardenSave.crystals+10 || nectarSave.items.filter(item=>item.includes('ขนนกฮัมมิ่งเบิร์ด')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 33 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-33-unlocked',name));
     }finally{
       await setOffline(false);
     }
