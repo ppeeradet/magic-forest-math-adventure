@@ -1063,6 +1063,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อก World 8 ไม่ครบ');
       }
       onboarding.push(await metrics('player-world-eight-unlocked',name));
+      await click('[data-level="36"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-36-puzzle',name));
+      let fishTotal=398;
+      for(const [index,part] of [400,20,7].entries()){
+        await click(`[data-fish-school="${index}"]`);
+        fishTotal+=part;
+        if(await evaluate("Number(document.querySelector('#fishTotal').textContent)")!==fishTotal)throw new Error('จำนวนปลาสะสมไม่ถูกต้อง');
+      }
+      await click('#crossRippleBridge');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เกล็ดปลาสองแสง')"))throw new Error('ไม่พบรางวัลเกล็ดปลาสองแสง');
+      await click('#next');
+      await waitFor('[data-level="37"]:not(:disabled)');
+      const fishSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || fishSave.unlocked!==37 || fishSave.stars[36]!==3 ||
+        fishSave.crystals!==fireflySave.crystals+10 || fishSave.items.filter(item=>item.includes('เกล็ดปลาสองแสง')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 37 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-37-unlocked',name));
     }finally{
       await setOffline(false);
     }
