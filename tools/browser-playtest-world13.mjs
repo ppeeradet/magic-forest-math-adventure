@@ -1127,6 +1127,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 39 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-39-unlocked',name));
+      await click('[data-level="39"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-39-puzzle',name));
+      let dreams=547;
+      for(const [index,part] of [100,90,8].entries()){
+        await click(`[data-dream-thread="${index}"]`);
+        dreams+=part;
+        if(await evaluate("Number(document.querySelector('#dreamTotal').textContent)")!==dreams)throw new Error('จำนวนความฝันสะสมไม่ถูกต้อง');
+      }
+      await click('#wakeDreamForest');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ด้ายฝันสองสี')"))throw new Error('ไม่พบรางวัลด้ายฝันสองสี');
+      await click('#next');
+      await waitFor('[data-level="40"]:not(:disabled)');
+      const dreamSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || dreamSave.unlocked!==40 || dreamSave.stars[39]!==3 ||
+        dreamSave.crystals!==orchardSave.crystals+10 || dreamSave.items.filter(item=>item.includes('ด้ายฝันสองสี')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 40 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-40-unlocked',name));
     }finally{
       await setOffline(false);
     }
