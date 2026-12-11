@@ -1149,6 +1149,31 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 40 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-40-unlocked',name));
+      await click('[data-level="40"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-40-puzzle',name));
+      let echoes=700;
+      for(const [index,part] of [200,50,6].entries()){
+        await click(`[data-echo-part="${index}"]`);
+        echoes-=part;
+        if(await evaluate("Number(document.querySelector('#echoTotal').textContent)")!==echoes)throw new Error('จำนวนเสียงสะท้อนระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#restoreEighthCrystal');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 8')"))throw new Error('ไม่พบผลึกหัวใจชิ้นที่ 8');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-eight-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="41"]:not(:disabled)');
+      const echoSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || echoSave.unlocked!==41 || echoSave.stars[40]!==3 ||
+        echoSave.crystals!==dreamSave.crystals+10 || echoSave.items.filter(item=>item.includes('ผลึกหัวใจชิ้นที่ 8')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อก World 9 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-world-nine-unlocked',name));
     }finally{
       await setOffline(false);
     }
