@@ -1238,6 +1238,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 44 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-44-unlocked',name));
+      await click('[data-level="44"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-44-puzzle',name));
+      for(let star=0;star<7;star++){
+        await click(`[data-star="${star}"]`);
+        if(await evaluate("Number(document.querySelector('#starTotal').textContent)")!==(star+1)*5)throw new Error('จำนวนแฉกดาวสะสมไม่ถูกต้อง');
+      }
+      await click('#crossStarLake');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เข็มทิศดาวเจ็ดดวง')"))throw new Error('ไม่พบรางวัลเข็มทิศดาวเจ็ดดวง');
+      await click('#next');
+      await waitFor('[data-level="45"]:not(:disabled)');
+      const starSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || starSave.unlocked!==45 || starSave.stars[44]!==3 ||
+        starSave.crystals!==tearSave.crystals+10 || starSave.items.filter(item=>item.includes('เข็มทิศดาวเจ็ดดวง')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 45 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-45-unlocked',name));
     }finally{
       await setOffline(false);
     }
