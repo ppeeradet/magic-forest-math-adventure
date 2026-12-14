@@ -181,6 +181,21 @@ try{
       await click('#mapBtn');
       await waitFor('[data-level="2"]:not(:disabled)');
       onboarding.push(await metrics('offline-map-with-saved-progress',name));
+      const levelArtFailures=await evaluate(`(async()=>{
+        const cards=[...document.querySelectorAll('.stage[data-level]')];
+        const art=cards.map(card=>card.querySelector('img.stage-art'));
+        const failures=[];
+        if(cards.length!==100 || new Set(art.map(image=>image?.getAttribute('src'))).size!==100)failures.push('ภาพด่านไม่ครบหรือพาธซ้ำ');
+        await Promise.all(art.map(async(image,index)=>{
+          try{
+            await image.decode();
+            if(!image.naturalWidth || /\\/moon\\.png$/.test(image.src))throw new Error();
+          }catch{failures.push(cards[index].dataset.level)}
+        }));
+        return failures;
+      })()`);
+      if(levelArtFailures.length)throw new Error(`${name} ภาพประจำด่านออฟไลน์ไม่ผ่าน: ${levelArtFailures.join(', ')}`);
+      onboarding.push({stage:'offline-map-100-distinct-level-images',passed:true});
       await click('[data-level="2"]');
       await click('#skip');
       await waitFor('[data-spot="0"]');
