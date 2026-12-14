@@ -1369,6 +1369,29 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 50 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-50-unlocked',name));
+      await click('[data-level="50"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-50-puzzle',name));
+      for(let mirror=0;mirror<6;mirror++){
+        await click(`[data-heart-mirror="${mirror}"]`);
+        if(await evaluate("Number(document.querySelector('#heartlightTotal').textContent)")!==(mirror+1)*8)throw new Error('พลังแสงกระจกสะสมไม่ถูกต้อง');
+      }
+      await click('#restoreForestHeart');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ผลึกหัวใจชิ้นที่ 10')"))throw new Error('ไม่พบผลึกหัวใจชิ้นที่ 10');
+      await click('#next');
+      await waitFor('.story-screen');
+      onboarding.push(await metrics('player-world-ten-ending',name));
+      await click('#skip');
+      await waitFor('[data-level="51"]:not(:disabled)');
+      const mirrorSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || mirrorSave.unlocked!==51 || mirrorSave.stars[50]!==3 ||
+        mirrorSave.crystals!==notesSave.crystals+10 || mirrorSave.items.filter(item=>item.endsWith('ผลึกหัวใจชิ้นที่ 10')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อก World 11 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-world-eleven-unlocked',name));
     }finally{
       await setOffline(false);
     }
