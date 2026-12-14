@@ -1325,6 +1325,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 48 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-48-unlocked',name));
+      await click('[data-level="48"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-48-puzzle',name));
+      let allies=378;
+      for(const [index,part] of [100,50,5].entries()){
+        await click(`[data-ally-part="${index}"]`);
+        allies+=part;
+        if(await evaluate("Number(document.querySelector('#alliesTotal').textContent)")!==allies)throw new Error('จำนวนผู้ช่วยสะสมไม่ถูกต้อง');
+      }
+      await click('#openMusicForest');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('กุญแจมิตรภาพใต้ดิน')"))throw new Error('ไม่พบรางวัลกุญแจมิตรภาพใต้ดิน');
+      await click('#next');
+      await waitFor('[data-level="49"]:not(:disabled)');
+      const alliesSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || alliesSave.unlocked!==49 || alliesSave.stars[48]!==3 ||
+        alliesSave.crystals!==dragonflySave.crystals+10 || alliesSave.items.filter(item=>item.includes('กุญแจมิตรภาพใต้ดิน')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 49 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-49-unlocked',name));
     }finally{
       await setOffline(false);
     }
