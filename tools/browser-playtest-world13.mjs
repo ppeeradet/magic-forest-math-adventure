@@ -1392,6 +1392,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อก World 11 ไม่ครบ');
       }
       onboarding.push(await metrics('player-world-eleven-unlocked',name));
+      await click('[data-level="51"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-51-puzzle',name));
+      let clouds=286;
+      for(const [index,part] of [300,50,7].entries()){
+        await click(`[data-cloud-part="${index}"]`);
+        clouds+=part;
+        if(await evaluate("Number(document.querySelector('#cloudTotal').textContent)")!==clouds)throw new Error('จำนวนเมฆสะสมไม่ถูกต้อง');
+      }
+      await click('#crossCloudBridge');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เข็มกลัดเมฆสองสี')"))throw new Error('ไม่พบรางวัลเข็มกลัดเมฆสองสี');
+      await click('#next');
+      await waitFor('[data-level="52"]:not(:disabled)');
+      const cloudSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || cloudSave.unlocked!==52 || cloudSave.stars[51]!==3 ||
+        cloudSave.crystals!==mirrorSave.crystals+10 || cloudSave.items.filter(item=>item.endsWith('เข็มกลัดเมฆสองสี')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 52 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-52-unlocked',name));
     }finally{
       await setOffline(false);
     }
