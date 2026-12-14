@@ -1436,6 +1436,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 53 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-53-unlocked',name));
+      await click('[data-level="53"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-53-puzzle',name));
+      for(let flower=0;flower<7;flower++){
+        await click(`[data-firework-flower="${flower}"]`);
+        if(await evaluate("Number(document.querySelector('#sparkTotal').textContent)")!==(flower+1)*9)throw new Error('จำนวนประกายสะสมไม่ถูกต้อง');
+      }
+      await click('#openSecretForest');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('เมล็ดดอกไม้ไฟเจ็ดดอก')"))throw new Error('ไม่พบรางวัลเมล็ดดอกไม้ไฟเจ็ดดอก');
+      await click('#next');
+      await waitFor('[data-level="54"]:not(:disabled)');
+      const fireworksSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || fireworksSave.unlocked!==54 || fireworksSave.stars[53]!==3 ||
+        fireworksSave.crystals!==cycloneSave.crystals+10 || fireworksSave.items.filter(item=>item.endsWith('เมล็ดดอกไม้ไฟเจ็ดดอก')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 54 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-54-unlocked',name));
     }finally{
       await setOffline(false);
     }
