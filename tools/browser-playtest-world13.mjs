@@ -1305,6 +1305,26 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 47 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-47-unlocked',name));
+      await click('[data-level="47"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-47-puzzle',name));
+      for(let dragonfly=0;dragonfly<9;dragonfly++){
+        await click(`[data-dragonfly="${dragonfly}"]`);
+        if(await evaluate("Number(document.querySelector('#wingTotal').textContent)")!==(dragonfly+1)*4)throw new Error('จำนวนคู่ปีกสะสมไม่ถูกต้อง');
+      }
+      await click('#openDungeonGate');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ปีกกระซิบเก้าคู่')"))throw new Error('ไม่พบรางวัลปีกกระซิบเก้าคู่');
+      await click('#next');
+      await waitFor('[data-level="48"]:not(:disabled)');
+      const dragonflySave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || dragonflySave.unlocked!==48 || dragonflySave.stars[47]!==3 ||
+        dragonflySave.crystals!==mazeSave.crystals+10 || dragonflySave.items.filter(item=>item.includes('ปีกกระซิบเก้าคู่')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 48 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-48-unlocked',name));
     }finally{
       await setOffline(false);
     }
