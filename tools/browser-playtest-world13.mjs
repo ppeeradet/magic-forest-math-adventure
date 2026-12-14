@@ -1456,14 +1456,43 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 54 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-54-unlocked',name));
+      const bridgeLevels=[
+        [54,197,[300,50,8],'secret-part','secretTotal','openWhisperCave','กล่องความลับที่เปิดใจ'],
+        [55,840,[-300,-90,-6],'whisper-part','whisperTotal','liftCaveStone','หินสะท้อนกระซิบ'],
+        [56,0,Array(7).fill(2),'moon-moth','antennaTotal','crossMoonBridge','เข็มกลัดผีเสื้อจันทรา'],
+        [57,468,[200,70,5],'peace-part','peaceTotal','openPeaceForest','ใบไม้แห่งใจสงบ'],
+        [58,900,[-300,-80,-7],'courage-part','courageTotal','liftValleyStone','เหรียญกล้าหาญ'],
+        [59,0,Array(9).fill(3),'healing-drop','healingTotal','crossPurityStream','ขวดหยดน้ำบริสุทธิ์'],
+        [60,149,[200,80,5],'gem-part','gemTotal','openGemDoor','โคมอัญมณีสองสี']
+      ];
+      for(const [id,initial,parts,control,counter,submit,reward] of bridgeLevels){
+        await click(`[data-level="${id}"]:not(:disabled)`);
+        await click('#skip');
+        for(let spot=0;spot<4;spot++)await click(`[data-spot="${spot}"]`);
+        await click('#solve');
+        onboarding.push(await metrics(`player-level-${id}-puzzle`,name));
+        let total=initial;
+        for(const [index,part] of parts.entries()){
+          await click(`[data-${control}="${index}"]`);
+          total+=part;
+          if(await evaluate(`Number(document.getElementById(${JSON.stringify(counter)}).textContent)`)!==total)throw new Error(`ด่าน ${id} คำนวณไม่ถูกต้อง`);
+        }
+        await click(`#${submit}`);
+        await waitFor('.reward');
+        if(!await evaluate(`document.querySelector('.reward').textContent.includes(${JSON.stringify(reward)})`))throw new Error(`ด่าน ${id} ไม่พบรางวัล`);
+        await click('#next');
+        if(id===55)await click('#skip');
+        await waitFor(`[data-level="${id+1}"]:not(:disabled)`);
+        const saved=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+        if(saved.unlocked!==id+1 || saved.stars[id]!==3 || saved.crystals!==fireworksSave.crystals+10*(id-53) ||
+          saved.items.filter(item=>item.endsWith(reward)).length!==1)throw new Error(`เซฟด่าน ${id} ไม่ครบ`);
+      }
+      onboarding.push(await metrics('player-level-61-unlocked',name));
     }finally{
       await setOffline(false);
     }
-    await cdp('Page.navigate',{url:`${baseUrl}/?playtest=world13&browserqa=${Date.now()}`});
-    await waitFor('#mapBtn',8000);
     const run={viewport:`${name} ${width}x${height}`,stages:onboarding,levels:[]};
-    run.stages.push(await metrics('home',name));
-    await click('#mapBtn');await waitFor('.world-map-13');
+    await waitFor('.world-map-13');
     run.stages.push(await metrics('map',name));
     for(const id of [61,62,63,64,65]){
       const config=configs[id];
@@ -2004,15 +2033,9 @@ try{
     await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('กุญแจแสงปราสาท')"))throw new Error('ด่าน 99 รางวัลไม่ผ่าน');
-    const beforeFinale=await evaluate(`(()=>{
-      const previous={...save,unlocked:99};
-      localStorage.setItem(KEY,JSON.stringify(previous));
-      return {crystals:previous.crystals,items:previous.items.length};
-    })()`);
-    await cdp('Page.navigate',{url:`${baseUrl}/?saveqa=${Date.now()}`});
-    await waitFor('html[data-world-maps-ready]',8000);
-    await waitFor('#mapBtn',8000);
-    await click('#mapBtn');
+    const beforeFinale=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+    if(beforeFinale.unlocked!==100 || Object.keys(beforeFinale.stars).length!==99)throw new Error('เซฟก่อนฉากจบไม่ครบ 99 ด่าน');
+    await click('#next');
     await click('.world-map-20 [data-level="100"]:not(:disabled)');
     await click('#skip');
     for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
@@ -2035,7 +2058,8 @@ try{
     await click('#skip');
     await waitFor('.world-map-20');
     const persisted=await evaluate(`JSON.parse(localStorage.getItem(KEY))`);
-    if(persisted.stars[100]!==3 || persisted.items.length!==beforeFinale.items+1 ||
+    if(persisted.stars[100]!==3 || Object.keys(persisted.stars).length!==100 ||
+      persisted.items.length!==beforeFinale.items.length+1 ||
       !persisted.items.some(item=>item.includes('ตราผู้พิทักษ์ป่าเวทมนตร์')) ||
       persisted.crystals!==beforeFinale.crystals+10 || persisted.unlocked!==100){
       throw new Error(`${name} บันทึกเซฟด่าน 100 ไม่ครบ`);
@@ -2045,13 +2069,17 @@ try{
     await waitFor('#mapBtn',8000);
     await click('#mapBtn');
     await waitFor('.world-map-20 [data-level="100"].done');
+    const reloaded=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+    for(const field of ['unlocked','stars','items','crystals','player']){
+      if(JSON.stringify(reloaded[field])!==JSON.stringify(persisted[field]))throw new Error(`โหลดเซฟจบเกมไม่ครบ: ${field}`);
+    }
     run.stages.push(await metrics('level100-save-reloaded',name));
     run.saveReload={unlocked:persisted.unlocked,stars:persisted.stars[100],rewardSaved:true,crystalsAdded:10};
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);
   writeFileSync(join(root,'planning','world13-browser-playtest.json'),`${JSON.stringify({date:new Date().toISOString().slice(0,10),browser:'Chrome headless CDP',report},null,2)}\n`);
-  console.log('✓ Browser playtest ผ่านด่าน 61–100 ฉากจบ และโหลดเซฟจริง บน 390x844 · 820x1180 · 1366x768 · console error 0');
+  console.log('✓ Browser playtest ผ่านด่าน 1–100 ด้วยเซฟผู้เล่นเดียว ฉากจบ และโหลดเซฟจริง บน 390x844 · 820x1180 · 1366x768 · console error 0');
 }finally{
   if(closeBrowser)await Promise.race([closeBrowser().catch(()=>{}),sleep(1000)]);
   try{socket?.close()}catch{}
