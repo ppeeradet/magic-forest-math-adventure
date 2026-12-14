@@ -1414,6 +1414,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 52 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-52-unlocked',name));
+      await click('[data-level="52"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-52-puzzle',name));
+      let wind=700;
+      for(const [index,part] of [200,80,4].entries()){
+        await click(`[data-cyclone-part="${index}"]`);
+        wind-=part;
+        if(await evaluate("Number(document.querySelector('#cycloneTotal').textContent)")!==wind)throw new Error('พลังลมระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#crossCyclone');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ขนนกลมสงบ')"))throw new Error('ไม่พบรางวัลขนนกลมสงบ');
+      await click('#next');
+      await waitFor('[data-level="53"]:not(:disabled)');
+      const cycloneSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || cycloneSave.unlocked!==53 || cycloneSave.stars[52]!==3 ||
+        cycloneSave.crystals!==cloudSave.crystals+10 || cycloneSave.items.filter(item=>item.endsWith('ขนนกลมสงบ')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 53 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-53-unlocked',name));
     }finally{
       await setOffline(false);
     }
