@@ -62,6 +62,17 @@ try{
     throw new Error(`ไม่พบ ${selector}`);
   }
   const click=async selector=>{await waitFor(selector);const ok=await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el||el.disabled)return false;el.click();return true})()`);if(!ok)throw new Error(`คลิกไม่ได้: ${selector}`)};
+  async function verifyMissionArt(id, mapArt){
+    const result=await evaluate(`(async()=>{
+      const art=document.querySelector('.mission img.mission-art');
+      if(!art)return null;
+      await art.decode();
+      return {src:art.getAttribute('src'), alt:art.alt, width:art.naturalWidth};
+    })()`);
+    if(!result || result.src!==mapArt.src || result.alt!==mapArt.alt || result.width===0){
+      throw new Error(`ด่าน ${id} ภาพภารกิจไม่ตรงกับแผนที่`);
+    }
+  }
   async function metrics(stage,viewport){
     const value=await evaluate(`(()=>{const buttons=[...document.querySelectorAll('button')].map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight);return {stage:${JSON.stringify(stage)},innerWidth,scrollWidth:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth+1,minButtonHeight:buttons.length?Math.min(...buttons.map(r=>r.height)):0}})()`);
     if(value.overflow)throw new Error(`${viewport} ${stage} มี horizontal overflow ${value.scrollWidth}>${value.innerWidth}`);
@@ -85,6 +96,7 @@ try{
     await cdp('Page.reload');
     await waitFor('html[data-world-maps-ready]',8000);
     const onboarding=[await metrics('new-player-profile',name)];
+    let sampledMapArt;
     const {x,y}=await evaluate(`(()=>{
       const button=document.querySelector('#savePlayer');
       button.scrollIntoView({block:'center'});
@@ -196,6 +208,10 @@ try{
       })()`);
       if(levelArtFailures.length)throw new Error(`${name} ภาพประจำด่านออฟไลน์ไม่ผ่าน: ${levelArtFailures.join(', ')}`);
       onboarding.push({stage:'offline-map-100-distinct-level-images',passed:true});
+      sampledMapArt=await evaluate(`Object.fromEntries([11,61,100].map(id=>{
+        const art=document.querySelector('.stage[data-level="'+id+'"] img.stage-art');
+        return [id,{src:art.getAttribute('src'),alt:art.alt}];
+      }))`);
       await click('[data-level="2"]');
       await click('#skip');
       await waitFor('[data-spot="0"]');
@@ -547,6 +563,7 @@ try{
       for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
       await click('#solve');
       onboarding.push(await metrics('player-eleventh-level-puzzle',name));
+      await verifyMissionArt(11,sampledMapArt[11]);
       for(let ring=0;ring<6;ring++){
         await click(`[data-mushroom-ring="${ring}"]`);
         const equation=`${ring+1} × 7 = ${(ring+1)*7} ดวง`;
@@ -1519,6 +1536,7 @@ try{
       run.stages.push(await metrics(`level-${id}-explore`,name));
       await click('#solve');await waitFor(config.reset);
       run.stages.push(await metrics(`level-${id}-puzzle`,name));
+      if(id===61)await verifyMissionArt(id,sampledMapArt[id]);
       await click(config.reset);
       for(const selector of config.steps)await click(selector);
       const answer=await evaluate(`document.querySelector(${JSON.stringify(config.total)}).textContent`);
@@ -2056,6 +2074,8 @@ try{
     for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
     await click('#solve');
     run.stages.push(await metrics('level100-finale',name));
+    await verifyMissionArt(100,sampledMapArt[100]);
+    run.stages.push({stage:'mission-art-matches-map-levels-11-61-100',passed:true});
     await click('#puzzle .primary');
     if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 500 หน่วย')"))throw new Error('ด่าน 100 พลังที่ใช้ผิด');
     await click('#puzzle .secondary');

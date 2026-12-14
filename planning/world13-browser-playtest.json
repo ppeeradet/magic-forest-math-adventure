@@ -177,7 +177,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-fifth-level-unlocked",
@@ -310,7 +310,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 172.659912109375
+          "minButtonHeight": 172.65997314453125
         },
         {
           "stage": "player-thirteenth-level-puzzle",
@@ -485,7 +485,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 172.65997314453125
+          "minButtonHeight": 172.659912109375
         },
         {
           "stage": "player-level-25-puzzle",
@@ -842,7 +842,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "player-level-48-puzzle",
@@ -1340,6 +1340,10 @@
           "scrollWidth": 390,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "mission-art-matches-map-levels-11-61-100",
+          "passed": true
         },
         {
           "stage": "level100-ending",
@@ -1645,7 +1649,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-eighth-level-puzzle",
@@ -2114,7 +2118,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-39-puzzle",
@@ -2457,7 +2461,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-63-puzzle",
@@ -2754,6 +2758,10 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "mission-art-matches-map-levels-11-61-100",
+          "passed": true
+        },
+        {
           "stage": "level100-ending",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -2765,7 +2773,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         }
       ],
       "levels": [
@@ -3295,7 +3303,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 269.6600341796875
+          "minButtonHeight": 56
         },
         {
           "stage": "player-level-25-puzzle",
@@ -3589,7 +3597,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-44-puzzle",
@@ -4150,6 +4158,10 @@
           "scrollWidth": 1366,
           "overflow": false,
           "minButtonHeight": 44
+        },
+        {
+          "stage": "mission-art-matches-map-levels-11-61-100",
+          "passed": true
         },
         {
           "stage": "level100-ending",
