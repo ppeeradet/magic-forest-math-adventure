@@ -1283,6 +1283,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อก World 10 ไม่ครบ');
       }
       onboarding.push(await metrics('player-world-ten-unlocked',name));
+      await click('[data-level="46"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-46-puzzle',name));
+      let routes=700;
+      for(const [index,part] of [200,80,9].entries()){
+        await click(`[data-maze-part="${index}"]`);
+        routes-=part;
+        if(await evaluate("Number(document.querySelector('#mazeTotal').textContent)")!==routes)throw new Error('จำนวนเส้นทางระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#exitTruthMaze');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ด้ายเขาวงกตจริง')"))throw new Error('ไม่พบรางวัลด้ายเขาวงกตจริง');
+      await click('#next');
+      await waitFor('[data-level="47"]:not(:disabled)');
+      const mazeSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || mazeSave.unlocked!==47 || mazeSave.stars[46]!==3 ||
+        mazeSave.crystals!==bloomSave.crystals+10 || mazeSave.items.filter(item=>item.includes('ด้ายเขาวงกตจริง')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 47 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-47-unlocked',name));
     }finally{
       await setOffline(false);
     }
