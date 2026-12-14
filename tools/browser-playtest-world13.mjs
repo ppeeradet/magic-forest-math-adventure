@@ -1347,6 +1347,28 @@ try{
         throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 49 ไม่ครบ');
       }
       onboarding.push(await metrics('player-level-49-unlocked',name));
+      await click('[data-level="49"]');
+      await click('#skip');
+      for(const spot of [0,1,2,3])await click(`[data-spot="${spot}"]`);
+      await click('#solve');
+      onboarding.push(await metrics('player-level-49-puzzle',name));
+      let notesLeft=920;
+      for(const [index,part] of [400,70,3].entries()){
+        await click(`[data-note-part="${index}"]`);
+        notesLeft-=part;
+        if(await evaluate("Number(document.querySelector('#notesTotal').textContent)")!==notesLeft)throw new Error('จำนวนโน้ตระหว่างลบไม่ถูกต้อง');
+      }
+      await click('#openMirrorLake');
+      await waitFor('.reward');
+      if(!await evaluate("document.querySelector('.reward').textContent.includes('ทำนองแห่งความสุข')"))throw new Error('ไม่พบรางวัลทำนองแห่งความสุข');
+      await click('#next');
+      await waitFor('[data-level="50"]:not(:disabled)');
+      const notesSave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(await evaluate('navigator.onLine') || notesSave.unlocked!==50 || notesSave.stars[49]!==3 ||
+        notesSave.crystals!==alliesSave.crystals+10 || notesSave.items.filter(item=>item.endsWith('ทำนองแห่งความสุข')).length!==1){
+        throw new Error('เซฟรางวัลหรือการปลดล็อกด่าน 50 ไม่ครบ');
+      }
+      onboarding.push(await metrics('player-level-50-unlocked',name));
     }finally{
       await setOffline(false);
     }
