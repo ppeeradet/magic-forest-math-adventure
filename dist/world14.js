@@ -141,6 +141,16 @@ function mountSubtraction(panel, level) {
   };
   render();
 }
+const previousFinish = finish;
+finish = (level, tries) => {
+  previousFinish(level, tries);
+  if (level.id === castleFinale.id) {
+    const next = document.querySelector('#next');
+    next.textContent = 'ดูฉากจบ';
+    next.onclick = () => story(window.WORLD_TWENTY_ENDING, map);
+  }
+};
+
 const previousPlay = play;
 play = id => {
   previousPlay(id);
@@ -148,9 +158,6 @@ play = id => {
     mountLakeEnergy(document.querySelector('#puzzle'), total => {
       if (total !== castleFinale.answer) return;
       finish(castleFinale, 1);
-      const next = document.querySelector('#next');
-      next.textContent = 'ดูฉากจบ';
-      next.onclick = () => story(window.WORLD_TWENTY_ENDING, map);
     }, {
       actions:['คำนวณพลังที่ใช้', 'หักจากพลังเดิม', 'ปลดม่านเวท'],
       status:['มีพลังเดิม 600 หน่วย · สัตว์ 125 ตัว ตัวละ 4 ชั้น', '125 × 4 × 1 = 500 หน่วยที่ใช้ไป', '600 − 500 = 100 หน่วยที่เหลือ'],

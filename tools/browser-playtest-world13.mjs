@@ -61,7 +61,8 @@ try{
     while(Date.now()-started<timeout){if(await evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}))`))return;await sleep(40)}
     throw new Error(`ไม่พบ ${selector}`);
   }
-  let selectedStage,verifiedMissionArt;
+  let selectedStage,verifiedMissionArt,verifiedReasoning,currentViewport;
+  const reasoningAnswers=new Map([[5,3],[15,5],[30,700],[45,2.4],[60,144],[85,700],[100,24]]);
   async function click(selector){
     await waitFor(selector);
     const result=await evaluate(`(()=>{
@@ -77,6 +78,20 @@ try{
     if(selector==='#solve' && selectedStage){
       await verifyMissionArt(selectedStage.id,selectedStage);
       verifiedMissionArt.add(selectedStage.id);
+    }
+    if(await evaluate("Boolean(document.querySelector('.story-reasoning'))") &&
+      !['#reasoning-finish'].includes(selector) && !selector.startsWith('[data-reasoning-answer=')){
+      const id=selectedStage.id;
+      const answer=reasoningAnswers.get(id);
+      if(answer===undefined)throw new Error(`พบโจทย์ตีความที่ไม่ได้คาดไว้ในด่าน ${id}`);
+      if(await evaluate("Boolean(document.querySelector('.reward')) || !document.querySelector('#reasoning-finish').hidden")){
+        throw new Error(`ด่าน ${id} ให้รางวัลก่อนตอบโจทย์ตีความ`);
+      }
+      await metrics(`level-${id}-story-reasoning`,currentViewport);
+      await click(`[data-reasoning-answer="${answer}"]`);
+      if(!await evaluate("document.querySelector('#reasoning-feedback').textContent.includes('ถูกต้อง')"))throw new Error(`เฉลยด่าน ${id} ไม่ตรง`);
+      await click('#reasoning-finish');
+      verifiedReasoning.add(id);
     }
   }
   async function verifyMissionArt(id, mapArt){
@@ -115,6 +130,8 @@ try{
     const onboarding=[await metrics('new-player-profile',name)];
     selectedStage=null;
     verifiedMissionArt=new Set();
+    verifiedReasoning=new Set();
+    currentViewport=name;
     const {x,y}=await evaluate(`(()=>{
       const button=document.querySelector('#savePlayer');
       button.scrollIntoView({block:'center'});
@@ -2099,6 +2116,9 @@ try{
     await click('#puzzle .primary');
     await waitFor('.reward');
     if(!await evaluate("document.querySelector('.reward').textContent.includes('ตราผู้พิทักษ์ป่าเวทมนตร์')"))throw new Error('ด่าน 100 รางวัลไม่ผ่าน');
+    const missingReasoning=[...reasoningAnswers.keys()].filter(id=>!verifiedReasoning.has(id));
+    if(missingReasoning.length)throw new Error(`${name} ยังเล่นโจทย์ตีความไม่ครบ: ${missingReasoning.join(', ')}`);
+    run.stages.push({stage:'story-reasoning-all-checkpoints',levels:[...verifiedReasoning],passed:true});
     await click('#next');
     await waitFor('#skip');
     if(!await evaluate("document.body.textContent.includes('ม่านเวทหายไปแล้ว')"))throw new Error('ด่าน 100 ฉากจบไม่ผ่าน');

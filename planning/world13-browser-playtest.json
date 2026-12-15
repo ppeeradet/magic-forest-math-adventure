@@ -597,7 +597,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-32-puzzle",
@@ -793,7 +793,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-level-45-puzzle",
@@ -989,14 +989,14 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 54
         },
         {
           "stage": "map",
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 54
         },
         {
           "stage": "level-61-explore",
@@ -1347,6 +1347,19 @@
           "levels": 100
         },
         {
+          "stage": "story-reasoning-all-checkpoints",
+          "levels": [
+            5,
+            15,
+            30,
+            45,
+            60,
+            85,
+            100
+          ],
+          "passed": true
+        },
+        {
           "stage": "level100-ending",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -1476,7 +1489,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "older-save-import-preview",
@@ -2785,6 +2798,19 @@
           "levels": 100
         },
         {
+          "stage": "story-reasoning-all-checkpoints",
+          "levels": [
+            5,
+            15,
+            30,
+            45,
+            60,
+            85,
+            100
+          ],
+          "passed": true
+        },
+        {
           "stage": "level100-ending",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -3690,7 +3716,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-47-puzzle",
@@ -3704,7 +3730,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-level-48-puzzle",
@@ -3851,14 +3877,14 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 269.6600341796875
         },
         {
           "stage": "map",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 269.6600341796875
         },
         {
           "stage": "level-61-explore",
@@ -3886,7 +3912,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-62-puzzle",
@@ -4207,6 +4233,19 @@
           "stage": "mission-art-matches-map-all-levels",
           "passed": true,
           "levels": 100
+        },
+        {
+          "stage": "story-reasoning-all-checkpoints",
+          "levels": [
+            5,
+            15,
+            30,
+            45,
+            60,
+            85,
+            100
+          ],
+          "passed": true
         },
         {
           "stage": "level100-ending",
