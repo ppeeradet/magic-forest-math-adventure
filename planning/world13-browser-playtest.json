@@ -10,7 +10,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 54
+          "minButtonHeight": 51
         },
         {
           "stage": "new-player-map",
@@ -31,7 +31,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "new-player-second-level-unlocked",
@@ -45,7 +45,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "older-save-progress-preserved",
@@ -338,7 +338,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-fifteenth-level-puzzle",
@@ -485,7 +485,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 172.65997314453125
+          "minButtonHeight": 172.659912109375
         },
         {
           "stage": "player-level-25-puzzle",
@@ -534,7 +534,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-level-28-puzzle",
@@ -597,7 +597,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "player-level-32-puzzle",
@@ -793,7 +793,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-45-puzzle",
@@ -2440,7 +2440,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "map",
@@ -2475,7 +2475,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 43.999996185302734
         },
         {
           "stage": "level-62-puzzle",
@@ -3730,7 +3730,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-48-puzzle",
@@ -3912,7 +3912,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-62-puzzle",

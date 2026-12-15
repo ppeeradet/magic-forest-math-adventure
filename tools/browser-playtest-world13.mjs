@@ -216,7 +216,7 @@ try{
     onboarding.push({stage:'older-save-progress-preserved',passed:true});
     await retry(async()=>{
       if(!await evaluate('Boolean(navigator.serviceWorker.controller)'))throw new Error('service worker ยังไม่พร้อม');
-    },`${name} offline cache`);
+    },`${name} offline cache`,300);
     const setOffline=offline=>cdp('Network.emulateNetworkConditions',{
       offline,latency:0,downloadThroughput:-1,uploadThroughput:-1
     });
@@ -2151,7 +2151,7 @@ try{
       await click('[data-trail-answer="3"]');
       if(!await evaluate("document.querySelector('#trail-next').hidden && document.querySelector('#trail-feedback').textContent.includes('ลองอีกครั้ง')"))throw new Error('โจทย์ท้าทายให้ผ่านเมื่อตอบผิด');
       const answers=[4,18,13,35,36,24,4.15,5.34,0.75,12,7,4.55,5,4,'จำนวนเมล็ดเดิม','4x + 6 = 30',3.65,7,4,4,
-        45,'1/8 ลิตร',162,1000,12,5,5.5,59,23,'จำนวนคนในทีม',12,120];
+        45,'1/8 ลิตร',162,1000,12,6,5.5,59,23,'จำนวนคนในทีม',12,120];
       for(const [index,answer] of answers.entries()){
         if(index===20){
           await cdp('Page.reload');

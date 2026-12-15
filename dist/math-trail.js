@@ -1,4 +1,4 @@
-import {challenges, chapters} from './data/math-trail.js?v=2';
+import {challenges, chapters} from './data/math-trail.js?v=3';
 
 const progressKey = 'magicForestMathTrailV1';
 let completed = 0;
