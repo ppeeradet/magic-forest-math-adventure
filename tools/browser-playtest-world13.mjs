@@ -2130,9 +2130,25 @@ try{
       run.stages.push(await metrics('math-trail-first-challenge',name));
       await click('[data-trail-answer="3"]');
       if(!await evaluate("document.querySelector('#trail-next').hidden && document.querySelector('#trail-feedback').textContent.includes('ลองอีกครั้ง')"))throw new Error('โจทย์ท้าทายให้ผ่านเมื่อตอบผิด');
-      const answers=[4,18,13,35,36,24,4.15,5.34,0.75,12,7,4.55,5,4,'จำนวนเมล็ดเดิม','4x + 6 = 30',3.65,7,4,4];
+      const answers=[4,18,13,35,36,24,4.15,5.34,0.75,12,7,4.55,5,4,'จำนวนเมล็ดเดิม','4x + 6 = 30',3.65,7,4,4,
+        45,'1/8 ลิตร',162,1000,12,5,5.5,59,23,'จำนวนคนในทีม',12,120];
       for(const [index,answer] of answers.entries()){
-        await click(`[data-trail-answer="${answer}"]`);
+        if(index===20){
+          await cdp('Page.reload');
+          await waitFor('html[data-math-trail-ready]',8000);
+          await click('#mathTrailBtn');
+          await waitFor('#trail-number');
+          run.stages.push(await metrics('math-trail-advanced-resumed',name));
+          await evaluate("document.querySelector('#trail-number').value='44'");
+          await click('#trail-submit');
+          if(!await evaluate("document.querySelector('#trail-next').hidden"))throw new Error('โจทย์กรอกคำตอบให้ผ่านเมื่อตอบผิด');
+        }
+        if(await evaluate("Boolean(document.querySelector('#trail-number'))")){
+          await evaluate(`document.querySelector('#trail-number').value=${JSON.stringify(index===20?'๔๕':String(answer))}`);
+          await click('#trail-submit');
+        }else{
+          await click(`[data-trail-answer="${answer}"]`);
+        }
         if(await evaluate("Number(localStorage.getItem('magicForestMathTrailV1'))")!==index+1)throw new Error(`โจทย์ท้าทายข้อ ${index+1} ยังไม่บันทึก`);
         await click('#trail-next');
       }

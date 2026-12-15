@@ -597,7 +597,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-level-32-puzzle",
@@ -842,7 +842,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 43.999996185302734
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-48-puzzle",
@@ -1003,7 +1003,7 @@
           "innerWidth": 390,
           "scrollWidth": 390,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "level-61-puzzle",
@@ -1368,6 +1368,13 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "math-trail-advanced-resumed",
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "math-trail-complete",
           "innerWidth": 390,
           "scrollWidth": 390,
@@ -1469,7 +1476,7 @@
           "innerWidth": 820,
           "scrollWidth": 820,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "older-save-import-preview",
@@ -2799,6 +2806,13 @@
           "minButtonHeight": 44
         },
         {
+          "stage": "math-trail-advanced-resumed",
+          "innerWidth": 820,
+          "scrollWidth": 820,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
           "stage": "math-trail-complete",
           "innerWidth": 820,
           "scrollWidth": 820,
@@ -3333,7 +3347,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 269.6600341796875
+          "minButtonHeight": 56
         },
         {
           "stage": "player-level-25-puzzle",
@@ -3536,7 +3550,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44.000003814697266
+          "minButtonHeight": 44
         },
         {
           "stage": "player-level-38-puzzle",
@@ -3676,7 +3690,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "player-level-47-puzzle",
@@ -3844,7 +3858,7 @@
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
-          "minButtonHeight": 44
+          "minButtonHeight": 44.000003814697266
         },
         {
           "stage": "level-61-explore",
@@ -4210,6 +4224,13 @@
         },
         {
           "stage": "math-trail-first-challenge",
+          "innerWidth": 1366,
+          "scrollWidth": 1366,
+          "overflow": false,
+          "minButtonHeight": 44
+        },
+        {
+          "stage": "math-trail-advanced-resumed",
           "innerWidth": 1366,
           "scrollWidth": 1366,
           "overflow": false,
