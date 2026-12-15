@@ -2123,6 +2123,31 @@ try{
     }
     run.stages.push(await metrics('level100-save-reloaded',name));
     run.saveReload={unlocked:persisted.unlocked,stars:persisted.stars[100],rewardSaved:true,crystalsAdded:10};
+    await click('#homeBtn');
+    await setOffline(true);
+    try{
+      await click('#mathTrailBtn');
+      run.stages.push(await metrics('math-trail-first-challenge',name));
+      await click('[data-trail-answer="3"]');
+      if(!await evaluate("document.querySelector('#trail-next').hidden && document.querySelector('#trail-feedback').textContent.includes('ลองอีกครั้ง')"))throw new Error('โจทย์ท้าทายให้ผ่านเมื่อตอบผิด');
+      const answers=[4,18,13,35,36,24,4.15,5.34,0.75,12,7,4.55,5,4,'จำนวนเมล็ดเดิม','4x + 6 = 30',3.65,7,4,4];
+      for(const [index,answer] of answers.entries()){
+        await click(`[data-trail-answer="${answer}"]`);
+        if(await evaluate("Number(localStorage.getItem('magicForestMathTrailV1'))")!==index+1)throw new Error(`โจทย์ท้าทายข้อ ${index+1} ยังไม่บันทึก`);
+        await click('#trail-next');
+      }
+      run.stages.push(await metrics('math-trail-complete',name));
+      await cdp('Page.reload');
+      await waitFor('html[data-math-trail-ready]',8000);
+      await waitFor('#mathTrailBtn',8000);
+      await click('#mathTrailBtn');
+      if(!await evaluate("!navigator.onLine && document.querySelector('#trail-title').textContent.includes('ผ่านเส้นทาง')"))throw new Error('โหลดความคืบหน้าโจทย์ท้าทายออฟไลน์ไม่ได้');
+      const unchangedStorySave=await evaluate('JSON.parse(localStorage.getItem(KEY))');
+      if(JSON.stringify(unchangedStorySave)!==JSON.stringify(reloaded))throw new Error('โจทย์ท้าทายเปลี่ยนเซฟเส้นเรื่องหลัก');
+      await evaluate("localStorage.removeItem('magicForestMathTrailV1')");
+    }finally{
+      await setOffline(false);
+    }
     run.ending=ending;report.push(run);
   }
   if(browserErrors.length)throw new Error(`browser warning/error: ${browserErrors.join(' | ')}`);

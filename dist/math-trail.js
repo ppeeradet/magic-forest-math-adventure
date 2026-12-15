@@ -1,0 +1,62 @@
+import {challenges, chapters} from './data/math-trail.js';
+
+const progressKey = 'magicForestMathTrailV1';
+let completed = 0;
+try {
+  const stored = Number(localStorage.getItem(progressKey));
+  if (Number.isInteger(stored) && stored >= 0 && stored <= challenges.length) completed = stored;
+} catch {}
+
+function renderTrail(index, returnToHome) {
+  const isComplete = index === challenges.length;
+  const chapter = chapters.find(({start, end}) => index >= start && index < end);
+  const [title, prompt, answer, distractors, solution] = challenges[index] ?? [];
+  const choices = isComplete ? [] : [...distractors];
+  if (!isComplete) choices.splice(index % 4, 0, answer);
+  app.innerHTML = `<section class="play">${topbar(true)}
+    <div class="play-area"><article class="mission">
+      <div class="eyebrow">เส้นทางคณิตท้าทาย · ${completed}/${challenges.length} ข้อ</div>
+      <h1 id="trail-title" tabindex="-1">${isComplete ? 'ผ่านเส้นทางคณิตท้าทายแล้ว!' : title}</h1>
+      ${isComplete ? '<button type="button" class="primary" id="trail-replay">เล่นซ้ำตั้งแต่ข้อแรก</button>' : `
+        <p class="story">${chapter.title} · ข้อ ${index + 1}</p>
+        <p class="prompt">${prompt}</p>
+        <div class="puzzle" role="group" aria-label="ตัวเลือกคำตอบ">
+          ${choices.map(value => `<button type="button" class="choice" data-trail-answer="${value}">${value}</button>`).join('')}
+        </div>
+        <div class="feedback" id="trail-feedback" role="status"></div>
+        <button type="button" class="primary" id="trail-next" hidden>ข้อต่อไป</button>`}
+    </article></div></section>`;
+  common(returnToHome);
+  app.querySelector('#trail-title').focus();
+  if (isComplete) {
+    app.querySelector('#trail-replay').onclick = () => renderTrail(0, returnToHome);
+    return;
+  }
+  const buttons = app.querySelectorAll('[data-trail-answer]');
+  const feedback = app.querySelector('#trail-feedback');
+  const next = app.querySelector('#trail-next');
+  next.onclick = () => renderTrail(index + 1, returnToHome);
+  buttons.forEach(button => {
+    button.onclick = () => {
+      if (button.dataset.trailAnswer !== String(answer)) {
+        feedback.textContent = 'ลองอีกครั้ง อ่านโจทย์แล้วดูว่าต้องหาอะไร';
+        return;
+      }
+      completed = Math.max(completed, index + 1);
+      feedback.textContent = `ถูกต้อง! ${solution}`;
+      try {
+        localStorage.setItem(progressKey, String(completed));
+      } catch {
+        feedback.textContent += ' เบราว์เซอร์บันทึกความคืบหน้าไม่ได้ในรอบนี้';
+      }
+      buttons.forEach(choice => { choice.disabled = true; });
+      next.hidden = false;
+      next.focus();
+    };
+  });
+}
+
+document.addEventListener('click', event => {
+  if (event.target.closest('#mathTrailBtn')) renderTrail(completed, home);
+});
+document.documentElement.dataset.mathTrailReady = 'true';
