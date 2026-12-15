@@ -61,7 +61,24 @@ try{
     while(Date.now()-started<timeout){if(await evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}))`))return;await sleep(40)}
     throw new Error(`ไม่พบ ${selector}`);
   }
-  const click=async selector=>{await waitFor(selector);const ok=await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el||el.disabled)return false;el.click();return true})()`);if(!ok)throw new Error(`คลิกไม่ได้: ${selector}`)};
+  let selectedStage,verifiedMissionArt;
+  async function click(selector){
+    await waitFor(selector);
+    const result=await evaluate(`(()=>{
+      const element=document.querySelector(${JSON.stringify(selector)});
+      if(!element||element.disabled)return null;
+      const image=element.querySelector('img.stage-art');
+      const stage=image?{id:Number(element.dataset.level),src:image.getAttribute('src'),alt:image.alt}:null;
+      element.click();
+      return {stage};
+    })()`);
+    if(!result)throw new Error(`คลิกไม่ได้: ${selector}`);
+    if(result.stage)selectedStage=result.stage;
+    if(selector==='#solve' && selectedStage){
+      await verifyMissionArt(selectedStage.id,selectedStage);
+      verifiedMissionArt.add(selectedStage.id);
+    }
+  }
   async function verifyMissionArt(id, mapArt){
     const result=await evaluate(`(async()=>{
       const art=document.querySelector('.mission img.mission-art');
@@ -96,7 +113,8 @@ try{
     await cdp('Page.reload');
     await waitFor('html[data-world-maps-ready]',8000);
     const onboarding=[await metrics('new-player-profile',name)];
-    let sampledMapArt;
+    selectedStage=null;
+    verifiedMissionArt=new Set();
     const {x,y}=await evaluate(`(()=>{
       const button=document.querySelector('#savePlayer');
       button.scrollIntoView({block:'center'});
@@ -208,10 +226,6 @@ try{
       })()`);
       if(levelArtFailures.length)throw new Error(`${name} ภาพประจำด่านออฟไลน์ไม่ผ่าน: ${levelArtFailures.join(', ')}`);
       onboarding.push({stage:'offline-map-100-distinct-level-images',passed:true});
-      sampledMapArt=await evaluate(`Object.fromEntries([11,61,100].map(id=>{
-        const art=document.querySelector('.stage[data-level="'+id+'"] img.stage-art');
-        return [id,{src:art.getAttribute('src'),alt:art.alt}];
-      }))`);
       await click('[data-level="2"]');
       await click('#skip');
       await waitFor('[data-spot="0"]');
@@ -563,7 +577,6 @@ try{
       for(const spot of [0,1,2])await click(`[data-spot="${spot}"]`);
       await click('#solve');
       onboarding.push(await metrics('player-eleventh-level-puzzle',name));
-      await verifyMissionArt(11,sampledMapArt[11]);
       for(let ring=0;ring<6;ring++){
         await click(`[data-mushroom-ring="${ring}"]`);
         const equation=`${ring+1} × 7 = ${(ring+1)*7} ดวง`;
@@ -1536,7 +1549,6 @@ try{
       run.stages.push(await metrics(`level-${id}-explore`,name));
       await click('#solve');await waitFor(config.reset);
       run.stages.push(await metrics(`level-${id}-puzzle`,name));
-      if(id===61)await verifyMissionArt(id,sampledMapArt[id]);
       await click(config.reset);
       for(const selector of config.steps)await click(selector);
       const answer=await evaluate(`document.querySelector(${JSON.stringify(config.total)}).textContent`);
@@ -2074,8 +2086,9 @@ try{
     for(let i=0;i<3;i++)await click('[data-spot="'+i+'"]');
     await click('#solve');
     run.stages.push(await metrics('level100-finale',name));
-    await verifyMissionArt(100,sampledMapArt[100]);
-    run.stages.push({stage:'mission-art-matches-map-levels-11-61-100',passed:true});
+    const missingArtChecks=Array.from({length:100},(_,index)=>index+1).filter(id=>!verifiedMissionArt.has(id));
+    if(missingArtChecks.length)throw new Error(`${name} ยังไม่ตรวจภาพภารกิจด่าน ${missingArtChecks.join(', ')}`);
+    run.stages.push({stage:'mission-art-matches-map-all-levels',passed:true,levels:verifiedMissionArt.size});
     await click('#puzzle .primary');
     if(!await evaluate("document.querySelector('#puzzle [role=status]').textContent.includes('= 500 หน่วย')"))throw new Error('ด่าน 100 พลังที่ใช้ผิด');
     await click('#puzzle .secondary');
