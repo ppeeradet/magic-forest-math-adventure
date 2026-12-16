@@ -1,4 +1,4 @@
-import {reasoningByLevel} from './data/story-reasoning.js';
+import {reasoningByLevel} from './data/story-reasoning.js?v=2';
 
 const finishStoryLevel = finish;
 finish = (level, tries) => {
@@ -31,7 +31,7 @@ finish = (level, tries) => {
     button.onclick = () => {
       if (Number(button.dataset.reasoningAnswer) !== reasoning.answer) {
         attempts++;
-        result.textContent = 'ลองอีกครั้ง แยกสิ่งที่โจทย์บอกออกจากสิ่งที่โจทย์ถาม แล้วคิดทีละขั้น';
+        result.textContent = `ลองอีกครั้งนะ คำใบ้ · ${reasoning.hint}`;
         return;
       }
       result.textContent = `ถูกต้อง! ${reasoning.solution}`;
